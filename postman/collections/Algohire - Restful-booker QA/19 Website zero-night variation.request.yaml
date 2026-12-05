@@ -1,0 +1,13 @@
+$kind: http-request
+url: "{{siteBaseUrl}}/ui-api/room?checkin={{siteCheckin}}&checkout={{siteCheckin}}"
+method: GET
+queryParams:
+  checkin: "{{siteCheckin}}"
+  checkout: "{{siteCheckin}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("HTTP status", () => pm.response.to.have.status(400));
+      pm.test("Response within 15 seconds", () => pm.expect(pm.response.responseTime).to.be.below(15000));
+    language: text/javascript
+order: 22000

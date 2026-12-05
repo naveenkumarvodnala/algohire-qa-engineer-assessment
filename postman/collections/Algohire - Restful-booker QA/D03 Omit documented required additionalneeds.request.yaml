@@ -1,0 +1,29 @@
+$kind: http-request
+url: "{{apiBaseUrl}}/booking"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "firstname": "QA",
+      "lastname": "{{runLabel}}",
+      "totalprice": 120,
+      "depositpaid": true,
+      "bookingdates": {
+        "checkin": "2027-03-10",
+        "checkout": "2027-03-12"
+      }
+    }
+scripts:
+  - type: beforeRequest
+    code: pm.collectionVariables.unset("analogueId");
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      pm.test("HTTP status", () => pm.response.to.have.status(400));
+      pm.test("Response within 15 seconds", () => pm.expect(pm.response.responseTime).to.be.below(15000));
+      if (pm.response.code === 200) { const created = pm.response.json(); if (Number.isInteger(created.bookingid)) pm.collectionVariables.set("analogueId", created.bookingid); }
+    language: text/javascript
+order: 23000

@@ -1,0 +1,29 @@
+$kind: http-request
+url: "{{apiBaseUrl}}/auth"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "username": "{{username}}",
+      "password": "{{password}}"
+    }
+scripts:
+  - type: beforeRequest
+    code: |-
+      pm.collectionVariables.unset("token");
+      pm.collectionVariables.unset("bookingId");
+      pm.collectionVariables.set("runLabel", "QA-" + pm.variables.replaceIn("{{$guid}}"));
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      pm.test("HTTP status", () => pm.response.to.have.status(200));
+      pm.test("Response within 15 seconds", () => pm.expect(pm.response.responseTime).to.be.below(15000));
+      pm.test("JSON content type", () => pm.expect(pm.response.headers.get("Content-Type")).to.match(/application\/json/i));
+      const body = pm.response.json();
+      pm.test("Token is present", () => pm.expect(body.token).to.be.a("string").and.not.be.empty);
+      if (typeof body.token === "string") pm.collectionVariables.set("token", body.token); else pm.execution.setNextRequest(null);
+    language: text/javascript
+order: 5000

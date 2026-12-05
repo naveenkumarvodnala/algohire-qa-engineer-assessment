@@ -1,0 +1,15 @@
+$kind: http-request
+url: "{{apiBaseUrl}}/booking?lastname=QA-No-Matching-Guest"
+method: GET
+queryParams:
+  lastname: QA-No-Matching-Guest
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("HTTP status", () => pm.response.to.have.status(200));
+      pm.test("Response within 15 seconds", () => pm.expect(pm.response.responseTime).to.be.below(15000));
+      pm.test("JSON content type", () => pm.expect(pm.response.headers.get("Content-Type")).to.match(/application\/json/i));
+      const body = pm.response.json();
+      pm.test("List has no matches", () => pm.expect(body).to.eql([]));
+    language: text/javascript
+order: 2000
