@@ -6,7 +6,7 @@
 - [Conflict fixture attempt](conflict-run.json) — three future date checks returned no candidate room. No booking POST was sent and no conflict finding was confirmed by this run.
 - [Newman run](api-run.json) — requests and responses with elapsed time, selected headers and assertions. API-01, API-02, DOC-01–DOC-03 and SITE-01.
 - [SQL run](sql-run.json) — version and required and audit outputs. DATA-01–DATA-03.
-- [Playwright run](playwright-run.txt) — TC-008, TC-015 and TC-017 on Chromium.
+- [Playwright runs](playwright-run.txt) — TC-008, TC-015 and TC-017 on Chromium, including the Page Object Model rerun.
 
 - [Final rerun](final-review.json) — fresh browser, Newman, PostgreSQL and Playwright verification summary.
 

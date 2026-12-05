@@ -1,6 +1,14 @@
 # Playwright automation
 
-Three Chromium cases passed locally on 5 December 2026 against the shared practice site. See [execution evidence](../evidence/playwright-run.txt).
+All three Chromium cases passed locally after the Page Object Model refactor on 5 December 2026 against the shared practice site. See [execution evidence](../evidence/playwright-run.txt).
+
+## Page Object Model
+
+- `pages/actions.ts` exports the shared sign-in and availability functions.
+- `pages/admin.locators.ts` and `pages/home.locators.ts` contain the selectors for their respective screens.
+- `tests/` holds test inputs and assertions. Each case passes Playwright's isolated `page` fixture to the functions.
+
+## Running the suite
 
 Install dependencies with npm ci, install Chromium with npx playwright install chromium, and run npm test from automation. Set DEMO_ADMIN_USERNAME and DEMO_ADMIN_PASSWORD in the environment for the valid sign-in case. Node 20+ can load an ignored local file with:
 
