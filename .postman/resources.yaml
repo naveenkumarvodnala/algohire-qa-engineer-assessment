@@ -1,0 +1,13 @@
+# Use this workspace to collaborate
+workspace:
+  id: 0e02bad7-524a-4e13-8a64-b4e04d1dc841
+
+cloudResources:
+  collections:
+    ../postman/collections/Algohire - Restful-booker QA: 3e8e9b46-b61e-4bd1-b05b-e80fd3cab76a
+
+# All resources in the `postman/` folder are automatically registered in Local View.
+# Point to additional files outside the `postman/` folder to register them individually. Example:
+#localResources:
+#  collections:
+#    - ../tests/E2E Test Collection/
