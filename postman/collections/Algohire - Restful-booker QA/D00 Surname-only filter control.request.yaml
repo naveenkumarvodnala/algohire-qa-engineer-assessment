@@ -1,0 +1,15 @@
+$kind: http-request
+url: "{{apiBaseUrl}}/booking?lastname={{runLabel}}"
+method: GET
+queryParams:
+  lastname: "{{runLabel}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("HTTP status", () => pm.response.to.have.status(200));
+      pm.test("Response within 15 seconds", () => pm.expect(pm.response.responseTime).to.be.below(15000));
+      pm.test("JSON content type", () => pm.expect(pm.response.headers.get("Content-Type")).to.match(/application\/json/i));
+      const body = pm.response.json();
+      pm.test("The exact surname locates the owned booking", () => pm.expect(body.map(row => row.bookingid)).to.include(pm.collectionVariables.get("bookingId")));
+    language: text/javascript
+order: 12000

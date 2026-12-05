@@ -1,0 +1,16 @@
+$kind: http-request
+url: "{{siteBaseUrl}}/ui-api/room?checkin={{siteCheckin}}&checkout={{siteCheckout}}"
+method: GET
+queryParams:
+  checkin: "{{siteCheckin}}"
+  checkout: "{{siteCheckout}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("HTTP status", () => pm.response.to.have.status(200));
+      pm.test("Response within 15 seconds", () => pm.expect(pm.response.responseTime).to.be.below(15000));
+      pm.test("JSON content type", () => pm.expect(pm.response.headers.get("Content-Type")).to.match(/application\/json/i));
+      const body = pm.response.json();
+      pm.test("Room list is present", () => pm.expect(body.rooms).to.be.an("array"));
+    language: text/javascript
+order: 21000

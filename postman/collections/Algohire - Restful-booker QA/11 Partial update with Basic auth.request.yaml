@@ -1,0 +1,27 @@
+$kind: http-request
+url: "{{apiBaseUrl}}/booking/{{bookingId}}"
+method: PATCH
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "additionalneeds": "Late arrival"
+    }
+auth:
+  type: basic
+  credentials:
+    username: "{{username}}"
+    password: "{{password}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("HTTP status", () => pm.response.to.have.status(200));
+      pm.test("Response within 15 seconds", () => pm.expect(pm.response.responseTime).to.be.below(15000));
+      pm.test("JSON content type", () => pm.expect(pm.response.headers.get("Content-Type")).to.match(/application\/json/i));
+      const body = pm.response.json();
+      pm.test("Booking fields", () => pm.expect(body).to.include.keys("firstname","lastname","totalprice","depositpaid","bookingdates"));
+      pm.test("Patch preserves total", () => pm.expect(body).to.include({additionalneeds:"Late arrival",totalprice:140}));
+    language: text/javascript
+order: 11000

@@ -1,0 +1,13 @@
+$kind: http-request
+url: "{{apiBaseUrl}}/booking/{{bookingId}}"
+method: GET
+headers:
+  Accept: application/x-www-form-urlencoded
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("HTTP status", () => pm.response.to.have.status(200));
+      pm.test("Response within 15 seconds", () => pm.expect(pm.response.responseTime).to.be.below(15000));
+      pm.test("Documented URL-encoded response", () => pm.expect(pm.response.headers.get("Content-Type")).to.match(/application\/x-www-form-urlencoded/i));
+    language: text/javascript
+order: 14000

@@ -1,0 +1,17 @@
+$kind: http-request
+url: "{{apiBaseUrl}}/booking/{{analogueId}}"
+method: DELETE
+headers:
+  Cookie: token={{token}}
+scripts:
+  - type: beforeRequest
+    code: if (!pm.collectionVariables.get("analogueId")) pm.execution.skipRequest();
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      pm.test("HTTP status", () => pm.response.to.have.status(201));
+      pm.test("Response within 15 seconds", () => pm.expect(pm.response.responseTime).to.be.below(15000));
+      pm.collectionVariables.unset("analogueId");
+      pm.collectionVariables.unset("token");
+    language: text/javascript
+order: 24000

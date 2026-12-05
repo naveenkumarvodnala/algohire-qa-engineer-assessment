@@ -1,0 +1,12 @@
+$kind: http-request
+url: "{{apiBaseUrl}}/booking/{{bookingId}}"
+method: GET
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("HTTP status", () => pm.response.to.have.status(404));
+      pm.test("Response within 15 seconds", () => pm.expect(pm.response.responseTime).to.be.below(15000));
+      pm.test("Deleted booking is missing", () => pm.expect(pm.response.text()).to.eql("Not Found"));
+      pm.collectionVariables.unset("bookingId");
+    language: text/javascript
+order: 16000
