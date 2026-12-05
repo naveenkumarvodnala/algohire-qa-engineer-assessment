@@ -1,5 +1,29 @@
 # Evidence index
 
+## Exploratory follow-up on 5 December 2026
+
+Pass durations below are recorded browser windows rounded to the nearest second. The passes were short and interleaved. Cross-charter logs are listed once.
+
+| Pass | Evidence | Duration |
+| --- | --- | --- |
+| E-01 keyboard and mobile | [Focus and viewport log](E01-keyboard-mobile.json), [keyboard](E01-keyboard-retest.png), [mobile](E01-mobile-retest.png) | 3 s |
+| E-01 reservation and quote | [Room and form log](E01-reservation-quote.json), [quote](E01-reservation-quote.png) | 5 s |
+| E-01 room date change | [Calendar selection and quote update](E01-reservation-date-change.json), [updated quote](E01-reservation-date-change.png) | 2 s |
+| E-01 live booking | [POST, confirmation and exact-range availability](E01-booking-retest.json), [confirmation](E01-booking-result.png) | 11 s |
+| E-01 contact | [Controlled form attempts and image/label inspection](E01-contact-retest.json), [form](E01-contact-retest.png) | 27 s |
+| E-01 / E-03 dates | [Past, year-end, month-end, one-night, multi-night and Back](E01-E03-date-boundaries.json) | 22 s |
+| E-01 / E-03 controlled booking | [Guest input, double-click and failure variants](E01-E03-controlled-booking.json), [local 409](E03-mocked-conflict.png) | 38 s |
+| E-02 authentication | [Signed-out routes, invalid and valid login, refresh, logout](E02-admin-retest.json), [Login after logout](E02-login-after-logout.png) | 21 s |
+| E-02 operations | [Room comparison, calendar read-back and inbox summary](E02-admin-operations.json) | 26 s |
+| E-02 room creation control | [Locally intercepted empty room create](E02-admin-details.json) | 21 s |
+| E-03 availability | [Repeat, same-day and reversed live requests](E03-availability-retest.json), [reversed search](E03-reversed-availability.png) | 8 s |
+| E-03 owned booking boundaries | [Live read-only comparisons](E03-booked-room-comparison.json) | 12 s |
+| E-03 overlap and empty list | [Live one-night overlap and separate controlled empty case](E03-overlap-and-empty.json), [live room result](E03-overlapping-night.png), [controlled empty result](E03-controlled-empty.png) | 14 s |
+
+See the [coverage matrix and manual follow-up](../report/exploratory-coverage.md) for remaining work.
+
+## Earlier evidence
+
 - [E-01 Playwright MCP retest](E01-playwright-mcp.json) — timestamps, browser environment, accessibility snapshots, availability request and intercepted guest booking requests. Screenshots show the [contact form](E01-contact-accessibility.png), [checkout picker](E01-checkout-calendar.png), [reversed checkout](E01-reversed-checkout.png) and [empty guest form](E01-guest-validation.png).
 
 - [Website run](website-run.json) — browser exploration, website availability and replay, logout and form labels. E-01–E-03, UI-01–UI-03 and SITE-01.

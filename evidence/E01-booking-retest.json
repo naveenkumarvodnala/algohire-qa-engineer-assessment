@@ -1,0 +1,70 @@
+{
+  "start": "2026-12-05T16:57:29.883Z",
+  "finished": "2026-12-05T16:57:41.307Z",
+  "url": "https://automationintesting.online/reservation/1?checkin=2027-03-10&checkout=2027-03-12",
+  "before": {
+    "status": 200,
+    "roomIds": [
+      1,
+      2,
+      3
+    ]
+  },
+  "request": {
+    "method": "POST",
+    "url": "https://automationintesting.online/ui-api/booking",
+    "keys": [
+      "roomid",
+      "firstname",
+      "lastname",
+      "depositpaid",
+      "bookingdates",
+      "email",
+      "phone"
+    ],
+    "roomid": 1,
+    "bookingdates": {
+      "checkin": "2027-03-10",
+      "checkout": "2027-03-12"
+    }
+  },
+  "response": {
+    "status": 201,
+    "contentType": "application/json",
+    "timing": {
+      "startTime": 1796489857887.65,
+      "domainLookupStart": 0.707,
+      "domainLookupEnd": 14.953,
+      "connectStart": 16.499,
+      "secureConnectionStart": 16.499,
+      "connectEnd": 194.489,
+      "requestStart": 195.028,
+      "responseStart": 532.873,
+      "responseEnd": 687.73
+    },
+    "bodyKeys": [
+      "bookingdates",
+      "bookingid",
+      "depositpaid",
+      "firstname",
+      "lastname",
+      "roomid"
+    ],
+    "summary": {
+      "bookingid": 7,
+      "roomid": 1
+    }
+  },
+  "ui": [
+    "Booking Confirmed",
+    "Your booking has been confirmed for the following dates:",
+    "2027-03-10 - 2027-03-12"
+  ],
+  "after": {
+    "status": 200,
+    "roomIds": [
+      2,
+      3
+    ]
+  }
+}

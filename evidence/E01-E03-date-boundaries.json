@@ -1,0 +1,180 @@
+{
+  "start": "2026-12-05T17:00:14.159Z",
+  "catalogue": "Our Rooms\n\nComfortable beds and delightful breakfast from locally sourced ingredients\n\nSingle\n\nAenean porttitor mauris sit amet lacinia molestie. In posuere accumsan aliquet. Maecenas sit amet nisl massa. Interdum et malesuada fames ac ante.\n\n TV\n WiFi\n Safe\n£100 per night\nBook now\nDouble\n\nVestibulum sollicitudin, lectus ac mollis consequat, lorem orci ultrices tellus, eleifend euismod tortor dui egestas erat. Phasellus et ipsum nisl.\n\n TV\n Radio\n Safe\n£150 per night\nBook now\nSuite\n\nEtiam metus metus, fringilla ac sagittis id, consequat vel neque. Nunc commodo quis nisl nec posuere. Etiam at accumsan ex.\n\n Radio\n WiFi\n Safe\n£225 per night\nBook now",
+  "images": [
+    {
+      "alt": "Single Room",
+      "loaded": false
+    },
+    {
+      "alt": "Single Room",
+      "loaded": false
+    },
+    {
+      "alt": "Single Room",
+      "loaded": false
+    }
+  ],
+  "rows": [
+    {
+      "label": "past",
+      "url": "https://automationintesting.online/ui-api/room?checkin=2026-12-04&checkout=2026-12-05",
+      "method": "GET",
+      "status": 200,
+      "contentType": "application/json",
+      "timing": {
+        "startTime": 1796490019750.043,
+        "domainLookupStart": -1,
+        "domainLookupEnd": -1,
+        "connectStart": -1,
+        "secureConnectionStart": -1,
+        "connectEnd": -1,
+        "requestStart": 2.501,
+        "responseStart": 436.831,
+        "responseEnd": 439.947
+      },
+      "roomCount": 3,
+      "roomIds": [
+        1,
+        2,
+        3
+      ],
+      "roomLinks": [
+        "/reservation/1?checkin=2026-12-04&checkout=2026-12-05",
+        "/reservation/2?checkin=2026-12-04&checkout=2026-12-05",
+        "/reservation/3?checkin=2026-12-04&checkout=2026-12-05"
+      ],
+      "section": "Our Rooms\n\nComfortable beds and delightful breakfast from locally sourced ingredients\n\nSingle\n\nAenea"
+    },
+    {
+      "label": "year end",
+      "url": "https://automationintesting.online/ui-api/room?checkin=2026-12-31&checkout=2027-01-02",
+      "method": "GET",
+      "status": 200,
+      "contentType": "application/json",
+      "timing": {
+        "startTime": 1796490021800.173,
+        "domainLookupStart": -1,
+        "domainLookupEnd": -1,
+        "connectStart": -1,
+        "secureConnectionStart": -1,
+        "connectEnd": -1,
+        "requestStart": 0.712,
+        "responseStart": 340.169,
+        "responseEnd": 698.422
+      },
+      "roomCount": 3,
+      "roomIds": [
+        1,
+        2,
+        3
+      ],
+      "roomLinks": [
+        "/reservation/1?checkin=2026-12-31&checkout=2027-01-02",
+        "/reservation/2?checkin=2026-12-31&checkout=2027-01-02",
+        "/reservation/3?checkin=2026-12-31&checkout=2027-01-02"
+      ],
+      "section": "Our Rooms\n\nComfortable beds and delightful breakfast from locally sourced ingredients\n\nSingle\n\nAenea"
+    },
+    {
+      "label": "month end",
+      "url": "https://automationintesting.online/ui-api/room?checkin=2027-02-28&checkout=2027-03-01",
+      "method": "GET",
+      "status": 200,
+      "contentType": "application/json",
+      "timing": {
+        "startTime": 1796490024524.475,
+        "domainLookupStart": -1,
+        "domainLookupEnd": -1,
+        "connectStart": -1,
+        "secureConnectionStart": -1,
+        "connectEnd": -1,
+        "requestStart": 5.791,
+        "responseStart": 717.408,
+        "responseEnd": 1080.386
+      },
+      "roomCount": 3,
+      "roomIds": [
+        1,
+        2,
+        3
+      ],
+      "roomLinks": [
+        "/reservation/1?checkin=2027-02-28&checkout=2027-03-01",
+        "/reservation/2?checkin=2027-02-28&checkout=2027-03-01",
+        "/reservation/3?checkin=2027-02-28&checkout=2027-03-01"
+      ],
+      "section": "Our Rooms\n\nComfortable beds and delightful breakfast from locally sourced ingredients\n\nSingle\n\nAenea"
+    },
+    {
+      "label": "one night",
+      "url": "https://automationintesting.online/ui-api/room?checkin=2027-03-10&checkout=2027-03-11",
+      "method": "GET",
+      "status": 200,
+      "contentType": "application/json",
+      "timing": {
+        "startTime": 1796490027336.4612,
+        "domainLookupStart": -1,
+        "domainLookupEnd": -1,
+        "connectStart": -1,
+        "secureConnectionStart": -1,
+        "connectEnd": -1,
+        "requestStart": 4.283,
+        "responseStart": 349.12,
+        "responseEnd": 353.807
+      },
+      "roomCount": 3,
+      "roomIds": [
+        1,
+        2,
+        3
+      ],
+      "roomLinks": [
+        "/reservation/1?checkin=2027-03-10&checkout=2027-03-11",
+        "/reservation/2?checkin=2027-03-10&checkout=2027-03-11",
+        "/reservation/3?checkin=2027-03-10&checkout=2027-03-11"
+      ],
+      "section": "Our Rooms\n\nComfortable beds and delightful breakfast from locally sourced ingredients\n\nSingle\n\nAenea"
+    },
+    {
+      "label": "multi-night",
+      "url": "https://automationintesting.online/ui-api/room?checkin=2027-03-10&checkout=2027-03-12",
+      "method": "GET",
+      "status": 200,
+      "contentType": "application/json",
+      "timing": {
+        "startTime": 1796490029121.7097,
+        "domainLookupStart": -1,
+        "domainLookupEnd": -1,
+        "connectStart": -1,
+        "secureConnectionStart": -1,
+        "connectEnd": -1,
+        "requestStart": 5.289,
+        "responseStart": 366.44,
+        "responseEnd": 386.702
+      },
+      "roomCount": 2,
+      "roomIds": [
+        2,
+        3
+      ],
+      "roomLinks": [
+        "/reservation/2?checkin=2027-03-10&checkout=2027-03-12",
+        "/reservation/3?checkin=2027-03-10&checkout=2027-03-12"
+      ],
+      "section": "Our Rooms\n\nComfortable beds and delightful breakfast from locally sourced ingredients\n\nDouble\n\nVesti"
+    }
+  ],
+  "room": {
+    "url": "https://automationintesting.online/reservation/2?checkin=2027-03-10&checkout=2027-03-12",
+    "calendar": []
+  },
+  "back": {
+    "url": "https://automationintesting.online/",
+    "dates": [
+      "05/12/2026",
+      "06/12/2026"
+    ]
+  },
+  "finished": "2026-12-05T17:00:35.659Z"
+}

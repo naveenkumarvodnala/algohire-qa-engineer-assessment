@@ -1,0 +1,142 @@
+{
+  "start": "2026-12-05T17:01:52.710Z",
+  "finished": "2026-12-05T17:02:04.633Z",
+  "comparison": [
+    {
+      "at": "2026-12-05T17:02:02.141Z",
+      "method": "GET",
+      "url": "https://automationintesting.online/ui-api/room?checkin=2027-03-09&checkout=2027-03-10",
+      "status": 200,
+      "contentType": "application/json",
+      "elapsedMs": 1134,
+      "rooms": [
+        {
+          "roomid": 1,
+          "type": "Single",
+          "roomPrice": 100
+        },
+        {
+          "roomid": 2,
+          "type": "Double",
+          "roomPrice": 150
+        },
+        {
+          "roomid": 3,
+          "type": "Suite",
+          "roomPrice": 225
+        }
+      ]
+    },
+    {
+      "at": "2026-12-05T17:02:02.606Z",
+      "method": "GET",
+      "url": "https://automationintesting.online/ui-api/room?checkin=2027-03-10&checkout=2027-03-11",
+      "status": 200,
+      "contentType": "application/json",
+      "elapsedMs": 464,
+      "rooms": [
+        {
+          "roomid": 1,
+          "type": "Single",
+          "roomPrice": 100
+        },
+        {
+          "roomid": 2,
+          "type": "Double",
+          "roomPrice": 150
+        },
+        {
+          "roomid": 3,
+          "type": "Suite",
+          "roomPrice": 225
+        }
+      ]
+    },
+    {
+      "at": "2026-12-05T17:02:02.985Z",
+      "method": "GET",
+      "url": "https://automationintesting.online/ui-api/room?checkin=2027-03-11&checkout=2027-03-12",
+      "status": 200,
+      "contentType": "application/json",
+      "elapsedMs": 379,
+      "rooms": [
+        {
+          "roomid": 1,
+          "type": "Single",
+          "roomPrice": 100
+        },
+        {
+          "roomid": 2,
+          "type": "Double",
+          "roomPrice": 150
+        },
+        {
+          "roomid": 3,
+          "type": "Suite",
+          "roomPrice": 225
+        }
+      ]
+    },
+    {
+      "at": "2026-12-05T17:02:03.410Z",
+      "method": "GET",
+      "url": "https://automationintesting.online/ui-api/room?checkin=2027-03-10&checkout=2027-03-12",
+      "status": 200,
+      "contentType": "application/json",
+      "elapsedMs": 425,
+      "rooms": [
+        {
+          "roomid": 2,
+          "type": "Double",
+          "roomPrice": 150
+        },
+        {
+          "roomid": 3,
+          "type": "Suite",
+          "roomPrice": 225
+        }
+      ]
+    },
+    {
+      "at": "2026-12-05T17:02:04.197Z",
+      "method": "GET",
+      "url": "https://automationintesting.online/ui-api/room?checkin=2027-03-12&checkout=2027-03-13",
+      "status": 200,
+      "contentType": "application/json",
+      "elapsedMs": 787,
+      "rooms": [
+        {
+          "roomid": 1,
+          "type": "Single",
+          "roomPrice": 100
+        },
+        {
+          "roomid": 2,
+          "type": "Double",
+          "roomPrice": 150
+        },
+        {
+          "roomid": 3,
+          "type": "Suite",
+          "roomPrice": 225
+        }
+      ]
+    },
+    {
+      "at": "2026-12-05T17:02:04.618Z",
+      "method": "GET",
+      "url": "https://automationintesting.online/ui-api/room?checkin=2026-12-05&checkout=2027-03-13",
+      "status": 200,
+      "contentType": "application/json",
+      "elapsedMs": 421,
+      "rooms": [
+        {
+          "roomid": 3,
+          "type": "Suite",
+          "roomPrice": 225
+        }
+      ]
+    }
+  ],
+  "liveEmpty": null
+}

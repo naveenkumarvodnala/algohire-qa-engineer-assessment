@@ -1,0 +1,460 @@
+{
+  "start": "2026-12-05T17:00:04.261Z",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "timezoneId": "Asia/Kolkata",
+  "os": "10.0.19045",
+  "browser": "159.0.8154.6",
+  "observations": [
+    {
+      "scenario": "Signed-out navigation to /admin",
+      "at": "2026-12-05T17:00:05.568Z",
+      "incomplete": "TimeoutError"
+    },
+    {
+      "scenario": "Signed-out navigation to /admin/report",
+      "at": "2026-12-05T17:00:13.587Z",
+      "path": "/admin",
+      "login": true,
+      "rooms": false
+    },
+    {
+      "scenario": "Signed-out navigation to /admin/message",
+      "at": "2026-12-05T17:00:15.077Z",
+      "path": "/admin",
+      "login": true,
+      "rooms": false
+    },
+    {
+      "scenario": "Empty credentials",
+      "at": "2026-12-05T17:00:16.565Z",
+      "http": 401,
+      "path": "/admin",
+      "login": true,
+      "rooms": false,
+      "feedback": true
+    },
+    {
+      "scenario": "Wrong username",
+      "at": "2026-12-05T17:00:17.326Z",
+      "http": 401,
+      "path": "/admin",
+      "login": true,
+      "rooms": false,
+      "feedback": true
+    },
+    {
+      "scenario": "Wrong password",
+      "at": "2026-12-05T17:00:18.004Z",
+      "http": 401,
+      "path": "/admin",
+      "login": true,
+      "rooms": false,
+      "feedback": true
+    },
+    {
+      "scenario": "Published demo credentials",
+      "at": "2026-12-05T17:00:18.669Z",
+      "http": 200,
+      "path": "/admin/rooms",
+      "login": false,
+      "rooms": true,
+      "feedback": false
+    },
+    {
+      "scenario": "Refresh and inventory controls",
+      "at": "2026-12-05T17:00:20.802Z",
+      "path": "/admin/rooms",
+      "login": false,
+      "rooms": true,
+      "roomsFromAdmin": [
+        {
+          "id": 1,
+          "number": "101",
+          "type": "Single",
+          "rate": 100,
+          "features": [
+            "TV",
+            "WiFi",
+            "Safe"
+          ]
+        },
+        {
+          "id": 2,
+          "number": "102",
+          "type": "Double",
+          "rate": 150,
+          "features": [
+            "TV",
+            "Radio",
+            "Safe"
+          ]
+        },
+        {
+          "id": 3,
+          "number": "103",
+          "type": "Suite",
+          "rate": 225,
+          "features": [
+            "Radio",
+            "WiFi",
+            "Safe"
+          ]
+        }
+      ],
+      "publicStatus": 200,
+      "roomsFromPublic": [
+        {
+          "id": 1,
+          "number": "101",
+          "type": "Single",
+          "rate": 100,
+          "features": [
+            "TV",
+            "WiFi",
+            "Safe"
+          ]
+        },
+        {
+          "id": 2,
+          "number": "102",
+          "type": "Double",
+          "rate": 150,
+          "features": [
+            "TV",
+            "Radio",
+            "Safe"
+          ]
+        },
+        {
+          "id": 3,
+          "number": "103",
+          "type": "Suite",
+          "rate": 225,
+          "features": [
+            "Radio",
+            "WiFi",
+            "Safe"
+          ]
+        }
+      ],
+      "controls": [
+        {
+          "tag": "INPUT",
+          "type": "text",
+          "title": null,
+          "label": null,
+          "id": "roomName",
+          "required": false
+        },
+        {
+          "tag": "SELECT",
+          "type": null,
+          "title": null,
+          "label": null,
+          "id": "type",
+          "required": false
+        },
+        {
+          "tag": "SELECT",
+          "type": null,
+          "title": null,
+          "label": null,
+          "id": "accessible",
+          "required": false
+        },
+        {
+          "tag": "INPUT",
+          "type": "text",
+          "title": null,
+          "label": null,
+          "id": "roomPrice",
+          "required": false
+        },
+        {
+          "tag": "INPUT",
+          "type": "checkbox",
+          "title": null,
+          "label": null,
+          "id": "wifiCheckbox",
+          "required": false
+        },
+        {
+          "tag": "INPUT",
+          "type": "checkbox",
+          "title": null,
+          "label": null,
+          "id": "tvCheckbox",
+          "required": false
+        },
+        {
+          "tag": "INPUT",
+          "type": "checkbox",
+          "title": null,
+          "label": null,
+          "id": "radioCheckbox",
+          "required": false
+        },
+        {
+          "tag": "INPUT",
+          "type": "checkbox",
+          "title": null,
+          "label": null,
+          "id": "refreshCheckbox",
+          "required": false
+        },
+        {
+          "tag": "INPUT",
+          "type": "checkbox",
+          "title": null,
+          "label": null,
+          "id": "safeCheckbox",
+          "required": false
+        },
+        {
+          "tag": "INPUT",
+          "type": "checkbox",
+          "title": null,
+          "label": null,
+          "id": "viewsCheckbox",
+          "required": false
+        }
+      ]
+    },
+    {
+      "scenario": "Calendar and navigation",
+      "at": "2026-12-05T17:00:23.963Z",
+      "initial": {
+        "heading": [
+          "December 2026"
+        ],
+        "eventCount": 4
+      },
+      "controls": [
+        {
+          "tag": "BUTTON",
+          "type": "button",
+          "title": null,
+          "label": null,
+          "id": ""
+        },
+        {
+          "tag": "BUTTON",
+          "type": "button",
+          "title": null,
+          "label": null,
+          "id": ""
+        },
+        {
+          "tag": "BUTTON",
+          "type": "button",
+          "title": null,
+          "label": null,
+          "id": ""
+        }
+      ],
+      "afterNavigation": {
+        "heading": [
+          "January 2027"
+        ],
+        "eventCount": 0
+      },
+      "ownedMonth": {
+        "heading": [
+          "March 2027"
+        ],
+        "eventCount": 1
+      },
+      "ownedNameVisible": true,
+      "summaries": [
+        {
+          "end": "2027-03-12",
+          "start": "2027-03-10"
+        }
+      ],
+      "afterRefresh": {
+        "heading": [
+          "December 2026"
+        ],
+        "eventCount": 0
+      }
+    },
+    {
+      "scenario": "Inbox navigation and controls without opening messages",
+      "at": "2026-12-05T17:00:26.536Z",
+      "path": "/admin/message",
+      "messageCount": 1,
+      "readCount": 0,
+      "controls": [
+        {
+          "tag": "BUTTON",
+          "type": "button",
+          "title": null,
+          "label": "Toggle navigation",
+          "id": ""
+        },
+        {
+          "tag": "BUTTON",
+          "type": null,
+          "title": null,
+          "label": null,
+          "id": ""
+        }
+      ],
+      "tableRows": 0
+    },
+    {
+      "scenario": "Logout and protected state",
+      "at": "2026-12-05T17:00:27.336Z",
+      "http": 500,
+      "browserBack": {
+        "path": "/admin",
+        "login": true,
+        "rooms": false
+      },
+      "direct": {
+        "path": "/admin",
+        "login": true,
+        "rooms": false
+      }
+    }
+  ],
+  "traffic": [
+    {
+      "at": "2026-12-05T17:00:17.266Z",
+      "path": "/ui-api/auth/login",
+      "method": "POST",
+      "status": 401,
+      "contentType": "application/json"
+    },
+    {
+      "at": "2026-12-05T17:00:17.966Z",
+      "path": "/ui-api/auth/login",
+      "method": "POST",
+      "status": 401,
+      "contentType": "application/json"
+    },
+    {
+      "at": "2026-12-05T17:00:18.646Z",
+      "path": "/ui-api/auth/login",
+      "method": "POST",
+      "status": 401,
+      "contentType": "application/json"
+    },
+    {
+      "at": "2026-12-05T17:00:19.232Z",
+      "path": "/ui-api/auth/login",
+      "method": "POST",
+      "status": 200,
+      "contentType": "application/json"
+    },
+    {
+      "at": "2026-12-05T17:00:20.121Z",
+      "path": "/ui-api/auth/validate",
+      "method": "POST",
+      "status": 200,
+      "contentType": "application/json"
+    },
+    {
+      "at": "2026-12-05T17:00:20.464Z",
+      "path": "/ui-api/message/count",
+      "method": "GET",
+      "status": 200,
+      "contentType": "application/json"
+    },
+    {
+      "at": "2026-12-05T17:00:20.687Z",
+      "path": "/ui-api/room",
+      "method": "GET",
+      "status": 200,
+      "contentType": "application/json"
+    },
+    {
+      "at": "2026-12-05T17:00:21.701Z",
+      "path": "/ui-api/auth/validate",
+      "method": "POST",
+      "status": 200,
+      "contentType": "application/json"
+    },
+    {
+      "at": "2026-12-05T17:00:22.008Z",
+      "path": "/ui-api/message/count",
+      "method": "GET",
+      "status": 200,
+      "contentType": "application/json"
+    },
+    {
+      "at": "2026-12-05T17:00:22.247Z",
+      "path": "/ui-api/room",
+      "method": "GET",
+      "status": 200,
+      "contentType": "application/json"
+    },
+    {
+      "at": "2026-12-05T17:00:24.542Z",
+      "path": "/ui-api/auth/validate",
+      "method": "POST",
+      "status": 200,
+      "contentType": "application/json"
+    },
+    {
+      "at": "2026-12-05T17:00:24.642Z",
+      "path": "/ui-api/report",
+      "method": "GET",
+      "status": 200,
+      "contentType": "application/json"
+    },
+    {
+      "at": "2026-12-05T17:00:25.913Z",
+      "path": "/ui-api/auth/validate",
+      "method": "POST",
+      "status": 200,
+      "contentType": "application/json"
+    },
+    {
+      "at": "2026-12-05T17:00:26.277Z",
+      "path": "/ui-api/message/count",
+      "method": "GET",
+      "status": 200,
+      "contentType": "application/json"
+    },
+    {
+      "at": "2026-12-05T17:00:26.604Z",
+      "path": "/ui-api/report",
+      "method": "GET",
+      "status": 200,
+      "contentType": "application/json"
+    },
+    {
+      "at": "2026-12-05T17:00:27.253Z",
+      "path": "/ui-api/message",
+      "method": "GET",
+      "status": 200,
+      "contentType": "application/json"
+    },
+    {
+      "at": "2026-12-05T17:00:27.272Z",
+      "path": "/ui-api/auth/validate",
+      "method": "POST",
+      "status": 200,
+      "contentType": "application/json"
+    },
+    {
+      "at": "2026-12-05T17:00:27.675Z",
+      "path": "/ui-api/auth/logout",
+      "method": "POST",
+      "status": 500,
+      "contentType": "application/json"
+    },
+    {
+      "at": "2026-12-05T17:00:29.667Z",
+      "path": "/ui-api/report",
+      "method": "GET",
+      "status": 401,
+      "contentType": "application/json"
+    }
+  ],
+  "finished": "2026-12-05T17:00:29.926Z"
+}

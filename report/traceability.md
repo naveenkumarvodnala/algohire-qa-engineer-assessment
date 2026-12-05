@@ -5,7 +5,7 @@ Source is the original eight-page Algohire QA Engineer assessment.
 | PDF requirement | Status | Evidence or remaining work |
 | --- | --- | --- |
 | Part 1, p. 2. Three user types, four core flows, ranked five risks, assumptions and owner questions | Delivered | Report Part 1 |
-| Part 2, p. 3. Three 45–60-minute sessions, including admin and browser network comparison | Partial | Report Part 2 and website-run.json. Short public, admin and network passes completed. Full time boxes and owned end-to-end booking/admin sessions are pending |
+| Part 2, p. 3. Three 45–60-minute sessions, including admin and browser network comparison | Partial | Report Part 2 and the [exploratory matrix](exploratory-coverage.md). Short browser passes captured a live booking, admin calendar read-back, login/logout and UI/API boundary comparisons. Full time boxes remain pending |
 | Part 3, p. 3. 35 cases, ten mandatory fields, six minimum counts, eight automation picks | Validated | Workbook contains 35 unique cases distributed 5/5/12/7/3/3 and eight rationales |
 | Part 4, pp. 3–4. At least 15 requests and six chained, dynamic token/ID, status/body/header/timing | Executed | Newman evidence and collection. Core chain passes, intentional contract checks expose defects |
 | Part 4. Authentication and missing, wrong and wrong-endpoint checks | Executed | Requests 03–05 and 08–12. Report Part 4 |

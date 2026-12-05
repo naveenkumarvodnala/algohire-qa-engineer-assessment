@@ -1,0 +1,132 @@
+{
+  "start": "2026-12-05T16:53:20.511Z",
+  "finished": "2026-12-05T16:53:23.271Z",
+  "evidence": {
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+    "tz": "Asia/Calcutta",
+    "viewport": [
+      1034,
+      557
+    ],
+    "title": "Restful-booker-platform demo",
+    "headings": [],
+    "images": [],
+    "controls": []
+  },
+  "focus": [
+    {
+      "tag": "BODY",
+      "text": "(globalThis[\"TURBOPACK\"] || (globalThis[\"TURBOPACK\"] = ",
+      "outline": "none",
+      "shadow": "none"
+    },
+    {
+      "tag": "BODY",
+      "text": "(globalThis[\"TURBOPACK\"] || (globalThis[\"TURBOPACK\"] = ",
+      "outline": "none",
+      "shadow": "none"
+    },
+    {
+      "tag": "BODY",
+      "text": "(globalThis[\"TURBOPACK\"] || (globalThis[\"TURBOPACK\"] = ",
+      "outline": "none",
+      "shadow": "none"
+    },
+    {
+      "tag": "BODY",
+      "text": "(globalThis[\"TURBOPACK\"] || (globalThis[\"TURBOPACK\"] = ",
+      "outline": "none",
+      "shadow": "none"
+    },
+    {
+      "tag": "BODY",
+      "text": "(globalThis[\"TURBOPACK\"] || (globalThis[\"TURBOPACK\"] = ",
+      "outline": "none",
+      "shadow": "none"
+    },
+    {
+      "tag": "BODY",
+      "text": "(globalThis[\"TURBOPACK\"] || (globalThis[\"TURBOPACK\"] = ",
+      "outline": "none",
+      "shadow": "none"
+    },
+    {
+      "tag": "BODY",
+      "text": "Shady Meadows B&BRoomsBookingAmenitiesLocationContactAd",
+      "outline": "none",
+      "shadow": "none"
+    },
+    {
+      "tag": "A",
+      "text": "/",
+      "outline": "auto",
+      "shadow": "none"
+    },
+    {
+      "tag": "A",
+      "text": "/#rooms",
+      "outline": "none",
+      "shadow": "rgba(13, 110, 253, 0.25) 0px 0px 0px 4px"
+    },
+    {
+      "tag": "A",
+      "text": "/#booking",
+      "outline": "none",
+      "shadow": "rgba(13, 110, 253, 0.25) 0px 0px 0px 4px"
+    },
+    {
+      "tag": "A",
+      "text": "/#amenities",
+      "outline": "none",
+      "shadow": "rgba(13, 110, 253, 0.25) 0px 0px 0px 4px"
+    },
+    {
+      "tag": "A",
+      "text": "/#location",
+      "outline": "none",
+      "shadow": "rgba(13, 110, 253, 0.25) 0px 0px 0px 4px"
+    },
+    {
+      "tag": "A",
+      "text": "/#contact",
+      "outline": "none",
+      "shadow": "rgba(13, 110, 253, 0.25) 0px 0px 0px 4px"
+    },
+    {
+      "tag": "A",
+      "text": "/admin",
+      "outline": "none",
+      "shadow": "rgba(13, 110, 253, 0.25) 0px 0px 0px 4px"
+    },
+    {
+      "tag": "A",
+      "text": "#booking",
+      "outline": "none",
+      "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+    },
+    {
+      "tag": "INPUT",
+      "text": "",
+      "outline": "none",
+      "shadow": "rgba(13, 110, 253, 0.1) 0px 0px 0px 1.61973px"
+    },
+    {
+      "tag": "INPUT",
+      "text": "",
+      "outline": "none",
+      "shadow": "rgba(13, 110, 253, 0.024) 0px 0px 0px 0.405628px"
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Check Availability",
+      "outline": "none",
+      "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+    }
+  ],
+  "mobile": {
+    "width": 390,
+    "documentWidth": 375,
+    "booking": true,
+    "rooms": true
+  }
+}

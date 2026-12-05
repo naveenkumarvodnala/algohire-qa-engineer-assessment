@@ -1,0 +1,101 @@
+{
+  "start": "2026-12-05T17:01:08.356Z",
+  "finished": "2026-12-05T17:01:35.264Z",
+  "images": [
+    {
+      "alt": "Single Room",
+      "loaded": true,
+      "src": "/images/room1.jpg",
+      "title": "Single"
+    },
+    {
+      "alt": "Single Room",
+      "loaded": true,
+      "src": "/images/room2.jpg",
+      "title": "Double"
+    },
+    {
+      "alt": "Single Room",
+      "loaded": true,
+      "src": "/images/room3.jpg",
+      "title": "Suite"
+    }
+  ],
+  "controls": [
+    {
+      "id": "name",
+      "type": "text",
+      "required": false,
+      "labels": [
+        "Name"
+      ]
+    },
+    {
+      "id": "email",
+      "type": "email",
+      "required": false,
+      "labels": [
+        "Email"
+      ]
+    },
+    {
+      "id": "phone",
+      "type": "tel",
+      "required": false,
+      "labels": [
+        "Phone"
+      ]
+    },
+    {
+      "id": "subject",
+      "type": "text",
+      "required": false,
+      "labels": [
+        "Subject"
+      ]
+    },
+    {
+      "id": "description",
+      "type": "textarea",
+      "required": false,
+      "labels": []
+    }
+  ],
+  "attempts": [
+    {
+      "path": "/ui-api/message",
+      "keys": [
+        "name",
+        "email",
+        "phone",
+        "subject",
+        "description"
+      ]
+    },
+    {
+      "path": "/ui-api/message",
+      "keys": [
+        "name",
+        "email",
+        "phone",
+        "subject",
+        "description"
+      ]
+    }
+  ],
+  "empty": {
+    "focus": "",
+    "invalid": [],
+    "text": "Name\nEmail\nPhone\nSubject\nMessage\nSubmit"
+  },
+  "malformed": {
+    "focus": "",
+    "invalid": [
+      {
+        "id": "email",
+        "message": "Please include an '@' in the email address. 'invalid' is missing an '@'."
+      }
+    ],
+    "text": "Name\nEmail\nPhone\nSubject\nMessage\nSubmit"
+  }
+}

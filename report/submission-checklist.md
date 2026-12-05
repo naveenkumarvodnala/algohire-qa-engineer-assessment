@@ -3,7 +3,7 @@
 Reviewed against the original eight-page assessment on 5 December 2026.
 
 - [x] Product brief covers three user types, four workflows, five ranked risks, assumptions and owner questions.
-- [ ] Complete three genuine 45–60-minute exploratory sessions, including admin and a browser developer-tools comparison. Record actual timestamps, coverage and evidence. The existing short passes are preliminary. The reported booking-conflict error screen remains unconfirmed.
+- [ ] Complete three genuine 45–60-minute exploratory sessions, including admin and browser network comparison. The [coverage matrix](exploratory-coverage.md) links the short timestamped passes and remaining scenarios. A live booking succeeded and was visible in the admin calendar. The generic booking error screen was reproduced with a local 409. Matching it to a live 409 remains pending.
 - [x] Workbook has 35 unique complete cases, all six required layer counts, and eight automation picks with rationales.
 - [x] Newman executed all 24 requests, including the seven-request authenticated lifecycle. Six assertions reproduced the documented contract differences or validation findings.
 - [x] The exact artificial fixture ran twice on hosted PostgreSQL. Both runs produced the same four required result tables and eight audit result tables.
