@@ -5,7 +5,9 @@
 - [Checkout calendar](SITE-01-calendar.png) — checkout date picker shown during the same-day selection check.
 - [Conflict fixture attempt](conflict-run.json) — three future date checks returned no candidate room. No booking POST was sent and no conflict finding was confirmed by this run.
 - [Newman run](api-run.json) — requests and responses with elapsed time, selected headers and assertions. API-01, API-02, DOC-01–DOC-03 and SITE-01.
+- [Postman desktop checks](postman-desktop-run.md) — four observed authentication and booking checks.
 - [SQL run](sql-run.json) — version and required and audit outputs. DATA-01–DATA-03.
+- [Local SQL screenshots](sql-screenshots/) — pgAdmin results for Q1–Q4 and A01.
 - [Playwright runs](playwright-run.txt) — TC-008, TC-015 and TC-017 on Chromium, including the Page Object Model rerun.
 
 - [Final rerun](final-review.json) — fresh browser, Newman, PostgreSQL and Playwright verification summary.

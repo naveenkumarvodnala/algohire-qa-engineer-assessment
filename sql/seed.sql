@@ -53,3 +53,14 @@ INSERT INTO messages VALUES
 (2,1,'Parking','2026-02-02 09:00',FALSE),
 (3,99,'Refund request','2026-02-23 18:30',FALSE),
 (4,8,'Cancellation','2026-02-22 07:45',TRUE);
+
+-- Verify the fixture loaded all five tables.
+SELECT 'rooms' AS table_name, COUNT(*) FROM rooms
+UNION ALL
+SELECT 'guests', COUNT(*) FROM guests
+UNION ALL
+SELECT 'bookings', COUNT(*) FROM bookings
+UNION ALL
+SELECT 'payments', COUNT(*) FROM payments
+UNION ALL
+SELECT 'messages', COUNT(*) FROM messages;
