@@ -2,6 +2,8 @@
 
 Run seed.sql, then queries.sql on PostgreSQL. The assessment clock is 2026-03-01 00:00. The hosted run used PostgreSQL 17.11 on db<>fiddle at 08:04 UTC on 5 December 2026. Full output is in [SQL evidence](../evidence/sql-run.json).
 
+The independent local run on 5 December 2026 used pgAdmin 4 on Windows 10 Pro (build 19045), with the connection labeled PostgreSQL 19. The captured results for Q1–Q4 and A01 matched the expected outputs recorded in the hosted PostgreSQL 17.11 run. [Local execution screenshots](../evidence/sql-screenshots/)
+
 Q1 counts all recorded confirmed bookings linked to a defined room, including defective dates. Q2 groups by guest ID across all statuses. Q3 and Q4 use confirmed positive-length half-open stays. Q4 counts distinct occupied nights.
 
 | Query | Observed rows | Possible cause | Preventive check |
