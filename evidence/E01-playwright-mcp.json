@@ -1,0 +1,209 @@
+{
+  "start": "2026-12-05T16:18:31.717Z",
+  "finished": "2026-12-05T16:18:41.838Z",
+  "environment": {
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "timezone": "Asia/Calcutta",
+    "viewport": [
+      1440,
+      900
+    ],
+    "os": "Windows 10 build 19045"
+  },
+  "browser": "158.0.8127.91",
+  "results": {
+    "accessibility": {
+      "message": "- textbox",
+      "labelTarget": "message",
+      "messageId": "description",
+      "dates": [
+        {
+          "markup": "<input class=\"form-control\" type=\"text\" value=\"05/12/2026\" style=\"\">",
+          "labels": 0
+        },
+        {
+          "markup": "<input class=\"form-control\" type=\"text\" value=\"06/12/2026\" style=\"\">",
+          "labels": 0
+        }
+      ],
+      "dateSnapshots": [
+        "- textbox: 05/12/2026",
+        "- textbox: 06/12/2026"
+      ]
+    },
+    "dateSelection": {
+      "checkin": "05/12/2026",
+      "before": "06/12/2026",
+      "after": "05/12/2026",
+      "sameMarkup": "<div class=\"react-datepicker__day react-datepicker__day--005 react-datepicker__day--today react-datepicker__day--weekend\" tabindex=\"-1\" aria-label=\"Choose Saturday, 5 December 2026\" role=\"gridcell\" title=\"\" aria-disabled=\"false\" aria-current=\"date\" aria-selected=\"false\">5</div>",
+      "earlier": [
+        {
+          "label": "Choose Friday, 4 December 2026",
+          "disabled": "false"
+        }
+      ],
+      "earlierSelection": "04/12/2026",
+      "request": {
+        "url": "https://automationintesting.online/ui-api/room?checkin=2026-12-05&checkout=2026-12-05",
+        "status": 200,
+        "roomCount": 3
+      }
+    },
+    "guestForm": {
+      "url": "https://automationintesting.online/reservation/1?checkin=2027-03-10&checkout=2027-03-12",
+      "empty": {
+        "fields": [
+          {
+            "name": "firstname",
+            "type": "text",
+            "required": false,
+            "valid": true,
+            "typeMismatch": false,
+            "valueMissing": false,
+            "message": ""
+          },
+          {
+            "name": "lastname",
+            "type": "text",
+            "required": false,
+            "valid": true,
+            "typeMismatch": false,
+            "valueMissing": false,
+            "message": ""
+          },
+          {
+            "name": "email",
+            "type": "text",
+            "required": false,
+            "valid": true,
+            "typeMismatch": false,
+            "valueMissing": false,
+            "message": ""
+          },
+          {
+            "name": "phone",
+            "type": "text",
+            "required": false,
+            "valid": true,
+            "typeMismatch": false,
+            "valueMissing": false,
+            "message": ""
+          }
+        ],
+        "feedback": [
+          "- textbox \"Firstname\"",
+          "- textbox \"Lastname\"",
+          "- textbox \"Email\"",
+          "- textbox \"Phone\"",
+          "- button \"Reserve Now\"",
+          "- alert"
+        ],
+        "bookingWrites": 1
+      },
+      "malformedEmail": {
+        "fields": [
+          {
+            "name": "firstname",
+            "type": "text",
+            "required": false,
+            "valid": true,
+            "typeMismatch": false,
+            "valueMissing": false,
+            "message": ""
+          },
+          {
+            "name": "lastname",
+            "type": "text",
+            "required": false,
+            "valid": true,
+            "typeMismatch": false,
+            "valueMissing": false,
+            "message": ""
+          },
+          {
+            "name": "email",
+            "type": "text",
+            "required": false,
+            "valid": true,
+            "typeMismatch": false,
+            "valueMissing": false,
+            "message": ""
+          },
+          {
+            "name": "phone",
+            "type": "text",
+            "required": false,
+            "valid": true,
+            "typeMismatch": false,
+            "valueMissing": false,
+            "message": ""
+          }
+        ],
+        "feedback": [
+          "- textbox \"Firstname\": Synthetic",
+          "- textbox \"Lastname\": Guest",
+          "- textbox \"Email\": invalid-email",
+          "- textbox \"Phone\": \"07700900123\"",
+          "- button \"Reserve Now\"",
+          "- alert"
+        ],
+        "bookingWrites": 2
+      }
+    }
+  },
+  "traffic": [
+    {
+      "method": "GET",
+      "url": "https://automationintesting.online/ui-api/branding",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://automationintesting.online/ui-api/room",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://automationintesting.online/ui-api/room?checkin=2026-12-05&checkout=2026-12-05",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://automationintesting.online/ui-api/room/1",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://automationintesting.online/ui-api/branding",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://automationintesting.online/ui-api/report/room/1",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://automationintesting.online/ui-api/room",
+      "status": 200
+    }
+  ],
+  "writes": [
+    {
+      "method": "POST",
+      "url": "https://automationintesting.online/cdn-cgi/rum?"
+    },
+    {
+      "method": "POST",
+      "url": "https://automationintesting.online/cdn-cgi/rum?"
+    },
+    {
+      "method": "POST",
+      "url": "https://automationintesting.online/ui-api/booking"
+    },
+    {
+      "method": "POST",
+      "url": "https://automationintesting.online/ui-api/booking"
+    }
+  ]
+}

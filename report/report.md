@@ -29,6 +29,8 @@ The planned time box is 45–60 minutes for each charter. The browser passes bel
 
 Charter. Tour the home page, contact form, availability and room navigation, then follow one owned synthetic booking through confirmation and recovery. Use a feature tour and boundary analysis. Observed the room catalogue, date fields, contact DOM, two-night price quote and guest form. The message label pointed at a different ID and the date controls had no associated labels. Three date ranges for the isolated conflict fixture returned no available rooms. No booking POST was attempted in that run. Mobile and contact writes remain pending. Ask whether contact submission should move focus to the first invalid field.
 
+**Playwright MCP follow-up, 5 December 2026.** A targeted retest on Windows 10 build 19045, headless Chrome 158.0.8127.91, 1440 × 900, Asia/Calcutta. The evidence records UTC timestamps and the HTTP responses. The home page opened and Reserve Now exposed the four guest fields (**Passed**). The date and contact accessibility findings were **Reconfirmed** as UI-01 and UI-02. Same-day availability was **Reconfirmed** as SITE-01, pending confirmation of the minimum-night rule. The checkout picker also accepted a date before check-in (**New**, E01-BUG-01). Empty fields and a malformed email each triggered an attempted booking POST (**Needs investigation**, E01-BUG-02). Playwright intercepted both POSTs locally. Server validation, successful booking and confirmation were **Not Tested**. This follow-up was a short retest within E-01 and did not complete the charter's planned time box. See [Playwright MCP evidence](../evidence/E01-playwright-mcp.json).
+
 ### E-02 — Admin access and inventory operations
 
 Charter. Follow the owner tour through sign-in, room management, calendar, inbox and sign-out. Use state-transition testing to compare signed-out, signed-in and post-logout behavior. Invalid credentials returned 401 with visible feedback. Valid credentials returned 200 and Room navigation appeared. The Report and Messages destinations opened at /admin/report and /admin/message. Logout returned 500 on repeated attempts. Room edit, deletion, detailed booking-calendar checks and the owned-message lifecycle remain pending.
@@ -54,6 +56,28 @@ Run the exact fixture in seed.sql, then queries.sql on PostgreSQL. The hosted ev
 ## Part 6 — Evidence-backed issues
 
 For website cases, use the browser environment in Part 2 and evidence/website-run.json. For Restful-booker cases, use Newman on Node v20.19.0 on Windows, UTC timestamps, evidence/api-run.json. For data cases, use PostgreSQL 17.11 on db<>fiddle with the assessment fixture and evidence/sql-run.json. Severity concerns observed impact; priority is the proposed remediation order.
+
+### E01-BUG-01 — Checkout picker accepts a date before check-in
+
+- **Module:** Guest Booking · Availability
+- **Severity:** Medium · **Priority:** P1
+- **Environment:** Windows 10 build 19045, headless Chrome 158.0.8127.91, 1440 × 900, Asia/Calcutta, 5 December 2026.
+- **Steps to reproduce:** Open the home page. With check-in set to 5 December 2026, open the checkout picker and select 5 December. Click Check Availability, reopen checkout and select 4 December.
+- **Expected result:** A checkout date before check-in is disabled or rejected with clear feedback so the form retains a valid date order.
+- **Actual result:** The picker marked 4 December enabled and accepted it while check-in stayed at 5 December. Check Availability was not submitted for the reversed range.
+- **Evidence:** [Checkout screenshot](../evidence/E01-reversed-checkout.png) and [Playwright MCP trace](../evidence/E01-playwright-mcp.json). No reversed-range request or HTTP status was captured.
+- **Status:** New
+
+### E01-BUG-02 — Guest form attempts to submit empty fields and a malformed email
+
+- **Module:** Guest Booking · Guest details
+- **Severity:** Low (proposed) · **Priority:** P2 (proposed)
+- **Environment:** Windows 10 build 19045, headless Chrome 158.0.8127.91, 1440 × 900, Asia/Calcutta, 5 December 2026.
+- **Steps to reproduce:** Open the Single Room reservation for 10–12 March 2027 and click Reserve Now to reveal the guest form. Click Reserve Now with the form empty. Fill the name and phone fields with synthetic values, enter `invalid-email` in Email, and click Reserve Now again.
+- **Expected result:** For client-side validation, show field-level feedback and prevent submission until the required fields and email format are valid.
+- **Actual result:** Both attempts dispatched `POST /ui-api/booking`. The email field used a text input and the browser reported the fields as valid. Server validation may still provide actionable feedback.
+- **Evidence:** [Empty guest form screenshot](../evidence/E01-guest-validation.png) and [Playwright MCP trace](../evidence/E01-playwright-mcp.json). Both requests were intercepted before reaching the server, so there is no HTTP status.
+- **Status:** Needs investigation
 
 ### UI-01 — Contact Message textarea has no accessible name | Confirmed accessibility
 

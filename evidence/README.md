@@ -1,5 +1,7 @@
 # Evidence index
 
+- [E-01 Playwright MCP retest](E01-playwright-mcp.json) — timestamps, browser environment, accessibility snapshots, availability request and intercepted guest booking requests. Screenshots show the [contact form](E01-contact-accessibility.png), [checkout picker](E01-checkout-calendar.png), [reversed checkout](E01-reversed-checkout.png) and [empty guest form](E01-guest-validation.png).
+
 - [Website run](website-run.json) — browser exploration, website availability and replay, logout and form labels. E-01–E-03, UI-01–UI-03 and SITE-01.
 - [Contact form](UI-01-contact.png) — visible label paired with DOM evidence.
 - [Checkout calendar](SITE-01-calendar.png) — checkout date picker shown during the same-day selection check.
