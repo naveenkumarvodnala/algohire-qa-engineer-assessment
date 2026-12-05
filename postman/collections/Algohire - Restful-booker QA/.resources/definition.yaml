@@ -1,7 +1,0 @@
-$kind: collection
-name: Algohire | Restful-booker QA
-description: Use only in the designated practice environment. Requests 05–13 form one chained run. Two analogue requests assert the desired 400 contract and intentionally flag acceptance of invalid stays. Run sequentially with the sanitized environment populated locally. Restful-booker and the website are independent services.
-variables:
-  analogueId: ""
-  runLabel: ""
-  token: ""
