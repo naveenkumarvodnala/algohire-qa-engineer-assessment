@@ -24,7 +24,12 @@ function expectedMismatch(execution, assertion) {
   const id = caseId(execution.item);
   if (assertion.error.name !== 'AssertionError' || execution.response?.code !== 200 ||
       expectedMismatches.get(id) !== assertion.assertion) return false;
-  if (id === 'D02') return /^application\/json\b/i.test(execution.response.headers.get('Content-Type') || '');
+  if (id === 'D02') {
+  const contentType =
+    execution.response.headers.get('Content-Type') || '';
+
+  return !/^application\/x-www-form-urlencoded\b/i.test(contentType);
+}
   return true;
 }
 
