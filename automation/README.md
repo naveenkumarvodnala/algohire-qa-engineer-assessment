@@ -18,4 +18,4 @@ node --env-file=.env node_modules/@playwright/test/cli.js test
 
 Run npm run typecheck for the TypeScript checks and npm run test:report for the HTML report. The invalid sign-in uses freshly generated synthetic input. The availability check is read-only. Screenshot, video and trace capture are disabled to protect entered credentials and authenticated traffic.
 
-The manually dispatched GitHub workflow runs the same suite. Configure the two environment variable names as Actions secrets for the valid sign-in case. GitHub execution is pending publication.
+The GitHub workflow runs the same suite on pushes and pull requests to `main` and by manual dispatch. Configure the two environment variable names as Actions secrets for the valid sign-in case. The workflow uploads the HTML report, JUnit XML and test log.

@@ -1,0 +1,40 @@
+name: Newman API checks
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: restful-booker-practice
+
+jobs:
+  newman:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - name: Install Newman
+        run: npm install --prefix "$RUNNER_TEMP/newman" --no-audit --no-fund newman@6.2.3
+      - name: Run collection and write sanitized reports
+        env:
+          NODE_PATH: ${{ runner.temp }}/newman/node_modules
+          API_REPORT_DIR: ${{ runner.temp }}/api-results
+          RESTFUL_BOOKER_USERNAME: ${{ secrets.RESTFUL_BOOKER_USERNAME }}
+          RESTFUL_BOOKER_PASSWORD: ${{ secrets.RESTFUL_BOOKER_PASSWORD }}
+        run: node api/run-ci.cjs
+      - uses: actions/upload-artifact@v6
+        if: ${{ !cancelled() }}
+        with:
+          name: newman-results
+          path: ${{ runner.temp }}/api-results/
+          if-no-files-found: warn
+          retention-days: 7

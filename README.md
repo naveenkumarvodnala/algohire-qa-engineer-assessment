@@ -9,11 +9,18 @@ QA coverage for Shady Meadows B&B, the independent Restful-booker API, and the a
 | [Postman collection](api/collection.json) and [environment](api/environment.json) | Authenticated lifecycle, contract checks and website replay |
 | [SQL queries](sql/queries.sql), [fixture](sql/seed.sql) and [audit](sql/audit.md) | Four required queries and eight audit queries |
 | [Evidence](evidence/README.md) | Browser, Newman, PostgreSQL and Playwright runs |
-| [Playwright](automation/README.md) and [CI](.github/workflows/playwright.yml) | Three locally passing Chromium checks and a manual workflow |
+| [Playwright](automation/README.md) and [CI](.github/workflows/playwright.yml) | Chromium and PostgreSQL workflows, plus [Newman checks](.github/workflows/api-tests.yml) |
 | [Traceability matrix](report/traceability.md) | Coverage, evidence and remaining work |
 | [Exploratory coverage](report/exploratory-coverage.md) | E-01 to E-03 scenario status and manual follow-up |
 
 See the [final submission checklist](report/submission-checklist.md).
+
+## GitHub Actions
+
+GitHub verified these runs on `main` at `6c906e6` on 5 December 2026. The workflow files and CI runner are included in the working submission tree. The exploratory branch has no verified Actions run.
+
+- Newman reported 74 results, six expected contract mismatches and zero unexpected failures. [Run 47539575103](https://github.com/naveenkumarvodnala/algohire-qa-engineer-assessment/actions/runs/47539575103)
+- The PostgreSQL 17 job loaded the fixture and executed the queries successfully. The Chromium job passed TC-008 and TC-015 and skipped TC-017, which requires demo credentials. The earlier local run passed all three. [Run 47539435719](https://github.com/naveenkumarvodnala/algohire-qa-engineer-assessment/actions/runs/47539435719)
 
 ## Environment and execution
 
@@ -25,7 +32,7 @@ On db<>fiddle select PostgreSQL, run sql/seed.sql before sql/queries.sql and com
 
 ## Walkthrough
 
-Video URL pending. Keep the recording under three minutes. Run the short chain live and explain status, body, header and timing assertions without revealing credential or token values. Then reproduce DATA-01 with query A01 and show the two overlapping bookings. Upload the recording to Drive or Loom with viewer access, add the URL to the README and assessment form, and verify the repository and video links in a private browser window.
+Video URL pending. The [walkthrough script](report/walkthrough-script.md) targets 2 minutes 45 seconds. It runs the seven-request API chain live, explains the assertions, and reproduces DATA-01 with query A01. Upload the recording to Drive or Loom with viewer access, add the URL here and in the assessment form, and open the repository and video in a private browser window.
 
 ## AI use
 

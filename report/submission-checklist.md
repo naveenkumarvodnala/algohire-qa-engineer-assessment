@@ -7,12 +7,14 @@ Reviewed against the original eight-page assessment on 5 December 2026.
 - [x] Workbook has 35 unique complete cases, all six required layer counts, and eight automation picks with rationales.
 - [x] Newman executed all 24 requests, including the seven-request authenticated lifecycle. Six assertions reproduced the documented contract differences or validation findings.
 - [x] The exact artificial fixture ran twice on hosted PostgreSQL. Both runs produced the same four required result tables and eight audit result tables.
-- [x] Eleven issues map to reproducible browser, API or SQL evidence. The same-day website observation is reported separately with the proposed minimum-night rule.
-- [x] The report includes the one-page strategy and refers to the evidence index. Credentials and tokens in published payloads are blank or redacted.
-- [x] TypeScript and three Playwright checks passed in a local rerun. GitHub Actions remains unexecuted.
+- [x] Evidence-backed issues cover browser, API and SQL. E03-BUG-01 confirms incorrect availability for an occupied night. Second-booking acceptance remains untested.
+- [x] The report includes the one-page strategy and refers to the evidence index.
+- [x] Newman CI succeeded on `main` at `6c906e6`. The job reported 74 results, six expected mismatches and zero unexpected failures. [Run 47539575103](https://github.com/naveenkumarvodnala/algohire-qa-engineer-assessment/actions/runs/47539575103)
+- [x] PostgreSQL fixture and queries and the Chromium job succeeded on the same `main` commit. Chromium reported two passed and one skipped. The local Chromium run passed three. [Run 47539435719](https://github.com/naveenkumarvodnala/algohire-qa-engineer-assessment/actions/runs/47539435719)
+- [ ] If CI is required on the final submission commit, verify the workflow jobs at that SHA. Provide the demo credentials through GitHub Actions secrets to exercise TC-017.
 - [ ] Record and add the walkthrough URL. The video must be three minutes or less, run the chain live and reproduce the highest-impact issue.
-- [ ] Approve publication and decide how to remove the historical credential and personal author email from the public branch. Keep the source assessment PDF and local settings outside Git.
-- [ ] After approval, publish before 6 December 2026 at 23:59 IST, run the manual workflow if CI evidence is desired, and open the public repository and video links in a private window.
+- [ ] Resolve the visible token in the Postman authentication screenshot and approve a plan for the historical password and personal Git email metadata. See the [readiness audit](submission-readiness.md).
+- [ ] After approval, publish the intended final revision before 6 December 2026 at 23:59 IST and open the public repository and video links in a private window.
 
 ## Local verification commands
 

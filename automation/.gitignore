@@ -1,3 +1,4 @@
 /reference
+/ci-logs/
 /.vscode/
 /.env.*

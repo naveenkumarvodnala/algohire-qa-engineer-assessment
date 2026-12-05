@@ -16,7 +16,8 @@ Source is the original eight-page Algohire QA Engineer assessment.
 | Bonus, p. 7. Three automated cases and README | Executed | Playwright TC-008, TC-015 and TC-017 passed on Chromium |
 | Submission, pp. 7–8. README, report, workbook, API, SQL, evidence, public repo and private-window validation | Local artifacts prepared | GitHub MCP confirms existing repository is public. Content publication requires push approval. Verify public artifacts and video together after publication |
 | Walkthrough, pp. 7–8. Three minutes or less, live chain and most important issue | Pending | README has recording outline and video URL placeholder |
-| CI addition. GitHub Actions with secrets and artifact upload | Configured locally | Manual workflow. Run pending publication and secret configuration |
+| CI addition. Newman | Verified on `main` | `6c906e6`, 74 results, six expected mismatches and zero unexpected failures. Manual Newman job is guarded to run on `main`. [Run 47539575103](https://github.com/naveenkumarvodnala/algohire-qa-engineer-assessment/actions/runs/47539575103) |
+| CI addition. Playwright and PostgreSQL | Verified on `main` | `6c906e6`, TypeScript passed, Chromium two passed and TC-017 skipped, PostgreSQL 17 fixture and query execution passed. [Run 47539435719](https://github.com/naveenkumarvodnala/algohire-qa-engineer-assessment/actions/runs/47539435719) |
 
 ## Prioritization
 
