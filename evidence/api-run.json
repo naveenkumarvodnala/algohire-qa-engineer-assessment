@@ -1,0 +1,954 @@
+{
+  "startedAt": "2026-12-05T08:17:54.853Z",
+  "endedAt": "2026-12-05T08:18:07.036Z",
+  "os": "10.0.19045",
+  "node": "v20.19.0",
+  "timezone": "UTC timestamps",
+  "credentialsConfigured": true,
+  "executions": [
+    {
+      "case": "01 Health",
+      "request": {
+        "method": "GET",
+        "url": "https://restful-booker.herokuapp.com/ping",
+        "headers": [
+          {
+            "Accept": "*/*"
+          }
+        ]
+      },
+      "response": {
+        "status": 201,
+        "timeMs": 853,
+        "headers": [
+          {
+            "Content-Type": "text/plain; charset=utf-8"
+          }
+        ],
+        "body": "Created"
+      },
+      "assertions": [
+        {
+          "name": "HTTP status",
+          "result": "passed"
+        },
+        {
+          "name": "Response within 15 seconds",
+          "result": "passed"
+        },
+        {
+          "name": "Health body",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "case": "02 List filtered by synthetic surname",
+      "request": {
+        "method": "GET",
+        "url": "https://restful-booker.herokuapp.com/booking?lastname=QA-No-Matching-Guest",
+        "headers": [
+          {
+            "Accept": "*/*"
+          }
+        ]
+      },
+      "response": {
+        "status": 200,
+        "timeMs": 328,
+        "headers": [
+          {
+            "Content-Type": "application/json; charset=utf-8"
+          }
+        ],
+        "body": "[]"
+      },
+      "assertions": [
+        {
+          "name": "HTTP status",
+          "result": "passed"
+        },
+        {
+          "name": "Response within 15 seconds",
+          "result": "passed"
+        },
+        {
+          "name": "JSON content type",
+          "result": "passed"
+        },
+        {
+          "name": "List has no matches",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "case": "03 Wrong credentials",
+      "request": {
+        "method": "POST",
+        "url": "https://restful-booker.herokuapp.com/auth",
+        "headers": [
+          {
+            "Content-Type": "application/json"
+          },
+          {
+            "Accept": "*/*"
+          }
+        ],
+        "body": "{\n  \"username\": \"[redacted]\",\n  \"password\": \"[redacted]\"\n}"
+      },
+      "response": {
+        "status": 200,
+        "timeMs": 240,
+        "headers": [
+          {
+            "Content-Type": "application/json; charset=utf-8"
+          }
+        ],
+        "body": "{\"reason\":\"Bad credentials\"}"
+      },
+      "assertions": [
+        {
+          "name": "HTTP status",
+          "result": "passed"
+        },
+        {
+          "name": "Response within 15 seconds",
+          "result": "passed"
+        },
+        {
+          "name": "JSON content type",
+          "result": "passed"
+        },
+        {
+          "name": "No session issued",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "case": "04 Credentials with wrong HTTP method",
+      "request": {
+        "method": "GET",
+        "url": "https://restful-booker.herokuapp.com/auth",
+        "headers": [
+          {
+            "Accept": "*/*"
+          }
+        ]
+      },
+      "response": {
+        "status": 404,
+        "timeMs": 242,
+        "headers": [
+          {
+            "Content-Type": "text/plain; charset=utf-8"
+          }
+        ],
+        "body": "Not Found"
+      },
+      "assertions": [
+        {
+          "name": "HTTP status",
+          "result": "passed"
+        },
+        {
+          "name": "Response within 15 seconds",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "case": "05 Authenticate and start fresh chain",
+      "request": {
+        "method": "POST",
+        "url": "https://restful-booker.herokuapp.com/auth",
+        "headers": [
+          {
+            "Content-Type": "application/json"
+          },
+          {
+            "Accept": "*/*"
+          }
+        ],
+        "body": "{\n  \"username\": \"[redacted]\",\n  \"password\": \"[redacted]\"\n}"
+      },
+      "response": {
+        "status": 200,
+        "timeMs": 263,
+        "headers": [
+          {
+            "Content-Type": "application/json; charset=utf-8"
+          }
+        ],
+        "body": "{\"token\":\"[redacted]\"}"
+      },
+      "assertions": [
+        {
+          "name": "HTTP status",
+          "result": "passed"
+        },
+        {
+          "name": "Response within 15 seconds",
+          "result": "passed"
+        },
+        {
+          "name": "JSON content type",
+          "result": "passed"
+        },
+        {
+          "name": "Token is present",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "case": "06 Create synthetic booking",
+      "request": {
+        "method": "POST",
+        "url": "https://restful-booker.herokuapp.com/booking",
+        "headers": [
+          {
+            "Content-Type": "application/json"
+          },
+          {
+            "Accept": "*/*"
+          }
+        ],
+        "body": "{\n  \"firstname\": \"QA\",\n  \"lastname\": \"QA-3c6f93f9-df69-4f18-9cfb-dd46b839d04b\",\n  \"totalprice\": 120,\n  \"depositpaid\": true,\n  \"bookingdates\": {\n    \"checkin\": \"2027-03-10\",\n    \"checkout\": \"2027-03-12\"\n  },\n  \"additionalneeds\": \"Breakfast\"\n}"
+      },
+      "response": {
+        "status": 200,
+        "timeMs": 261,
+        "headers": [
+          {
+            "Content-Type": "application/json; charset=utf-8"
+          }
+        ],
+        "body": "{\"bookingid\":3681,\"booking\":{\"firstname\":\"QA\",\"lastname\":\"QA-3c6f93f9-df69-4f18-9cfb-dd46b839d04b\",\"totalprice\":120,\"depositpaid\":true,\"bookingdates\":{\"checkin\":\"2027-03-10\",\"checkout\":\"2027-03-12\"},\"additionalneeds\":\"Breakfast\"}}"
+      },
+      "assertions": [
+        {
+          "name": "HTTP status",
+          "result": "passed"
+        },
+        {
+          "name": "Response within 15 seconds",
+          "result": "passed"
+        },
+        {
+          "name": "JSON content type",
+          "result": "passed"
+        },
+        {
+          "name": "New booking is echoed with an integer ID",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "case": "07 Read synthetic booking",
+      "request": {
+        "method": "GET",
+        "url": "https://restful-booker.herokuapp.com/booking/3681",
+        "headers": [
+          {
+            "Accept": "*/*"
+          }
+        ]
+      },
+      "response": {
+        "status": 200,
+        "timeMs": 236,
+        "headers": [
+          {
+            "Content-Type": "application/json; charset=utf-8"
+          }
+        ],
+        "body": "{\"firstname\":\"QA\",\"lastname\":\"QA-3c6f93f9-df69-4f18-9cfb-dd46b839d04b\",\"totalprice\":120,\"depositpaid\":true,\"bookingdates\":{\"checkin\":\"2027-03-10\",\"checkout\":\"2027-03-12\"},\"additionalneeds\":\"Breakfast\"}"
+      },
+      "assertions": [
+        {
+          "name": "HTTP status",
+          "result": "passed"
+        },
+        {
+          "name": "Response within 15 seconds",
+          "result": "passed"
+        },
+        {
+          "name": "JSON content type",
+          "result": "passed"
+        },
+        {
+          "name": "Booking fields",
+          "result": "passed"
+        },
+        {
+          "name": "Run owns booking",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "case": "08 Missing credentials update",
+      "request": {
+        "method": "PUT",
+        "url": "https://restful-booker.herokuapp.com/booking/3681",
+        "headers": [
+          {
+            "Content-Type": "application/json"
+          },
+          {
+            "Accept": "*/*"
+          }
+        ],
+        "body": "{\n  \"firstname\": \"QA\",\n  \"lastname\": \"QA-3c6f93f9-df69-4f18-9cfb-dd46b839d04b\",\n  \"totalprice\": 120,\n  \"depositpaid\": true,\n  \"bookingdates\": {\n    \"checkin\": \"2027-03-10\",\n    \"checkout\": \"2027-03-12\"\n  },\n  \"additionalneeds\": \"Breakfast\"\n}"
+      },
+      "response": {
+        "status": 403,
+        "timeMs": 248,
+        "headers": [
+          {
+            "Content-Type": "text/plain; charset=utf-8"
+          }
+        ],
+        "body": "Forbidden"
+      },
+      "assertions": [
+        {
+          "name": "HTTP status",
+          "result": "passed"
+        },
+        {
+          "name": "Response within 15 seconds",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "case": "09 Invalid token update",
+      "request": {
+        "method": "PUT",
+        "url": "https://restful-booker.herokuapp.com/booking/3681",
+        "headers": [
+          {
+            "Content-Type": "application/json"
+          },
+          {
+            "Accept": "*/*"
+          }
+        ],
+        "body": "{\n  \"firstname\": \"QA\",\n  \"lastname\": \"QA-3c6f93f9-df69-4f18-9cfb-dd46b839d04b\",\n  \"totalprice\": 120,\n  \"depositpaid\": true,\n  \"bookingdates\": {\n    \"checkin\": \"2027-03-10\",\n    \"checkout\": \"2027-03-12\"\n  },\n  \"additionalneeds\": \"Breakfast\"\n}"
+      },
+      "response": {
+        "status": 403,
+        "timeMs": 243,
+        "headers": [
+          {
+            "Content-Type": "text/plain; charset=utf-8"
+          }
+        ],
+        "body": "Forbidden"
+      },
+      "assertions": [
+        {
+          "name": "HTTP status",
+          "result": "passed"
+        },
+        {
+          "name": "Response within 15 seconds",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "case": "10 Full update with token cookie",
+      "request": {
+        "method": "PUT",
+        "url": "https://restful-booker.herokuapp.com/booking/3681",
+        "headers": [
+          {
+            "Content-Type": "application/json"
+          },
+          {
+            "Accept": "*/*"
+          }
+        ],
+        "body": "{\n  \"firstname\": \"QA\",\n  \"lastname\": \"QA-3c6f93f9-df69-4f18-9cfb-dd46b839d04b\",\n  \"totalprice\": 140,\n  \"depositpaid\": true,\n  \"bookingdates\": {\n    \"checkin\": \"2027-03-10\",\n    \"checkout\": \"2027-03-12\"\n  },\n  \"additionalneeds\": \"Breakfast\"\n}"
+      },
+      "response": {
+        "status": 200,
+        "timeMs": 254,
+        "headers": [
+          {
+            "Content-Type": "application/json; charset=utf-8"
+          }
+        ],
+        "body": "{\"firstname\":\"QA\",\"lastname\":\"QA-3c6f93f9-df69-4f18-9cfb-dd46b839d04b\",\"totalprice\":140,\"depositpaid\":true,\"bookingdates\":{\"checkin\":\"2027-03-10\",\"checkout\":\"2027-03-12\"},\"additionalneeds\":\"Breakfast\"}"
+      },
+      "assertions": [
+        {
+          "name": "HTTP status",
+          "result": "passed"
+        },
+        {
+          "name": "Response within 15 seconds",
+          "result": "passed"
+        },
+        {
+          "name": "JSON content type",
+          "result": "passed"
+        },
+        {
+          "name": "Booking fields",
+          "result": "passed"
+        },
+        {
+          "name": "Updated price",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "case": "11 Partial update with Basic auth",
+      "request": {
+        "method": "PATCH",
+        "url": "https://restful-booker.herokuapp.com/booking/3681",
+        "headers": [
+          {
+            "Content-Type": "application/json"
+          },
+          {
+            "Accept": "*/*"
+          }
+        ],
+        "body": "{\n  \"additionalneeds\": \"Late arrival\"\n}"
+      },
+      "response": {
+        "status": 200,
+        "timeMs": 240,
+        "headers": [
+          {
+            "Content-Type": "application/json; charset=utf-8"
+          }
+        ],
+        "body": "{\"firstname\":\"QA\",\"lastname\":\"QA-3c6f93f9-df69-4f18-9cfb-dd46b839d04b\",\"totalprice\":140,\"depositpaid\":true,\"bookingdates\":{\"checkin\":\"2027-03-10\",\"checkout\":\"2027-03-12\"},\"additionalneeds\":\"Late arrival\"}"
+      },
+      "assertions": [
+        {
+          "name": "HTTP status",
+          "result": "passed"
+        },
+        {
+          "name": "Response within 15 seconds",
+          "result": "passed"
+        },
+        {
+          "name": "JSON content type",
+          "result": "passed"
+        },
+        {
+          "name": "Booking fields",
+          "result": "passed"
+        },
+        {
+          "name": "Patch preserves total",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "case": "D00 Surname-only filter control",
+      "request": {
+        "method": "GET",
+        "url": "https://restful-booker.herokuapp.com/booking?lastname=QA-3c6f93f9-df69-4f18-9cfb-dd46b839d04b",
+        "headers": [
+          {
+            "Accept": "*/*"
+          }
+        ]
+      },
+      "response": {
+        "status": 200,
+        "timeMs": 239,
+        "headers": [
+          {
+            "Content-Type": "application/json; charset=utf-8"
+          }
+        ],
+        "body": "[{\"bookingid\":3681}]"
+      },
+      "assertions": [
+        {
+          "name": "HTTP status",
+          "result": "passed"
+        },
+        {
+          "name": "Response within 15 seconds",
+          "result": "passed"
+        },
+        {
+          "name": "JSON content type",
+          "result": "passed"
+        },
+        {
+          "name": "The exact surname locates the owned booking",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "case": "D01 Checkout lower-bound filter",
+      "request": {
+        "method": "GET",
+        "url": "https://restful-booker.herokuapp.com/booking?lastname=QA-3c6f93f9-df69-4f18-9cfb-dd46b839d04b&checkout=2027-03-11",
+        "headers": [
+          {
+            "Accept": "*/*"
+          }
+        ]
+      },
+      "response": {
+        "status": 200,
+        "timeMs": 252,
+        "headers": [
+          {
+            "Content-Type": "application/json; charset=utf-8"
+          }
+        ],
+        "body": "[]"
+      },
+      "assertions": [
+        {
+          "name": "HTTP status",
+          "result": "passed"
+        },
+        {
+          "name": "Response within 15 seconds",
+          "result": "passed"
+        },
+        {
+          "name": "JSON content type",
+          "result": "passed"
+        },
+        {
+          "name": "Booking ending March 12 meets the documented lower bound",
+          "result": "failed"
+        }
+      ]
+    },
+    {
+      "case": "D02 URL-encoded booking representation",
+      "request": {
+        "method": "GET",
+        "url": "https://restful-booker.herokuapp.com/booking/3681",
+        "headers": [
+          {
+            "Accept": "application/x-www-form-urlencoded"
+          }
+        ]
+      },
+      "response": {
+        "status": 200,
+        "timeMs": 247,
+        "headers": [
+          {
+            "Content-Type": "text/html; charset=utf-8"
+          }
+        ],
+        "body": "formurlencoded is not a function"
+      },
+      "assertions": [
+        {
+          "name": "HTTP status",
+          "result": "passed"
+        },
+        {
+          "name": "Response within 15 seconds",
+          "result": "passed"
+        },
+        {
+          "name": "Documented URL-encoded response",
+          "result": "failed"
+        }
+      ]
+    },
+    {
+      "case": "12 Delete owned booking with token",
+      "request": {
+        "method": "DELETE",
+        "url": "https://restful-booker.herokuapp.com/booking/3681",
+        "headers": [
+          {
+            "Accept": "*/*"
+          }
+        ]
+      },
+      "response": {
+        "status": 201,
+        "timeMs": 252,
+        "headers": [
+          {
+            "Content-Type": "text/plain; charset=utf-8"
+          }
+        ],
+        "body": "Created"
+      },
+      "assertions": [
+        {
+          "name": "HTTP status",
+          "result": "passed"
+        },
+        {
+          "name": "Response within 15 seconds",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "case": "13 Confirm deletion",
+      "request": {
+        "method": "GET",
+        "url": "https://restful-booker.herokuapp.com/booking/3681",
+        "headers": [
+          {
+            "Accept": "*/*"
+          }
+        ]
+      },
+      "response": {
+        "status": 404,
+        "timeMs": 248,
+        "headers": [
+          {
+            "Content-Type": "text/plain; charset=utf-8"
+          }
+        ],
+        "body": "Not Found"
+      },
+      "assertions": [
+        {
+          "name": "HTTP status",
+          "result": "passed"
+        },
+        {
+          "name": "Response within 15 seconds",
+          "result": "passed"
+        },
+        {
+          "name": "Deleted booking is missing",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "case": "14 Reversed stay analogue",
+      "request": {
+        "method": "POST",
+        "url": "https://restful-booker.herokuapp.com/booking",
+        "headers": [
+          {
+            "Content-Type": "application/json"
+          },
+          {
+            "Accept": "*/*"
+          }
+        ],
+        "body": "{\n  \"firstname\": \"QA\",\n  \"lastname\": \"QA-3c6f93f9-df69-4f18-9cfb-dd46b839d04b\",\n  \"totalprice\": 120,\n  \"depositpaid\": true,\n  \"bookingdates\": {\n    \"checkin\": \"2027-03-10\",\n    \"checkout\": \"2027-03-09\"\n  },\n  \"additionalneeds\": \"Breakfast\"\n}"
+      },
+      "response": {
+        "status": 200,
+        "timeMs": 283,
+        "headers": [
+          {
+            "Content-Type": "application/json; charset=utf-8"
+          }
+        ],
+        "body": "{\"bookingid\":3716,\"booking\":{\"firstname\":\"QA\",\"lastname\":\"QA-3c6f93f9-df69-4f18-9cfb-dd46b839d04b\",\"totalprice\":120,\"depositpaid\":true,\"bookingdates\":{\"checkin\":\"2027-03-10\",\"checkout\":\"2027-03-09\"},\"additionalneeds\":\"Breakfast\"}}"
+      },
+      "assertions": [
+        {
+          "name": "HTTP status",
+          "result": "failed"
+        },
+        {
+          "name": "Response within 15 seconds",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "case": "15 Clean up reversed stay when created",
+      "request": {
+        "method": "DELETE",
+        "url": "https://restful-booker.herokuapp.com/booking/3716",
+        "headers": [
+          {
+            "Accept": "*/*"
+          }
+        ]
+      },
+      "response": {
+        "status": 201,
+        "timeMs": 316,
+        "headers": [
+          {
+            "Content-Type": "text/plain; charset=utf-8"
+          }
+        ],
+        "body": "Created"
+      },
+      "assertions": [
+        {
+          "name": "HTTP status",
+          "result": "passed"
+        },
+        {
+          "name": "Response within 15 seconds",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "case": "16 Zero-night stay analogue",
+      "request": {
+        "method": "POST",
+        "url": "https://restful-booker.herokuapp.com/booking",
+        "headers": [
+          {
+            "Content-Type": "application/json"
+          },
+          {
+            "Accept": "*/*"
+          }
+        ],
+        "body": "{\n  \"firstname\": \"QA\",\n  \"lastname\": \"QA-3c6f93f9-df69-4f18-9cfb-dd46b839d04b\",\n  \"totalprice\": 120,\n  \"depositpaid\": true,\n  \"bookingdates\": {\n    \"checkin\": \"2027-03-10\",\n    \"checkout\": \"2027-03-10\"\n  },\n  \"additionalneeds\": \"Breakfast\"\n}"
+      },
+      "response": {
+        "status": 200,
+        "timeMs": 237,
+        "headers": [
+          {
+            "Content-Type": "application/json; charset=utf-8"
+          }
+        ],
+        "body": "{\"bookingid\":3721,\"booking\":{\"firstname\":\"QA\",\"lastname\":\"QA-3c6f93f9-df69-4f18-9cfb-dd46b839d04b\",\"totalprice\":120,\"depositpaid\":true,\"bookingdates\":{\"checkin\":\"2027-03-10\",\"checkout\":\"2027-03-10\"},\"additionalneeds\":\"Breakfast\"}}"
+      },
+      "assertions": [
+        {
+          "name": "HTTP status",
+          "result": "failed"
+        },
+        {
+          "name": "Response within 15 seconds",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "case": "17 Clean up zero-night stay when created",
+      "request": {
+        "method": "DELETE",
+        "url": "https://restful-booker.herokuapp.com/booking/3721",
+        "headers": [
+          {
+            "Accept": "*/*"
+          }
+        ]
+      },
+      "response": {
+        "status": 201,
+        "timeMs": 242,
+        "headers": [
+          {
+            "Content-Type": "text/plain; charset=utf-8"
+          }
+        ],
+        "body": "Created"
+      },
+      "assertions": [
+        {
+          "name": "HTTP status",
+          "result": "passed"
+        },
+        {
+          "name": "Response within 15 seconds",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "case": "18 Website availability replay",
+      "request": {
+        "method": "GET",
+        "url": "https://automationintesting.online/ui-api/room?checkin=2026-12-05&checkout=2026-12-06",
+        "headers": [
+          {
+            "Accept": "*/*"
+          }
+        ]
+      },
+      "response": {
+        "status": 200,
+        "timeMs": 1900,
+        "headers": [
+          {
+            "Content-Type": "application/json"
+          }
+        ],
+        "body": "{\"rooms\": [{\"roomid\": 1, \"type\": \"Single\", \"roomPrice\": 100}, {\"roomid\": 2, \"type\": \"Double\", \"roomPrice\": 150}, {\"roomid\": 3, \"type\": \"Suite\", \"roomPrice\": 225}, {\"roomid\": 5, \"type\": \"Double\", \"roomPrice\": 150}]}"
+      },
+      "assertions": [
+        {
+          "name": "HTTP status",
+          "result": "passed"
+        },
+        {
+          "name": "Response within 15 seconds",
+          "result": "passed"
+        },
+        {
+          "name": "JSON content type",
+          "result": "passed"
+        },
+        {
+          "name": "Room list is present",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "case": "19 Website zero-night variation",
+      "request": {
+        "method": "GET",
+        "url": "https://automationintesting.online/ui-api/room?checkin=2026-12-05&checkout=2026-12-05",
+        "headers": [
+          {
+            "Accept": "*/*"
+          }
+        ]
+      },
+      "response": {
+        "status": 200,
+        "timeMs": 411,
+        "headers": [
+          {
+            "Content-Type": "application/json"
+          }
+        ],
+        "body": "{\"rooms\": [{\"roomid\": 1, \"type\": \"Single\", \"roomPrice\": 100}, {\"roomid\": 2, \"type\": \"Double\", \"roomPrice\": 150}, {\"roomid\": 3, \"type\": \"Suite\", \"roomPrice\": 225}, {\"roomid\": 4, \"type\": \"Single\", \"roomPrice\": 99}, {\"roomid\": 5, \"type\": \"Double\", \"roomPrice\": 150}]}"
+      },
+      "assertions": [
+        {
+          "name": "HTTP status",
+          "result": "failed"
+        },
+        {
+          "name": "Response within 15 seconds",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "case": "D03 Omit documented required additionalneeds",
+      "request": {
+        "method": "POST",
+        "url": "https://restful-booker.herokuapp.com/booking",
+        "headers": [
+          {
+            "Content-Type": "application/json"
+          },
+          {
+            "Accept": "*/*"
+          }
+        ],
+        "body": "{\n  \"firstname\": \"QA\",\n  \"lastname\": \"QA-3c6f93f9-df69-4f18-9cfb-dd46b839d04b\",\n  \"totalprice\": 120,\n  \"depositpaid\": true,\n  \"bookingdates\": {\n    \"checkin\": \"2027-03-10\",\n    \"checkout\": \"2027-03-12\"\n  }\n}"
+      },
+      "response": {
+        "status": 200,
+        "timeMs": 283,
+        "headers": [
+          {
+            "Content-Type": "application/json; charset=utf-8"
+          }
+        ],
+        "body": "{\"bookingid\":3751,\"booking\":{\"firstname\":\"QA\",\"lastname\":\"QA-3c6f93f9-df69-4f18-9cfb-dd46b839d04b\",\"totalprice\":120,\"depositpaid\":true,\"bookingdates\":{\"checkin\":\"2027-03-10\",\"checkout\":\"2027-03-12\"}}}"
+      },
+      "assertions": [
+        {
+          "name": "HTTP status",
+          "result": "failed"
+        },
+        {
+          "name": "Response within 15 seconds",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "case": "D04 Clean up booking without additionalneeds",
+      "request": {
+        "method": "DELETE",
+        "url": "https://restful-booker.herokuapp.com/booking/3751",
+        "headers": [
+          {
+            "Accept": "*/*"
+          }
+        ]
+      },
+      "response": {
+        "status": 201,
+        "timeMs": 382,
+        "headers": [
+          {
+            "Content-Type": "text/plain; charset=utf-8"
+          }
+        ],
+        "body": "Created"
+      },
+      "assertions": [
+        {
+          "name": "HTTP status",
+          "result": "passed"
+        },
+        {
+          "name": "Response within 15 seconds",
+          "result": "passed"
+        }
+      ]
+    }
+  ],
+  "failures": [
+    {
+      "case": "D01 Checkout lower-bound filter",
+      "name": "AssertionError",
+      "test": "Booking ending March 12 meets the documented lower bound"
+    },
+    {
+      "case": "D02 URL-encoded booking representation",
+      "name": "AssertionError",
+      "test": "Documented URL-encoded response"
+    },
+    {
+      "case": "14 Reversed stay analogue",
+      "name": "AssertionError",
+      "test": "HTTP status"
+    },
+    {
+      "case": "16 Zero-night stay analogue",
+      "name": "AssertionError",
+      "test": "HTTP status"
+    },
+    {
+      "case": "19 Website zero-night variation",
+      "name": "AssertionError",
+      "test": "HTTP status"
+    },
+    {
+      "case": "D03 Omit documented required additionalneeds",
+      "name": "AssertionError",
+      "test": "HTTP status"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "reviewDate": "2026-12-05",
+  "sql": {
+    "hostedRerun": "https://dbfiddle.uk/Um6up1CU",
+    "at": "2026-12-05T08:38:34.617Z",
+    "matchingQueryResultSets": 12
+  },
+  "api": {
+    "startedAt": "2026-12-05T08:38:23.418Z",
+    "endedAt": "2026-12-05T08:38:33.172Z",
+    "executions": 24,
+    "chainStatuses": {
+      "05": 200,
+      "06": 200,
+      "07": 200,
+      "10": 200,
+      "11": 200,
+      "12": 201,
+      "13": 404
+    },
+    "matchingContractAssertionFailures": 6
+  },
+  "playwright": {
+    "passed": 3,
+    "elapsedSeconds": 18.5,
+    "typecheckExitCode": 0
+  },
+  "browserRerun": {
+    "start": "2026-12-05T08:39:26.404Z",
+    "end": "2026-12-05T08:39:45.359Z",
+    "browser": "159.0.8154.6",
+    "messageFieldLabels": [],
+    "unassociatedDateFields": 2,
+    "logoutStatus": 500,
+    "revisitShowsLogin": true
+  }
+}

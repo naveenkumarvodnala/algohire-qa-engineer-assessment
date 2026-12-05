@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-05T08:04:02.855Z",
+  "url": "https://dbfiddle.uk/tFlxkWWT",
+  "results": [
+    "\n\n\nversion\n\n\n\n\nPostgreSQL 17.11 (Debian 17.11-1.pgdg12+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit\n\n\n",
+    "\n\n\nroom_id\nroom_number\nconfirmed_bookings\ntotal_booked_value\n\n\n\n\n1\n101\n2\n17500\n\n\n2\n102\n3\n28000\n\n\n3\n103\n1\n3800\n\n\n4\n201\n2\n40500\n\n\n5\n202\n0\n0\n\n\n6\n101\n1\n4000\n\n\n7\n203\n0\n0\n\n\n",
+    "\n\n\nguest_id\nfirstname\nlastname\nbooking_count\n\n\n\n\n1\nRahul\nVerma\n2\n\n\n2\nMeera\nNair\n2\n\n\n6\nDaniel\nJoseph\n2\n\n\n",
+    "\n\n\nroom_id\nroom_number\n\n\n\n\n2\n102\n\n\n3\n103\n\n\n4\n201\n\n\n5\n202\n\n\n7\n203\n\n\n",
+    "\n\n\nroom_id\nroom_number\nnights_booked\n\n\n\n\n1\n101\n5\n\n\n2\n102\n3\n\n\n3\n103\n0\n\n\n4\n201\n3\n\n\n5\n202\n0\n\n\n6\n101\n1\n\n\n7\n203\n0\n\n\n",
+    "\n\n\nroom_id\nbooking_a\nbooking_b\noverlap_from\noverlap_until\n\n\n\n\n1\n1\n2\n2026-03-12\n2026-03-14\n\n\n",
+    "\n\n\nrelation\nrow_id\nmissing_id\n\n\n\n\nbookings.guest_id\n7\n42\n\n\nbookings.room_id\n6\n9\n\n\nmessages.guest_id\n3\n99\n\n\npayments.booking_id\n7\n15\n\n\n",
+    "\n\n\nid\ncheckin\ncheckout\ncreated_at\nstatus\ninvalid_stay\nnoncanonical_status\ncreated_on_or_after_checkout\n\n\n\n\n3\n2026-03-05\n2026-03-03\n2026-02-04 09:15:00\nconfirmed\nt\nf\nf\n\n\n4\n2026-03-20\n2026-03-20\n2026-02-06 16:00:00\nconfirmed\nt\nf\nf\n\n\n5\n2026-02-10\n2026-02-13\n2026-02-20 12:00:00\nconfirmed\nf\nf\nt\n\n\n8\n2026-03-25\n2026-03-28\n2026-02-18 19:05:00\nConfirmed\nf\nt\nf\n\n\n",
+    "\n\n\nid\nroom_number\nprice_per_night\n\n\n\n\n1\n101\n2500\n\n\n5\n202\nnull\n\n\n6\n101\n4000\n\n\n7\n203\n0\n\n\n",
+    "\n\n\nid\nemail\nmissing_phone\n\n\n\n\n1\nrahul.verma@example.com\nf\n\n\n3\narjun.mehta@example.com\nt\n\n\n4\nRahul.Verma@example.com\nf\n\n\n5\nfatima.khanexample.com\nf\n\n\n",
+    "\n\n\nreason\npayment_id\nbooking_id\ncopies\n\n\n\n\nduplicate charge\n2\n2\n2\n\n\npayment before booking\n9\n6\n1\n\n\n",
+    "\n\n\nid\nstatus\ntotalprice\ndepositpaid\nnet_captured\n\n\n\n\n2\nconfirmed\n7500\nt\n15000\n\n\n7\nconfirmed\n12000\nt\n0\n\n\n8\nConfirmed\n21000\nt\n25000\n\n\n9\ncancelled\n7600\nt\n7600\n\n\n11\nconfirmed\n4000\nt\n0\n\n\n",
+    "\n\n\nid\ntotalprice\ncurrent_rate_value\n\n\n\n\n8\n21000\n19500\n\n\n"
+  ]
+}

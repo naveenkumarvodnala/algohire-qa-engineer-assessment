@@ -1,0 +1,789 @@
+{
+  "info": {
+    "name": "Algohire | Restful-booker QA",
+    "description": "Use only in the designated practice environment. Requests 05–13 form one chained run. Two analogue requests assert the desired 400 contract and intentionally flag acceptance of invalid stays. Run sequentially with the sanitized environment populated locally. Restful-booker and the website are independent services.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "01 Health",
+      "request": {
+        "method": "GET",
+        "url": "{{apiBaseUrl}}/ping",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\", () => pm.response.to.have.status(201));",
+              "pm.test(\"Response within 15 seconds\", () => pm.expect(pm.response.responseTime).to.be.below(15000));",
+              "pm.test(\"Health body\", () => pm.expect(pm.response.text()).to.eql(\"Created\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "02 List filtered by synthetic surname",
+      "request": {
+        "method": "GET",
+        "url": "{{apiBaseUrl}}/booking?lastname=QA-No-Matching-Guest",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Response within 15 seconds\", () => pm.expect(pm.response.responseTime).to.be.below(15000));",
+              "pm.test(\"JSON content type\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/application\\/json/i));",
+              "const body = pm.response.json();",
+              "pm.test(\"List has no matches\", () => pm.expect(body).to.eql([]));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "03 Wrong credentials",
+      "request": {
+        "method": "POST",
+        "url": "{{apiBaseUrl}}/auth",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"QA-Unknown\",\n  \"password\": \"{{wrongPassword}}\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.variables.set(\"wrongPassword\", pm.variables.replaceIn(\"{{$guid}}\"));"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Response within 15 seconds\", () => pm.expect(pm.response.responseTime).to.be.below(15000));",
+              "pm.test(\"JSON content type\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/application\\/json/i));",
+              "const body = pm.response.json();",
+              "pm.test(\"No session issued\", () => pm.expect(body).to.eql({reason:\"Bad credentials\"}));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "04 Credentials with wrong HTTP method",
+      "request": {
+        "method": "GET",
+        "url": "{{apiBaseUrl}}/auth",
+        "header": [],
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "{{username}}",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "{{password}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\", () => pm.response.to.have.status(404));",
+              "pm.test(\"Response within 15 seconds\", () => pm.expect(pm.response.responseTime).to.be.below(15000));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "05 Authenticate and start fresh chain",
+      "request": {
+        "method": "POST",
+        "url": "{{apiBaseUrl}}/auth",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"{{username}}\",\n  \"password\": \"{{password}}\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.collectionVariables.unset(\"token\");",
+              "pm.collectionVariables.unset(\"bookingId\");",
+              "pm.collectionVariables.set(\"runLabel\", \"QA-\" + pm.variables.replaceIn(\"{{$guid}}\"));"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Response within 15 seconds\", () => pm.expect(pm.response.responseTime).to.be.below(15000));",
+              "pm.test(\"JSON content type\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/application\\/json/i));",
+              "const body = pm.response.json();",
+              "pm.test(\"Token is present\", () => pm.expect(body.token).to.be.a(\"string\").and.not.be.empty);",
+              "if (typeof body.token === \"string\") pm.collectionVariables.set(\"token\", body.token); else pm.execution.setNextRequest(null);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "06 Create synthetic booking",
+      "request": {
+        "method": "POST",
+        "url": "{{apiBaseUrl}}/booking",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"firstname\": \"QA\",\n  \"lastname\": \"{{runLabel}}\",\n  \"totalprice\": 120,\n  \"depositpaid\": true,\n  \"bookingdates\": {\n    \"checkin\": \"2027-03-10\",\n    \"checkout\": \"2027-03-12\"\n  },\n  \"additionalneeds\": \"Breakfast\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Response within 15 seconds\", () => pm.expect(pm.response.responseTime).to.be.below(15000));",
+              "pm.test(\"JSON content type\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/application\\/json/i));",
+              "const body = pm.response.json();",
+              "pm.test(\"New booking is echoed with an integer ID\", () => { pm.expect(body.bookingid).to.be.a(\"number\"); pm.expect(body.booking.lastname).to.eql(pm.collectionVariables.get(\"runLabel\")); });",
+              "if (Number.isInteger(body.bookingid)) pm.collectionVariables.set(\"bookingId\", body.bookingid); else pm.execution.setNextRequest(null);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "07 Read synthetic booking",
+      "request": {
+        "method": "GET",
+        "url": "{{apiBaseUrl}}/booking/{{bookingId}}",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Response within 15 seconds\", () => pm.expect(pm.response.responseTime).to.be.below(15000));",
+              "pm.test(\"JSON content type\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/application\\/json/i));",
+              "const body = pm.response.json();",
+              "pm.test(\"Booking fields\", () => pm.expect(body).to.include.keys(\"firstname\",\"lastname\",\"totalprice\",\"depositpaid\",\"bookingdates\"));",
+              "pm.test(\"Run owns booking\", () => pm.expect(body.lastname).to.eql(pm.collectionVariables.get(\"runLabel\")));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "08 Missing credentials update",
+      "request": {
+        "method": "PUT",
+        "url": "{{apiBaseUrl}}/booking/{{bookingId}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"firstname\": \"QA\",\n  \"lastname\": \"{{runLabel}}\",\n  \"totalprice\": 120,\n  \"depositpaid\": true,\n  \"bookingdates\": {\n    \"checkin\": \"2027-03-10\",\n    \"checkout\": \"2027-03-12\"\n  },\n  \"additionalneeds\": \"Breakfast\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\", () => pm.response.to.have.status(403));",
+              "pm.test(\"Response within 15 seconds\", () => pm.expect(pm.response.responseTime).to.be.below(15000));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "09 Invalid token update",
+      "request": {
+        "method": "PUT",
+        "url": "{{apiBaseUrl}}/booking/{{bookingId}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Cookie",
+            "value": "token={{wrongToken}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"firstname\": \"QA\",\n  \"lastname\": \"{{runLabel}}\",\n  \"totalprice\": 120,\n  \"depositpaid\": true,\n  \"bookingdates\": {\n    \"checkin\": \"2027-03-10\",\n    \"checkout\": \"2027-03-12\"\n  },\n  \"additionalneeds\": \"Breakfast\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.variables.set(\"wrongToken\", pm.variables.replaceIn(\"{{$guid}}\"));"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\", () => pm.response.to.have.status(403));",
+              "pm.test(\"Response within 15 seconds\", () => pm.expect(pm.response.responseTime).to.be.below(15000));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "10 Full update with token cookie",
+      "request": {
+        "method": "PUT",
+        "url": "{{apiBaseUrl}}/booking/{{bookingId}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Cookie",
+            "value": "token={{token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"firstname\": \"QA\",\n  \"lastname\": \"{{runLabel}}\",\n  \"totalprice\": 140,\n  \"depositpaid\": true,\n  \"bookingdates\": {\n    \"checkin\": \"2027-03-10\",\n    \"checkout\": \"2027-03-12\"\n  },\n  \"additionalneeds\": \"Breakfast\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Response within 15 seconds\", () => pm.expect(pm.response.responseTime).to.be.below(15000));",
+              "pm.test(\"JSON content type\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/application\\/json/i));",
+              "const body = pm.response.json();",
+              "pm.test(\"Booking fields\", () => pm.expect(body).to.include.keys(\"firstname\",\"lastname\",\"totalprice\",\"depositpaid\",\"bookingdates\"));",
+              "pm.test(\"Updated price\", () => pm.expect(body.totalprice).to.eql(140));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "11 Partial update with Basic auth",
+      "request": {
+        "method": "PATCH",
+        "url": "{{apiBaseUrl}}/booking/{{bookingId}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"additionalneeds\": \"Late arrival\"\n}"
+        },
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "{{username}}",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "{{password}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Response within 15 seconds\", () => pm.expect(pm.response.responseTime).to.be.below(15000));",
+              "pm.test(\"JSON content type\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/application\\/json/i));",
+              "const body = pm.response.json();",
+              "pm.test(\"Booking fields\", () => pm.expect(body).to.include.keys(\"firstname\",\"lastname\",\"totalprice\",\"depositpaid\",\"bookingdates\"));",
+              "pm.test(\"Patch preserves total\", () => pm.expect(body).to.include({additionalneeds:\"Late arrival\",totalprice:140}));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "D00 Surname-only filter control",
+      "request": {
+        "method": "GET",
+        "url": "{{apiBaseUrl}}/booking?lastname={{runLabel}}",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Response within 15 seconds\", () => pm.expect(pm.response.responseTime).to.be.below(15000));",
+              "pm.test(\"JSON content type\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/application\\/json/i));",
+              "const body = pm.response.json();",
+              "pm.test(\"The exact surname locates the owned booking\", () => pm.expect(body.map(row => row.bookingid)).to.include(pm.collectionVariables.get(\"bookingId\")));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "D01 Checkout lower-bound filter",
+      "request": {
+        "method": "GET",
+        "url": "{{apiBaseUrl}}/booking?lastname={{runLabel}}&checkout=2027-03-11",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Response within 15 seconds\", () => pm.expect(pm.response.responseTime).to.be.below(15000));",
+              "pm.test(\"JSON content type\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/application\\/json/i));",
+              "const body = pm.response.json();",
+              "pm.test(\"Booking ending March 12 meets the documented lower bound\", () => pm.expect(body.map(row => row.bookingid)).to.include(pm.collectionVariables.get(\"bookingId\")));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "D02 URL-encoded booking representation",
+      "request": {
+        "method": "GET",
+        "url": "{{apiBaseUrl}}/booking/{{bookingId}}",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/x-www-form-urlencoded"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Response within 15 seconds\", () => pm.expect(pm.response.responseTime).to.be.below(15000));",
+              "pm.test(\"Documented URL-encoded response\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/application\\/x-www-form-urlencoded/i));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "12 Delete owned booking with token",
+      "request": {
+        "method": "DELETE",
+        "url": "{{apiBaseUrl}}/booking/{{bookingId}}",
+        "header": [
+          {
+            "key": "Cookie",
+            "value": "token={{token}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\", () => pm.response.to.have.status(201));",
+              "pm.test(\"Response within 15 seconds\", () => pm.expect(pm.response.responseTime).to.be.below(15000));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "13 Confirm deletion",
+      "request": {
+        "method": "GET",
+        "url": "{{apiBaseUrl}}/booking/{{bookingId}}",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\", () => pm.response.to.have.status(404));",
+              "pm.test(\"Response within 15 seconds\", () => pm.expect(pm.response.responseTime).to.be.below(15000));",
+              "pm.test(\"Deleted booking is missing\", () => pm.expect(pm.response.text()).to.eql(\"Not Found\"));",
+              "pm.collectionVariables.unset(\"bookingId\");"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "14 Reversed stay analogue",
+      "request": {
+        "method": "POST",
+        "url": "{{apiBaseUrl}}/booking",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"firstname\": \"QA\",\n  \"lastname\": \"{{runLabel}}\",\n  \"totalprice\": 120,\n  \"depositpaid\": true,\n  \"bookingdates\": {\n    \"checkin\": \"2027-03-10\",\n    \"checkout\": \"2027-03-09\"\n  },\n  \"additionalneeds\": \"Breakfast\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.collectionVariables.unset(\"analogueId\");"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\", () => pm.response.to.have.status(400));",
+              "pm.test(\"Response within 15 seconds\", () => pm.expect(pm.response.responseTime).to.be.below(15000));",
+              "if (pm.response.code === 200) { const created = pm.response.json(); if (Number.isInteger(created.bookingid)) pm.collectionVariables.set(\"analogueId\", created.bookingid); }"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "15 Clean up reversed stay when created",
+      "request": {
+        "method": "DELETE",
+        "url": "{{apiBaseUrl}}/booking/{{analogueId}}",
+        "header": [
+          {
+            "key": "Cookie",
+            "value": "token={{token}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (!pm.collectionVariables.get(\"analogueId\")) pm.execution.skipRequest();"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\", () => pm.response.to.have.status(201));",
+              "pm.test(\"Response within 15 seconds\", () => pm.expect(pm.response.responseTime).to.be.below(15000));",
+              "pm.collectionVariables.unset(\"analogueId\");"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "16 Zero-night stay analogue",
+      "request": {
+        "method": "POST",
+        "url": "{{apiBaseUrl}}/booking",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"firstname\": \"QA\",\n  \"lastname\": \"{{runLabel}}\",\n  \"totalprice\": 120,\n  \"depositpaid\": true,\n  \"bookingdates\": {\n    \"checkin\": \"2027-03-10\",\n    \"checkout\": \"2027-03-10\"\n  },\n  \"additionalneeds\": \"Breakfast\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.collectionVariables.unset(\"analogueId\");"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\", () => pm.response.to.have.status(400));",
+              "pm.test(\"Response within 15 seconds\", () => pm.expect(pm.response.responseTime).to.be.below(15000));",
+              "if (pm.response.code === 200) { const created = pm.response.json(); if (Number.isInteger(created.bookingid)) pm.collectionVariables.set(\"analogueId\", created.bookingid); }"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "17 Clean up zero-night stay when created",
+      "request": {
+        "method": "DELETE",
+        "url": "{{apiBaseUrl}}/booking/{{analogueId}}",
+        "header": [
+          {
+            "key": "Cookie",
+            "value": "token={{token}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (!pm.collectionVariables.get(\"analogueId\")) pm.execution.skipRequest();"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\", () => pm.response.to.have.status(201));",
+              "pm.test(\"Response within 15 seconds\", () => pm.expect(pm.response.responseTime).to.be.below(15000));",
+              "pm.collectionVariables.unset(\"analogueId\");"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "18 Website availability replay",
+      "request": {
+        "method": "GET",
+        "url": "{{siteBaseUrl}}/ui-api/room?checkin={{siteCheckin}}&checkout={{siteCheckout}}",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Response within 15 seconds\", () => pm.expect(pm.response.responseTime).to.be.below(15000));",
+              "pm.test(\"JSON content type\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/application\\/json/i));",
+              "const body = pm.response.json();",
+              "pm.test(\"Room list is present\", () => pm.expect(body.rooms).to.be.an(\"array\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "19 Website zero-night variation",
+      "request": {
+        "method": "GET",
+        "url": "{{siteBaseUrl}}/ui-api/room?checkin={{siteCheckin}}&checkout={{siteCheckin}}",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\", () => pm.response.to.have.status(400));",
+              "pm.test(\"Response within 15 seconds\", () => pm.expect(pm.response.responseTime).to.be.below(15000));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "D03 Omit documented required additionalneeds",
+      "request": {
+        "method": "POST",
+        "url": "{{apiBaseUrl}}/booking",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"firstname\": \"QA\",\n  \"lastname\": \"{{runLabel}}\",\n  \"totalprice\": 120,\n  \"depositpaid\": true,\n  \"bookingdates\": {\n    \"checkin\": \"2027-03-10\",\n    \"checkout\": \"2027-03-12\"\n  }\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.collectionVariables.unset(\"analogueId\");"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\", () => pm.response.to.have.status(400));",
+              "pm.test(\"Response within 15 seconds\", () => pm.expect(pm.response.responseTime).to.be.below(15000));",
+              "if (pm.response.code === 200) { const created = pm.response.json(); if (Number.isInteger(created.bookingid)) pm.collectionVariables.set(\"analogueId\", created.bookingid); }"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "D04 Clean up booking without additionalneeds",
+      "request": {
+        "method": "DELETE",
+        "url": "{{apiBaseUrl}}/booking/{{analogueId}}",
+        "header": [
+          {
+            "key": "Cookie",
+            "value": "token={{token}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (!pm.collectionVariables.get(\"analogueId\")) pm.execution.skipRequest();"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\", () => pm.response.to.have.status(201));",
+              "pm.test(\"Response within 15 seconds\", () => pm.expect(pm.response.responseTime).to.be.below(15000));",
+              "pm.collectionVariables.unset(\"analogueId\");",
+              "pm.collectionVariables.unset(\"token\");"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "bookingId",
+      "value": ""
+    },
+    {
+      "key": "analogueId",
+      "value": ""
+    },
+    {
+      "key": "runLabel",
+      "value": ""
+    }
+  ]
+}

@@ -1,0 +1,124 @@
+# Algohire QA Engineer assessment
+Shady Meadows B&B, Restful-booker, and PostgreSQL fixture | 5 December 2026
+
+## Part 1 — Product brief
+
+The public site lets guests discover rooms and reserve a stay, and gives prospective guests a way to contact the owner before committing. The owner uses the admin area to manage inventory, reservations and inquiries.
+
+- Booking guest: compare rooms and rates, choose dates, reserve an available room, and retain clear evidence of the reservation.
+- Prospective guest with access needs: assess room features, ask about accessibility or check-in, and get enough information to decide whether to book.
+- Owner or front-desk operator: update room inventory and prices, consult the booking calendar, and triage guest inquiries without affecting unrelated reservations.
+
+The public flow starts at the room catalogue or availability search. A guest chooses check-in and checkout, opens an eligible room, supplies contact details, reviews the stay and submits. A confirmation should reflect the committed stay. Contact starts at the home form, where the visitor submits identifying and message fields and expects acknowledgement. The owner signs in at /admin, edits room details, looks up bookings by room and date, reviews messages and signs out. Room changes should propagate to public inventory and pricing.
+
+1. Double booking. Two confirmed guests can arrive for one room. Look at concurrency, half-open stay boundaries and conflict recovery.
+2. Lost booking or false confirmation. Payment or a confirmation without a committed stay leaves the guest stranded. Compare visible confirmation, API response and persisted state.
+3. Incorrect rate or balance. Inconsistent pricing and non-idempotent payments can produce a dispute or duplicate collection.
+4. Admin state or stale inventory. A stale public room list can sell unavailable inventory. A failed logout can leave operations exposed on a shared workstation.
+5. Inaccessible booking and contact controls. Missing names or keyboard support can prevent guests from booking or asking for help.
+
+Assumptions. Checkout releases inventory that day. A stay is at least one night, and property-local dates are authoritative. A confirmation indicates the inventory write succeeded. A room number uniquely identifies a physical unit within this property. The assessment database is an independent fixture.
+
+Questions for the owner. What time zone and check-in cutoffs apply? Can rates change after a quote? Are bookings guaranteed once shown as confirmed? What are cancellation and refund policies? When should private rooms disappear from public view after an edit? Can guests share an email? Are phone and name restrictions policy requirements? What accessibility level and browsers are supported?
+
+## Part 2 — Exploratory charters and observed coverage
+
+The planned time box is 45–60 minutes for each charter. The browser passes below were shorter and are recorded as preliminary work. UTC timestamps are in the evidence. Target was the public practice site, running on Chromium 159.0.8154.6 on Windows build 19045 with 1440 × 900 viewport and Asia/Kolkata browser time zone.
+
+### E-01 — Guest room discovery and booking
+
+Charter. Tour the home page, contact form, availability and room navigation, then follow one owned synthetic booking through confirmation and recovery. Use a feature tour and boundary analysis. Observed the room catalogue, date fields, contact DOM, two-night price quote and guest form. The message label pointed at a different ID and the date controls had no associated labels. Three date ranges for the isolated conflict fixture returned no available rooms. No booking POST was attempted in that run. Mobile and contact writes remain pending. Ask whether contact submission should move focus to the first invalid field.
+
+### E-02 — Admin access and inventory operations
+
+Charter. Follow the owner tour through sign-in, room management, calendar, inbox and sign-out. Use state-transition testing to compare signed-out, signed-in and post-logout behavior. Invalid credentials returned 401 with visible feedback. Valid credentials returned 200 and Room navigation appeared. The Report and Messages destinations opened at /admin/report and /admin/message. Logout returned 500 on repeated attempts. Room edit, deletion, detailed booking-calendar checks and the owned-message lifecycle remain pending.
+
+### E-03 — Network comparison
+
+Charter. Compare advertised availability with the site API network response and replay the GET with the same dates, then vary a date boundary. Use browser Network instrumentation in Playwright and boundary thinking. At 08:17 UTC, the valid browser request and immediate replay agreed with the displayed room types in the evidence. The same-day variation returned 200 with five rooms. The checkout calendar also let us select the check-in day. Handoff reports a 409 for an overlapping booking. The conflict rejection is expected. The associated error-screen candidate still needs matched evidence.
+
+## Part 4 — API evidence
+
+The independent Restful-booker and the website have separate base URLs. The exported collection uses dynamic token and booking variables; Newman evidence records status, elapsed time, selected headers, assertion results and sanitized bodies.
+
+In the chain, POST /auth returned 200 with a token for valid input and 200 with a Bad credentials JSON reason for a deliberately invalid username and password. A GET sent to /auth returned 404. The token cookie authorized a full PUT; valid HTTP Basic auth authorized PATCH and preserved the original fields. A PUT with no credentials and a PUT with an invalid token each returned 403. Deletion by the token cookie returned 201 and subsequent read returned 404. The current run owns every booking it modifies.
+
+Both reversed and zero-night dates were echoed unchanged on successful independent API creation. Each generated booking was cleaned up. See API-01 and API-02 below. The website availability replay and date variation are requests 18 and 19 in the collection. These exercise the website service with records distinct from Restful-booker.
+
+The official apidoc at https://restful-booker.herokuapp.com/apidoc/index.html was checked against its api_data.js endpoint descriptions and examples. D01, D02 and D03 each compare a separate documented claim with the live response. The full 24-request run reported six contract assertion failures. The authenticated lifecycle succeeded.
+
+## Part 5 — PostgreSQL results
+
+Run the exact fixture in seed.sql, then queries.sql on PostgreSQL. The hosted evidence contains output from PostgreSQL 17.11. Q1 retains all seven defined rooms and counts the normalized confirmed status. Q2 finds guest IDs 1, 2 and 6 with two bookings each. Q3 returns room IDs 2, 3, 4, 5 and 7. Q4 returns 5, 3, 0, 3, 0, 1 and 0 distinct occupied nights in room-ID order. Rooms are identified by primary key because the seed repeats room number 101. The synthetic audit guide explains the interpretation, findings and candidate business rules.
+
+## Part 6 — Evidence-backed issues
+
+For website cases, use the browser environment in Part 2 and evidence/website-run.json. For Restful-booker cases, use Newman on Node v20.19.0 on Windows, UTC timestamps, evidence/api-run.json. For data cases, use PostgreSQL 17.11 on db<>fiddle with the assessment fixture and evidence/sql-run.json. Severity concerns observed impact; priority is the proposed remediation order.
+
+### UI-01 — Contact Message textarea has no accessible name | Confirmed accessibility
+
+Open home, go to Contact, inspect the Message textarea in the accessibility tree. Expected: the visible label provides the control's accessible name. Actual: the tree reports an unnamed textbox; the label targets message while the input ID is description. Severity medium, P1 because a screen-reader user may be unable to identify the required field. Evidence: UI-01-contact.png and website-run.json, Public contact form accessible name.
+
+### UI-02 — Availability dates lack accessible names | Confirmed accessibility
+
+Open home and inspect both calendar text inputs. Expected: each control is named for its visible Check In or Check Out label. Actual: both inputs lack associated labels, aria-label and aria-labelledby. Severity medium, P1 because the pair becomes hard to distinguish using assistive technology. Evidence: website-run.json, dateFields.
+
+### UI-03 — Logout POST returns a server error after successful sign-in | Confirmed state transition
+
+Sign in with the published demo credentials and verify the Rooms link. Click Logout while watching the Network log. Expected: the server acknowledges logout, or the product explains failure. Actual: POST /ui-api/auth/logout returned HTTP 500 repeatedly and navigation went to the home page. Revisiting /admin showed Login. Severity medium, P2 because the UI masks the server error and leaves operators without explicit outcome feedback. Evidence: website-run.json, logout and revisit fields.
+
+### SITE-01 — Same-day availability is selectable and returns a room list | Confirmed behavior, proposed validation rule
+
+Open home and click Check Availability. Replay its GET to /ui-api/room, then set checkout equal to checkin. Open the checkout calendar and select the check-in day. Expected under the proposed minimum-night rule: block the invalid range with actionable feedback. Actual: the variation returned HTTP 200 and a room list, and the checkout selector accepted that day. Severity medium, P1 if the owner confirms the minimum-night rule at search. We did not submit a same-day booking. Evidence: website-run.json, SITE-01-calendar.png and Newman request 19.
+
+### API-01 — Create accepts a reversed stay | Confirmed functional validation
+
+POST /booking with check-in 2027-03-10 and checkout 2027-03-09 using request 14. Expected: a booking requires checkout after check-in; return a validation error. Actual: HTTP 200 with a booking ID and unchanged reversed dates. Severity high, P1 because invalid intervals can corrupt downstream availability calculations. Evidence: requests 14–15; the synthetic record was deleted.
+
+### API-02 — Create accepts a zero-night stay | Confirmed functional validation
+
+Repeat create using identical 2027-03-10 dates, request 16. Expected: the at-least-one-night rule rejects the boundary. Actual: HTTP 200, an ID and the same check-in and checkout. Severity medium, P1 because a paid or confirmed stay can consume zero nights. Evidence: requests 16–17; the synthetic record was deleted.
+
+### DOC-01 — Checkout lower-bound filter omits a qualifying stay | Confirmed documentation mismatch
+
+Create the chain record ending 2027-03-12. Filter by its unique surname alone, then add checkout=2027-03-11. Expected: the documented greater-than-or-equal checkout predicate includes the record. Actual: the control returned booking 3681, then adding the date returned HTTP 200 and an empty JSON array. Severity medium, P1 because a consumer can silently miss records in date-based reconciliation. Evidence: API run, 06–07 and D00–D01.
+
+### DOC-02 — URL-encoded booking read returns an implementation error with HTTP 200 | Confirmed documentation mismatch
+
+Use the created booking ID and GET /booking/{id} with Accept: application/x-www-form-urlencoded. Expected: a URL-encoded booking as shown in the Get Booking example. Actual: HTTP 200, text/html, body "formurlencoded is not a function". Severity medium, P1 because successful status can lead clients to accept an unusable representation. Evidence: API run, D02.
+
+### DOC-03 — Create accepts a booking without documented required additionalneeds | Confirmed documentation mismatch
+
+Send the valid create payload with additionalneeds omitted. Expected: the Create Booking parameters show additionalneeds as required. Actual: HTTP 200 with a created booking and no such field. Severity low, P2 because clients may unnecessarily block requests or misinterpret a missing field. Evidence: API run, D03–D04 including cleanup.
+
+### DATA-01 — Two confirmed stays overlap on room 1 | Confirmed data, highest-impact fixture issue
+
+Load seed.sql and execute A01. Expected: at most one confirmed stay occupies the same physical room on any night, considering checkout day free. Actual: bookings 1 and 2 occupy room 1 from March 12 through the morning of March 14. Severity high, P0 because the operator has committed the same room to two guests and must find alternative accommodation. Investigate concurrent check-then-insert; enforce a PostgreSQL exclusion constraint after correcting existing records. Evidence: sql-run.json, A01 row.
+
+### DATA-02 — Booking 2 has two identical captured charges | Confirmed data
+
+Load the fixture and run A06 and A07. Expected: a charge action is idempotent and net collection matches the approved amount unless there is a documented exception. Actual: two captures of 7,500 at the same timestamp give a net 15,000 against a 7,500 total. Severity high, P1 because of potential double collection. Evidence: sql-run.json, A06 and A07; proposal in sql/audit.md.
+
+### DATA-03 — Booking, payment and message references are orphaned | Confirmed data
+
+Load the fixture and run A02. Expected: child rows have their required parents. Actual: bookings 6 and 7 reference unknown room and guest IDs, payment 7 points at booking 15, and message 3 points at guest 99. Severity high, P1 because administration, reconciliation and customer support can omit or misroute records. Evidence: A02 rows and sql/audit.md.
+
+## Part 7 — Test strategy
+
+Use a pyramid with many fast unit tests, a smaller layer of API and database integration tests, and a narrow set of browser end-to-end checks. Add manual exploratory sessions alongside the pyramid for ambiguous workflows and usability. Unit-test range boundaries, leap days, rate math, status transitions and client validation. API/DB integration should verify concurrent booking arbitration, authenticated state transitions, conflict responses, idempotent writes and transaction consistency. Keep browser checks for guest booking and confirmation, admin room changes reaching the public listing, keyboard accessibility and visible failure recovery.
+
+Smoke after deployment: home and availability respond, one known free fixture is returned in a controlled environment, one synthetic booking is created/read/deleted, admin login/rejection is coherent, and credentials remain out of artifacts. Regression: date overlap and checkout boundary, race protection, pricing and cancellation, duplicate submission, stale admin changes, inquiry inbox, keyboard accessibility and representative Chromium/Firefox mobile and desktop paths. Release checklist: verify acceptance criteria, audit migrations and rollback, run smoke and critical regression, confirm evidence for resolved P0/P1 items, document any remaining exposure and obtain owner sign-off.
+
+Create data per run with unique labels and keep dynamic IDs for cleanup. Prefer a dedicated seeded environment for destructive/concurrent tests. On shared environments, use a minimal serial run, never modify someone else's data, and record resets as environmental failures. Save only sanitized diagnostics, keep retries visible, and classify each failure as product, test or environment before moving it out of the gate.
+
+Track these three first: (1) critical smoke pass rate by build, with skipped and environment failures visible, (2) escaped booking and payment defect trends by severity, and (3) first-attempt flaky-test rate to make CI confidence measurable.
+
+1. Booking overlap: enforce half-open date ranges and single transactional write with an overlap exclusion constraint. Medium effort, very high guest impact.
+2. Payment consistency: add provider idempotency keys and automated capture reconciliation. Medium effort, high financial value.
+3. Booking conflict recovery: return a structured conflict reason and retain recoverable form input. Medium effort, high conversion value.
+4. Accessible fields: associate labels, check error announcements and add keyboard coverage. Low effort, high usability value.
+5. Shared data churn: add one dedicated seedable test instance and routine fixture cleanup. Medium effort, high reproducibility value.
+
+## Verification and AI use
+
+Codex drafted case text, generated artifacts and automated checks. GitHub MCP verified public repository metadata and prior workflow status. I verified the workbook counts, ran browser and Newman checks, and captured hosted SQL results from the original synthetic fixture. Pending work is identified in the traceability matrix.

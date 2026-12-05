@@ -1,0 +1,30 @@
+{
+  "start": "2026-12-05T08:28:20.946Z",
+  "browser": "159.0.8154.6",
+  "os": "10.0.19045",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "timezone": "Asia/Kolkata",
+  "attempts": [],
+  "availability": [
+    {
+      "dateQuery": "?checkin=2026-12-22&checkout=2026-12-24",
+      "status": 200,
+      "roomCount": 0
+    },
+    {
+      "dateQuery": "?checkin=2027-01-02&checkout=2027-01-04",
+      "status": 200,
+      "roomCount": 0
+    },
+    {
+      "dateQuery": "?checkin=2027-01-13&checkout=2027-01-15",
+      "status": 200,
+      "roomCount": 0
+    }
+  ],
+  "error": "No available rooms returned for three selected intervals",
+  "end": "2026-12-05T08:28:24.598Z"
+}

@@ -1,0 +1,278 @@
+{
+  "start": "2026-12-05T08:17:31.813Z",
+  "end": "2026-12-05T08:17:54.876Z",
+  "os": "10.0.19045",
+  "browser": "159.0.8154.6",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "timezone": "Asia/Kolkata",
+  "matches": [
+    {
+      "name": "Public contact form accessible name",
+      "at": "2026-12-05T08:17:32.628Z",
+      "message": "- textbox",
+      "label": {
+        "outerHTML": "<textarea data-testid=\"ContactDescription\" class=\"form-control\" id=\"description\" rows=\"5\" style=\"\"></textarea>",
+        "labels": [],
+        "preceding": "<label for=\"message\" class=\"form-label\">Message</label>"
+      },
+      "rooms": [
+        {
+          "id": 1,
+          "type": "Single"
+        },
+        {
+          "id": 2,
+          "type": "Double"
+        },
+        {
+          "id": 3,
+          "type": "Suite"
+        },
+        {
+          "id": 4,
+          "type": "Single"
+        },
+        {
+          "id": 5,
+          "type": "Double"
+        }
+      ],
+      "links": [
+        "#booking",
+        "/reservation/1?checkin=2026-12-05&checkout=2026-12-06",
+        "/reservation/2?checkin=2026-12-05&checkout=2026-12-06",
+        "/reservation/3?checkin=2026-12-05&checkout=2026-12-06"
+      ],
+      "dateFields": [
+        {
+          "labels": 0,
+          "value": "05/12/2026",
+          "markup": "<input class=\"form-control\" type=\"text\" value=\"05/12/2026\" style=\"\">"
+        },
+        {
+          "labels": 0,
+          "value": "06/12/2026",
+          "markup": "<input class=\"form-control\" type=\"text\" value=\"06/12/2026\" style=\"\">"
+        }
+      ]
+    },
+    {
+      "name": "Guest availability request in browser",
+      "at": "2026-12-05T08:17:40.688Z",
+      "method": "GET",
+      "url": "https://automationintesting.online/ui-api/room?checkin=2026-12-05&checkout=2026-12-06",
+      "status": 200,
+      "body": [
+        {
+          "roomid": 1,
+          "type": "Single",
+          "roomPrice": 100
+        },
+        {
+          "roomid": 2,
+          "type": "Double",
+          "roomPrice": 150
+        },
+        {
+          "roomid": 3,
+          "type": "Suite",
+          "roomPrice": 225
+        },
+        {
+          "roomid": 5,
+          "type": "Double",
+          "roomPrice": 150
+        }
+      ],
+      "replay": {
+        "status": 200,
+        "body": [
+          {
+            "roomid": 1,
+            "type": "Single",
+            "roomPrice": 100
+          },
+          {
+            "roomid": 2,
+            "type": "Double",
+            "roomPrice": 150
+          },
+          {
+            "roomid": 3,
+            "type": "Suite",
+            "roomPrice": 225
+          },
+          {
+            "roomid": 5,
+            "type": "Double",
+            "roomPrice": 150
+          }
+        ]
+      },
+      "variant": {
+        "url": "https://automationintesting.online/ui-api/room?checkin=2026-12-05&checkout=2026-12-05",
+        "status": 200,
+        "body": [
+          {
+            "roomid": 1,
+            "type": "Single",
+            "roomPrice": 100
+          },
+          {
+            "roomid": 2,
+            "type": "Double",
+            "roomPrice": 150
+          },
+          {
+            "roomid": 3,
+            "type": "Suite",
+            "roomPrice": 225
+          },
+          {
+            "roomid": 4,
+            "type": "Single",
+            "roomPrice": 99
+          },
+          {
+            "roomid": 5,
+            "type": "Double",
+            "roomPrice": 150
+          }
+        ]
+      },
+      "displayedRooms": [
+        "Single",
+        "Double",
+        "Suite"
+      ]
+    },
+    {
+      "name": "Select same day through checkout calendar",
+      "at": "2026-12-05T08:17:42.330Z",
+      "checkin": "05/12/2026",
+      "initialCheckout": "06/12/2026",
+      "finalCheckout": "05/12/2026",
+      "disabled": false,
+      "markup": "<div class=\"react-datepicker__day react-datepicker__day--005 react-datepicker__day--today react-datepicker__day--weekend\" tabindex=\"-1\" aria-label=\"Choose Saturday, 5 December 2026\" role=\"gridcell\" title=\"\" aria-disabled=\"false\" aria-current=\"date\" aria-selected=\"false\">5</div>"
+    },
+    {
+      "name": "Admin sign-in, read-only navigation and logout",
+      "at": "2026-12-05T08:17:43.343Z",
+      "nav": "- navigation:\n  - link \"Restful Booker Platform Demo\":\n    - /url: /\n  - list:\n    - listitem:\n      - link \"Rooms\":\n        - /url: /admin/rooms\n    - listitem:\n      - link \"Report\":\n        - /url: /admin/report\n    - listitem:\n      - link \"Branding\":\n        - /url: /admin/branding\n    - listitem:\n      - link \"Messages\":\n        - /url: /admin/message\n  - list:\n    - listitem:\n      - link \"Front Page\":\n        - /url: /\n    - listitem:\n      - button \"Logout\"",
+      "roomControls": [],
+      "destinations": [
+        {
+          "label": "Report",
+          "path": "/admin/report"
+        },
+        {
+          "label": "Messages",
+          "path": "/admin/message"
+        }
+      ],
+      "logout": {
+        "status": 500,
+        "body": "Unavailable after client navigation"
+      },
+      "revisitShowsLogin": true,
+      "revisitShowsRoomManagement": false
+    },
+    {
+      "name": "Invalid admin credentials",
+      "at": "2026-12-05T08:17:53.360Z",
+      "visibleLogin": true,
+      "alert": [
+        "Invalid credentials",
+        ""
+      ],
+      "paragraphs": []
+    }
+  ],
+  "traffic": [
+    {
+      "at": "2026-12-05T08:17:38.117Z",
+      "path": "/ui-api/branding",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "at": "2026-12-05T08:17:39.747Z",
+      "path": "/ui-api/room",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "at": "2026-12-05T08:17:41.146Z",
+      "path": "/ui-api/room",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "at": "2026-12-05T08:17:46.382Z",
+      "path": "/ui-api/auth/login",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "at": "2026-12-05T08:17:48.122Z",
+      "path": "/ui-api/auth/validate",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "at": "2026-12-05T08:17:48.494Z",
+      "path": "/ui-api/message/count",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "at": "2026-12-05T08:17:48.830Z",
+      "path": "/ui-api/room",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "at": "2026-12-05T08:17:49.678Z",
+      "path": "/ui-api/auth/validate",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "at": "2026-12-05T08:17:50.280Z",
+      "path": "/ui-api/report",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "at": "2026-12-05T08:17:50.806Z",
+      "path": "/ui-api/auth/validate",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "at": "2026-12-05T08:17:50.852Z",
+      "path": "/ui-api/auth/logout",
+      "method": "POST",
+      "status": 500
+    },
+    {
+      "at": "2026-12-05T08:17:51.069Z",
+      "path": "/ui-api/message",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "at": "2026-12-05T08:17:54.529Z",
+      "path": "/ui-api/auth/login",
+      "method": "POST",
+      "status": 401
+    }
+  ],
+  "errors": [
+    "Failed to load resource: the server responded with a status of 500 ()",
+    "Failed to load resource: the server responded with a status of 401 ()"
+  ]
+}

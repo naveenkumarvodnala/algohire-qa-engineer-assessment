@@ -1,0 +1,11 @@
+Run date: 2026-12-05, Windows build 19045, Node 20.19.0, Chromium 159.0.8154.6
+Command: node --env-file=.env node_modules/@playwright/test/cli.js test
+
+Running 3 tests using 1 worker
+PASS [chromium] TC-017 valid admin credentials open room management (4.8s)
+PASS [chromium] TC-008 invalid login explains the rejection (2.6s)
+PASS [chromium] TC-015 availability search sends a valid stay and shows results (3.7s)
+
+3 passed (14.7s)
+
+TypeScript: npm run typecheck exited 0 after adding Node.js typings and strict compiler settings.
