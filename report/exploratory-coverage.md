@@ -1,5 +1,30 @@
 # Exploratory coverage
 
+## Reviewer summary
+
+| Charter and heuristic | Strongest observation | Scope |
+| --- | --- | --- |
+| **E-01 · Guest journey and boundaries** | A checkout before check-in produced a −1-night quote totaling −£60 and still offered Reserve Now. | The quote and enabled control were observed. No reversed booking was submitted. [Journal](../evidence/E01-session-journal.md) · [Quote](../evidence/E01-session-reversed-price-visible.png) |
+| **E-02 · Admin tour and state transitions** | After Cancel, reopening the room editor showed the prior draft. Refresh restored the original price. | The sampled traffic contained only room GETs. The observation concerns the editor draft. [Journal](../evidence/E02-session-journal.md) · [Retest](../evidence/E02-session-mcp-cancel-verify.json) |
+| **E-03 · UI/API and overlap boundaries** | The website returned an occupied room for shorter or partly overlapping stays, and the UI offered it for the contained second night. | One synthetic booking was confirmed. Acceptance of a second booking remains untested. [Journal](../evidence/E03-session-journal.md) · [Recorded UI offer](../evidence/E03-session-booked-room-offered.png) |
+
+### E-03 overlap controls
+
+On 5 December 2026, a synthetic booking occupied room 1 from 13 April to checkout on 15 April 2027. The booking returned HTTP 201 and the public room calendar contained the stay. The availability requests below returned HTTP 200. Expected availability assumes checkout releases the room that day.
+
+| Search in April 2027 | Expected room 1 | Returned room IDs | Assessment |
+| --- | --- | --- | --- |
+| 13–15 · Exact stay | Excluded | 2, 3 | Expected |
+| 14–15 · Contained night | Excluded | 1, 2, 3 | Occupied room offered in the UI |
+| 14–16 · Partial overlap | Excluded | 1, 2, 3 | Occupied room returned by the API |
+| 15–16 · Adjacent stay | Included | 1, 2, 3 | Expected |
+
+[Full eight-range comparison](../evidence/E03-session-mcp.json) · [Booking confirmation](../evidence/E03-session-booking-confirmed.png) · [Calendar screenshot](../evidence/E03-session-occupied-room-calendar.png)
+
+On 6 December, a read-only retest found the prior stay missing from room 1's public calendar response. All three replayed ranges returned room 1. The retest had no occupied fixture to compare and does not establish the current behavior for an overlapping booking. [Read-only follow-up](../evidence/E03-fixture-recheck.json)
+
+## Session timing
+
 The original assessment requires three chartered 45–60 minute sessions. The December 5 passes below were shorter. Each JSON log records actual UTC timestamps. Passes were interleaved and elapsed time between them is excluded from session duration.
 
 ## Latest coverage

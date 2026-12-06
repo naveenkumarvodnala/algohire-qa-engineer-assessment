@@ -59,6 +59,8 @@ E-03 recorded 13 entries over 17:47:42.378–17:51:05.322 and 17:53:23.865–17:
 
 These were genuine AI-assisted browser passes below the required duration. No charter is marked complete. See report/exploratory-coverage.md for the remaining checks.
 
+The exploratory coverage matrix provides a reviewer summary and a four-range comparison for E03-BUG-01. A read-only follow-up on 6 December found the prior synthetic stay absent from the public calendar. All three replayed searches included room 1. Without the occupied fixture, the follow-up did not establish current overlap behavior. See evidence/E03-fixture-recheck.json.
+
 On 6 December, the E-01 mobile keyboard follow-up reached all five contact fields and Submit at 390 × 844. The first run displayed a confirmation after one synthetic submission when interception targeted the wrong path. Its live response status was not captured. The repeat intercepted POST /ui-api/message and returned a controlled 400. All fields retained their values, focus stayed on Submit, and no error text appeared in the contact section during the sample. See evidence/E01-keyboard-contact-followup.json.
 
 ## Part 4 — API evidence

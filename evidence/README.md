@@ -10,6 +10,8 @@
 
 ## Exploratory journals
 
+The [reviewer summary](../report/exploratory-coverage.md#reviewer-summary) links the strongest observations and the E-03 boundary comparison.
+
 These were partial charter windows on 5 December 2026. The E-03 interruption gap is excluded. Browser journals contain observed timestamps, decisions and follow-ups. Controlled responses are labeled in the traces.
 
 | Charter | Browser window | Journal and evidence |

@@ -1,0 +1,49 @@
+{
+  "scope": "Read-only follow-up. Browser fetch replays only. The UI comparison and booking write were not repeated.",
+  "start": "2026-12-06T05:50:36.784Z",
+  "end": "2026-12-06T05:50:38.329Z",
+  "browser": "158.0.8127.108",
+  "queries": [
+    {
+      "endpoint": "/ui-api/room?checkin=2027-04-13&checkout=2027-04-15",
+      "status": 200,
+      "roomIds": [
+        1,
+        2,
+        3,
+        6,
+        7
+      ]
+    },
+    {
+      "endpoint": "/ui-api/room?checkin=2027-04-14&checkout=2027-04-15",
+      "status": 200,
+      "roomIds": [
+        1,
+        2,
+        3,
+        6,
+        7
+      ]
+    },
+    {
+      "endpoint": "/ui-api/room?checkin=2027-04-15&checkout=2027-04-16",
+      "status": 200,
+      "roomIds": [
+        1,
+        2,
+        3,
+        6,
+        7
+      ]
+    }
+  ],
+  "calendarVerification": {
+    "start": "2026-12-06T05:50:54.161Z",
+    "end": "2026-12-06T05:50:54.441Z",
+    "path": "/ui-api/report/room/1",
+    "status": 200,
+    "array": true,
+    "priorStayPresent": false
+  }
+}
