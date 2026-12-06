@@ -1,0 +1,483 @@
+{
+  "start": "2026-12-05T16:58:05.252Z",
+  "finished": "2026-12-05T16:58:43.182Z",
+  "intercepted": true,
+  "results": [
+    {
+      "name": "empty",
+      "at": "2026-12-05T16:58:05.471Z",
+      "mode": 400,
+      "attempts": 1,
+      "ui": {
+        "focus": "(globalThis[\"TURBOPACK\"] || (globalThis[\"TURB",
+        "feedback": [],
+        "errorScreen": true,
+        "form": false
+      }
+    },
+    {
+      "name": "first missing",
+      "at": "2026-12-05T16:58:13.948Z",
+      "mode": 400,
+      "attempts": 1,
+      "ui": {
+        "focus": "(globalThis[\"TURBOPACK\"] || (globalThis[\"TURB",
+        "feedback": [],
+        "errorScreen": true,
+        "form": false
+      }
+    },
+    {
+      "name": "last missing",
+      "at": "2026-12-05T16:58:17.672Z",
+      "mode": 400,
+      "attempts": 1,
+      "ui": {
+        "focus": "(globalThis[\"TURBOPACK\"] || (globalThis[\"TURB",
+        "feedback": [],
+        "errorScreen": true,
+        "form": false
+      }
+    },
+    {
+      "name": "email malformed",
+      "at": "2026-12-05T16:58:19.673Z",
+      "mode": 400,
+      "attempts": 1,
+      "ui": {
+        "focus": "(globalThis[\"TURBOPACK\"] || (globalThis[\"TURB",
+        "feedback": [],
+        "errorScreen": true,
+        "form": false
+      }
+    },
+    {
+      "name": "email missing",
+      "at": "2026-12-05T16:58:21.756Z",
+      "mode": 400,
+      "attempts": 1,
+      "ui": {
+        "focus": "(globalThis[\"TURBOPACK\"] || (globalThis[\"TURB",
+        "feedback": [],
+        "errorScreen": true,
+        "form": false
+      }
+    },
+    {
+      "name": "phone missing",
+      "at": "2026-12-05T16:58:23.620Z",
+      "mode": 400,
+      "attempts": 1,
+      "ui": {
+        "focus": "(globalThis[\"TURBOPACK\"] || (globalThis[\"TURB",
+        "feedback": [],
+        "errorScreen": true,
+        "form": false
+      }
+    },
+    {
+      "name": "phone malformed",
+      "at": "2026-12-05T16:58:25.536Z",
+      "mode": 400,
+      "attempts": 1,
+      "ui": {
+        "focus": "(globalThis[\"TURBOPACK\"] || (globalThis[\"TURB",
+        "feedback": [],
+        "errorScreen": true,
+        "form": false
+      }
+    },
+    {
+      "name": "whitespace",
+      "at": "2026-12-05T16:58:27.148Z",
+      "mode": 400,
+      "attempts": 1,
+      "ui": {
+        "focus": "(globalThis[\"TURBOPACK\"] || (globalThis[\"TURB",
+        "feedback": [],
+        "errorScreen": true,
+        "form": false
+      }
+    },
+    {
+      "name": "long name",
+      "at": "2026-12-05T16:58:28.855Z",
+      "mode": 400,
+      "attempts": 1,
+      "ui": {
+        "focus": "(globalThis[\"TURBOPACK\"] || (globalThis[\"TURB",
+        "feedback": [],
+        "errorScreen": true,
+        "form": false
+      }
+    },
+    {
+      "name": "double click",
+      "at": "2026-12-05T16:58:30.330Z",
+      "mode": 400,
+      "attempts": 2,
+      "ui": {
+        "focus": "(globalThis[\"TURBOPACK\"] || (globalThis[\"TURB",
+        "feedback": [],
+        "errorScreen": true,
+        "form": false
+      }
+    },
+    {
+      "name": "controlled 401",
+      "at": "2026-12-05T16:58:31.956Z",
+      "mode": 401,
+      "attempts": 1,
+      "ui": {
+        "focus": "(globalThis[\"TURBOPACK\"] || (globalThis[\"TURB",
+        "feedback": [],
+        "errorScreen": true,
+        "form": false
+      }
+    },
+    {
+      "name": "controlled 403",
+      "at": "2026-12-05T16:58:33.592Z",
+      "mode": 403,
+      "attempts": 1,
+      "ui": {
+        "focus": "(globalThis[\"TURBOPACK\"] || (globalThis[\"TURB",
+        "feedback": [],
+        "errorScreen": true,
+        "form": false
+      }
+    },
+    {
+      "name": "controlled 404",
+      "at": "2026-12-05T16:58:35.331Z",
+      "mode": 404,
+      "attempts": 1,
+      "ui": {
+        "focus": "(globalThis[\"TURBOPACK\"] || (globalThis[\"TURB",
+        "feedback": [],
+        "errorScreen": true,
+        "form": false
+      }
+    },
+    {
+      "name": "controlled 409",
+      "at": "2026-12-05T16:58:36.994Z",
+      "mode": 409,
+      "attempts": 1,
+      "ui": {
+        "focus": "(globalThis[\"TURBOPACK\"] || (globalThis[\"TURB",
+        "feedback": [],
+        "errorScreen": true,
+        "form": false
+      }
+    },
+    {
+      "name": "controlled 500",
+      "at": "2026-12-05T16:58:38.679Z",
+      "mode": 500,
+      "attempts": 1,
+      "ui": {
+        "focus": "(globalThis[\"TURBOPACK\"] || (globalThis[\"TURB",
+        "feedback": [],
+        "errorScreen": true,
+        "form": false
+      }
+    },
+    {
+      "name": "controlled offline",
+      "at": "2026-12-05T16:58:40.150Z",
+      "mode": "offline",
+      "attempts": 1,
+      "ui": {
+        "focus": "Reserve Now",
+        "feedback": [],
+        "errorScreen": false,
+        "form": true
+      }
+    },
+    {
+      "name": "controlled format",
+      "at": "2026-12-05T16:58:41.668Z",
+      "mode": "format",
+      "attempts": 1,
+      "ui": {
+        "focus": "Shady Meadows B&BRoomsBookingAmenitiesLocatio",
+        "feedback": [],
+        "errorScreen": false,
+        "form": false
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "scenario": "empty",
+      "fieldLengths": {
+        "firstname": 0,
+        "lastname": 0,
+        "email": 0,
+        "phone": 0
+      },
+      "trimmedLengths": {
+        "firstname": 0,
+        "lastname": 0,
+        "email": 0,
+        "phone": 0
+      }
+    },
+    {
+      "scenario": "first missing",
+      "fieldLengths": {
+        "firstname": 0,
+        "lastname": 5,
+        "email": 27,
+        "phone": 11
+      },
+      "trimmedLengths": {
+        "firstname": 0,
+        "lastname": 5,
+        "email": 27,
+        "phone": 11
+      }
+    },
+    {
+      "scenario": "last missing",
+      "fieldLengths": {
+        "firstname": 9,
+        "lastname": 0,
+        "email": 27,
+        "phone": 11
+      },
+      "trimmedLengths": {
+        "firstname": 9,
+        "lastname": 0,
+        "email": 27,
+        "phone": 11
+      }
+    },
+    {
+      "scenario": "email malformed",
+      "fieldLengths": {
+        "firstname": 9,
+        "lastname": 5,
+        "email": 7,
+        "phone": 11
+      },
+      "trimmedLengths": {
+        "firstname": 9,
+        "lastname": 5,
+        "email": 7,
+        "phone": 11
+      }
+    },
+    {
+      "scenario": "email missing",
+      "fieldLengths": {
+        "firstname": 9,
+        "lastname": 5,
+        "email": 0,
+        "phone": 11
+      },
+      "trimmedLengths": {
+        "firstname": 9,
+        "lastname": 5,
+        "email": 0,
+        "phone": 11
+      }
+    },
+    {
+      "scenario": "phone missing",
+      "fieldLengths": {
+        "firstname": 9,
+        "lastname": 5,
+        "email": 27,
+        "phone": 0
+      },
+      "trimmedLengths": {
+        "firstname": 9,
+        "lastname": 5,
+        "email": 27,
+        "phone": 0
+      }
+    },
+    {
+      "scenario": "phone malformed",
+      "fieldLengths": {
+        "firstname": 9,
+        "lastname": 5,
+        "email": 27,
+        "phone": 7
+      },
+      "trimmedLengths": {
+        "firstname": 9,
+        "lastname": 5,
+        "email": 27,
+        "phone": 7
+      }
+    },
+    {
+      "scenario": "whitespace",
+      "fieldLengths": {
+        "firstname": 11,
+        "lastname": 5,
+        "email": 29,
+        "phone": 11
+      },
+      "trimmedLengths": {
+        "firstname": 9,
+        "lastname": 5,
+        "email": 27,
+        "phone": 11
+      }
+    },
+    {
+      "scenario": "long name",
+      "fieldLengths": {
+        "firstname": 140,
+        "lastname": 5,
+        "email": 27,
+        "phone": 11
+      },
+      "trimmedLengths": {
+        "firstname": 140,
+        "lastname": 5,
+        "email": 27,
+        "phone": 11
+      }
+    },
+    {
+      "scenario": "double click",
+      "fieldLengths": {
+        "firstname": 9,
+        "lastname": 5,
+        "email": 27,
+        "phone": 11
+      },
+      "trimmedLengths": {
+        "firstname": 9,
+        "lastname": 5,
+        "email": 27,
+        "phone": 11
+      }
+    },
+    {
+      "scenario": "double click",
+      "fieldLengths": {
+        "firstname": 9,
+        "lastname": 5,
+        "email": 27,
+        "phone": 11
+      },
+      "trimmedLengths": {
+        "firstname": 9,
+        "lastname": 5,
+        "email": 27,
+        "phone": 11
+      }
+    },
+    {
+      "scenario": "controlled 401",
+      "fieldLengths": {
+        "firstname": 9,
+        "lastname": 5,
+        "email": 27,
+        "phone": 11
+      },
+      "trimmedLengths": {
+        "firstname": 9,
+        "lastname": 5,
+        "email": 27,
+        "phone": 11
+      }
+    },
+    {
+      "scenario": "controlled 403",
+      "fieldLengths": {
+        "firstname": 9,
+        "lastname": 5,
+        "email": 27,
+        "phone": 11
+      },
+      "trimmedLengths": {
+        "firstname": 9,
+        "lastname": 5,
+        "email": 27,
+        "phone": 11
+      }
+    },
+    {
+      "scenario": "controlled 404",
+      "fieldLengths": {
+        "firstname": 9,
+        "lastname": 5,
+        "email": 27,
+        "phone": 11
+      },
+      "trimmedLengths": {
+        "firstname": 9,
+        "lastname": 5,
+        "email": 27,
+        "phone": 11
+      }
+    },
+    {
+      "scenario": "controlled 409",
+      "fieldLengths": {
+        "firstname": 9,
+        "lastname": 5,
+        "email": 27,
+        "phone": 11
+      },
+      "trimmedLengths": {
+        "firstname": 9,
+        "lastname": 5,
+        "email": 27,
+        "phone": 11
+      }
+    },
+    {
+      "scenario": "controlled 500",
+      "fieldLengths": {
+        "firstname": 9,
+        "lastname": 5,
+        "email": 27,
+        "phone": 11
+      },
+      "trimmedLengths": {
+        "firstname": 9,
+        "lastname": 5,
+        "email": 27,
+        "phone": 11
+      }
+    },
+    {
+      "scenario": "controlled offline",
+      "fieldLengths": {
+        "firstname": 9,
+        "lastname": 5,
+        "email": 27,
+        "phone": 11
+      },
+      "trimmedLengths": {
+        "firstname": 9,
+        "lastname": 5,
+        "email": 27,
+        "phone": 11
+      }
+    },
+    {
+      "scenario": "controlled format",
+      "fieldLengths": {
+        "firstname": 9,
+        "lastname": 5,
+        "email": 27,
+        "phone": 11
+      },
+      "trimmedLengths": {
+        "firstname": 9,
+        "lastname": 5,
+        "email": 27,
+        "phone": 11
+      }
+    }
+  ]
+}

@@ -1,0 +1,1030 @@
+{
+  "charter": "E-01 Guest Room Discovery and Booking",
+  "status": "partial",
+  "scope": "Live browser, synthetic data, no shared writes",
+  "start": "2026-12-05T17:32:05.257Z",
+  "finished": "2026-12-05T17:38:41.459Z",
+  "elapsedBrowserWindowSeconds": 396.202,
+  "scenarioCount": 21,
+  "entries": [
+    {
+      "start": "2026-12-05T17:32:05.257Z",
+      "finished": "2026-12-05T17:32:09.111Z",
+      "scenario": "Mobile keyboard entry",
+      "environment": {
+        "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+        "timezone": "Asia/Calcutta",
+        "viewport": [
+          390,
+          844
+        ]
+      },
+      "navigation": 200,
+      "sequence": [
+        {
+          "tag": "A",
+          "label": "Shady Meadows B&B",
+          "href": "/",
+          "outline": "auto",
+          "boxShadow": "none",
+          "size": [
+            189,
+            40
+          ]
+        },
+        {
+          "tag": "BUTTON",
+          "label": "",
+          "href": null,
+          "outline": "none",
+          "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+          "size": [
+            56,
+            40
+          ]
+        },
+        {
+          "tag": "A",
+          "label": "Book Now",
+          "href": "#booking",
+          "outline": "none",
+          "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+          "size": [
+            125,
+            48
+          ]
+        },
+        {
+          "tag": "INPUT",
+          "label": "",
+          "href": null,
+          "outline": "none",
+          "boxShadow": "rgba(13, 110, 253, 0.008) 0px 0px 0px 0.0978104px",
+          "size": [
+            301,
+            38
+          ]
+        },
+        {
+          "tag": "INPUT",
+          "label": "",
+          "href": null,
+          "outline": "none",
+          "boxShadow": "rgba(13, 110, 253, 0.008) 0px 0px 0px 0.154535px",
+          "size": [
+            301,
+            38
+          ]
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Check Availability",
+          "href": null,
+          "outline": "none",
+          "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+          "size": [
+            195,
+            42
+          ]
+        },
+        {
+          "tag": "A",
+          "label": "Book now",
+          "href": "/reservation/1?checkin=2026-12-05&checkout=2026-12-06",
+          "outline": "none",
+          "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+          "size": [
+            96,
+            38
+          ]
+        },
+        {
+          "tag": "A",
+          "label": "Book now",
+          "href": "/reservation/2?checkin=2026-12-05&checkout=2026-12-06",
+          "outline": "none",
+          "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+          "size": [
+            96,
+            38
+          ]
+        },
+        {
+          "tag": "A",
+          "label": "Book now",
+          "href": "/reservation/3?checkin=2026-12-05&checkout=2026-12-06",
+          "outline": "none",
+          "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+          "size": [
+            96,
+            38
+          ]
+        }
+      ],
+      "traffic": [
+        {
+          "at": "2026-12-05T17:32:07.874Z",
+          "path": "/ui-api/branding",
+          "query": "",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "at": "2026-12-05T17:32:08.315Z",
+          "path": "/ui-api/room",
+          "query": "",
+          "method": "GET",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "start": "2026-12-05T17:32:26.339Z",
+      "scenario": "Mobile menu and accessible labels",
+      "menuBefore": {
+        "html": "<button class=\"navbar-toggler\" type=\"button\" data-bs-toggle=\"collapse\" data-bs-target=\"#navbarNav\"><span class=\"navbar-toggler-icon\"></span></button>",
+        "focusVisible": true,
+        "border": "rgba(0, 0, 0, 0.15)",
+        "shadow": "rgba(0, 0, 0, 0.086) 0px 0px 0px 0.518514px"
+      },
+      "navAfter": "- navigation:\n  - link \"Shady Meadows B&B\":\n    - /url: /\n  - button [expanded]\n  - list:\n    - listitem:\n      - link \"Rooms\":\n        - /url: /#rooms\n    - listitem:\n      - link \"Booking\":\n        - /url: /#booking\n    - listitem:\n      - link \"Amenities\":\n        - /url: /#amenities\n    - listitem:\n      - link \"Location\":\n        - /url: /#location\n    - listitem:\n      - link \"Contact\":\n        - /url: /#contact\n    - listitem:\n      - link \"Admin\":\n        - /url: /admin",
+      "contact": {
+        "id": "description",
+        "labels": [],
+        "visibleLabel": "Message",
+        "target": "message"
+      },
+      "contactAria": "- textbox",
+      "dates": [
+        "- textbox: 05/12/2026",
+        "- textbox: 06/12/2026"
+      ],
+      "bodyWidth": {
+        "scroll": 375,
+        "viewport": 390
+      },
+      "finished": "2026-12-05T17:32:30.279Z"
+    },
+    {
+      "start": "2026-12-05T17:32:44.189Z",
+      "scenario": "Keyboard date selection and earlier checkout",
+      "arrowDownOpened": true,
+      "active": {
+        "tag": "DIV",
+        "label": "Choose Saturday, 5 December 2026"
+      },
+      "afterKeyboard": [
+        "05/12/2026",
+        "05/12/2026"
+      ],
+      "earlierEnabled": "false",
+      "values": [
+        "05/12/2026",
+        "04/12/2026"
+      ],
+      "live": {
+        "at": "2026-12-05T17:32:46.958Z",
+        "url": "https://automationintesting.online/ui-api/room?checkin=2026-12-05&checkout=2026-12-04",
+        "method": "GET",
+        "status": 200,
+        "roomIds": [
+          1,
+          2,
+          3
+        ]
+      },
+      "links": [
+        "/reservation/1?checkin=2026-12-05&checkout=2026-12-04",
+        "/reservation/2?checkin=2026-12-05&checkout=2026-12-04",
+        "/reservation/3?checkin=2026-12-05&checkout=2026-12-04"
+      ],
+      "finished": "2026-12-05T17:32:47.318Z"
+    },
+    {
+      "start": "2026-12-05T17:32:55.367Z",
+      "scenario": "Follow reversed range to room quote and recover",
+      "reversed": {
+        "url": "https://automationintesting.online/reservation/1?checkin=2026-12-05&checkout=2026-12-04",
+        "quote": [
+          "£100",
+          "£100 x -1 nights",
+          "£-100",
+          "£25",
+          "£15",
+          "£-60"
+        ],
+        "reserve": true
+      },
+      "recovered": [
+        "05/12/2026",
+        "06/12/2026"
+      ],
+      "finished": "2026-12-05T17:32:58.277Z"
+    },
+    {
+      "start": "2026-12-05T17:33:23.019Z",
+      "scenario": "Mobile reservation keyboard, controlled guest 400",
+      "fields": [
+        {
+          "name": "firstname",
+          "aria": "Firstname",
+          "required": false,
+          "type": "text",
+          "tabIndex": 0,
+          "bounds": [
+            282,
+            38
+          ]
+        },
+        {
+          "name": "lastname",
+          "aria": "Lastname",
+          "required": false,
+          "type": "text",
+          "tabIndex": 0,
+          "bounds": [
+            282,
+            38
+          ]
+        },
+        {
+          "name": "email",
+          "aria": "Email",
+          "required": false,
+          "type": "text",
+          "tabIndex": 0,
+          "bounds": [
+            282,
+            38
+          ]
+        },
+        {
+          "name": "phone",
+          "aria": "Phone",
+          "required": false,
+          "type": "text",
+          "tabIndex": 0,
+          "bounds": [
+            282,
+            38
+          ]
+        }
+      ],
+      "focusOnOpen": "<body><div hidden=\"\"><!--$--><!--/$--></div><div id=\"root-container\"><div><nav class=\"navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top\"><div class=\"container\"><a ",
+      "order": [
+        {
+          "name": "firstname",
+          "tag": "INPUT",
+          "focusVisible": true,
+          "text": ""
+        },
+        {
+          "name": "lastname",
+          "tag": "INPUT",
+          "focusVisible": true,
+          "text": ""
+        },
+        {
+          "name": "email",
+          "tag": "INPUT",
+          "focusVisible": true,
+          "text": ""
+        },
+        {
+          "name": "phone",
+          "tag": "INPUT",
+          "focusVisible": true,
+          "text": ""
+        },
+        {
+          "name": "",
+          "tag": "BUTTON",
+          "focusVisible": true,
+          "text": "Reserve Now"
+        },
+        {
+          "name": "",
+          "tag": "BUTTON",
+          "focusVisible": true,
+          "text": "Cancel"
+        }
+      ],
+      "attempts": [
+        {
+          "at": "2026-12-05T17:33:25.069Z",
+          "method": "POST",
+          "path": "/ui-api/booking",
+          "fields": {
+            "firstname": 0,
+            "lastname": 0,
+            "email": 0,
+            "phone": 0
+          },
+          "interceptedResponseStatus": 400
+        }
+      ],
+      "recovery": {
+        "error": true,
+        "form": false,
+        "focus": "BODY",
+        "buttons": [
+          "Reload",
+          "Back"
+        ]
+      },
+      "finished": "2026-12-05T17:33:25.392Z"
+    },
+    {
+      "start": "2026-12-05T17:33:42.283Z",
+      "scenario": "Recover from controlled booking error with Reload and Back",
+      "before": {
+        "url": "https://automationintesting.online/reservation/1?checkin=2026-12-05&checkout=2026-12-06",
+        "heading": [
+          "This page couldn’t load"
+        ],
+        "focus": {
+          "tag": "BODY",
+          "text": "(globalThis[\"TURBOPACK\"] || (g"
+        },
+        "form": 0,
+        "reserve": 0
+      },
+      "incomplete": "TimeoutError",
+      "reason": "locator.waitFor: Timeout 10000ms exceeded.\n",
+      "finished": "2026-12-05T17:33:52.471Z"
+    },
+    {
+      "start": "2026-12-05T17:34:08.536Z",
+      "scenario": "Distinguish error-boundary reload from browser refresh",
+      "afterKeyboard": {
+        "url": "https://automationintesting.online/reservation/1",
+        "headings": [
+          "Single Room",
+          "Room Description",
+          "Room Features",
+          "Room Policies",
+          "Similar Rooms You Might Like"
+        ],
+        "buttons": [
+          ""
+        ]
+      },
+      "incomplete": "TimeoutError",
+      "reason": "locator.waitFor: Timeout 10000ms exceeded.\n",
+      "finished": "2026-12-05T17:34:19.209Z"
+    },
+    {
+      "start": "2026-12-05T17:34:29.871Z",
+      "scenario": "Isolate date loss after controlled error recovery",
+      "cleanedUrl": {
+        "url": "https://automationintesting.online/reservation/1",
+        "heading": [
+          "Single Room",
+          "Room Description",
+          "Room Features",
+          "Room Policies",
+          "Check-in & Check-out",
+          "House Rules",
+          "Similar Rooms You Might Like",
+          "Double",
+          "Suite"
+        ],
+        "ui": [],
+        "bookingAction": 0
+      },
+      "dated": {
+        "status": 200,
+        "url": "https://automationintesting.online/reservation/1?checkin=2027-03-20&checkout=2027-03-21",
+        "heading": [
+          "Single Room",
+          "Room Description",
+          "Room Features",
+          "Room Policies",
+          "Check-in & Check-out",
+          "House Rules",
+          "Book This Room",
+          "Price Summary",
+          "Similar Rooms You Might Like"
+        ],
+        "ui": [
+          "Book This Room",
+          "per night",
+          "Total",
+          "Reserve Now"
+        ],
+        "bookingAction": 1
+      },
+      "browserRefresh": {
+        "status": 200,
+        "url": "https://automationintesting.online/reservation/1?checkin=2027-03-20&checkout=2027-03-21",
+        "heading": [
+          "Single Room",
+          "Room Description",
+          "Room Features",
+          "Room Policies",
+          "Check-in & Check-out",
+          "House Rules",
+          "Book This Room",
+          "Price Summary",
+          "Similar Rooms You Might Like"
+        ],
+        "ui": [
+          "Book This Room",
+          "per night",
+          "Total",
+          "Reserve Now"
+        ],
+        "bookingAction": 1
+      },
+      "finished": "2026-12-05T17:34:32.628Z"
+    },
+    {
+      "start": "2026-12-05T17:34:42.455Z",
+      "scenario": "Compare date continuity when changing room from similar rooms",
+      "availableDestinations": [
+        {
+          "href": "/reservation/2?checkin=2027-03-20&checkout=2027-03-21",
+          "room": "Double"
+        },
+        {
+          "href": "/reservation/3?checkin=2027-03-20&checkout=2027-03-21",
+          "room": "Suite"
+        }
+      ],
+      "destination": {
+        "url": "https://automationintesting.online/reservation/2?checkin=2027-03-20&checkout=2027-03-21",
+        "reserveCount": 1,
+        "hasPriceSummary": 1
+      },
+      "returnTo": "https://automationintesting.online/reservation/1?checkin=2027-03-20&checkout=2027-03-21",
+      "finished": "2026-12-05T17:34:44.451Z"
+    },
+    {
+      "start": "2026-12-05T17:34:56.742Z",
+      "scenario": "Date text-entry normalization and visible validation",
+      "baseline": {
+        "values": [
+          {
+            "text": "05/12/2026",
+            "valid": true,
+            "invalid": null,
+            "placeholder": ""
+          },
+          {
+            "text": "06/12/2026",
+            "valid": true,
+            "invalid": null,
+            "placeholder": ""
+          }
+        ],
+        "feedback": []
+      },
+      "variations": [
+        {
+          "value": "31/02/2027",
+          "before": {
+            "values": [
+              {
+                "text": "05/12/2026",
+                "valid": true,
+                "invalid": null,
+                "placeholder": ""
+              },
+              {
+                "text": "31/02/2027",
+                "valid": true,
+                "invalid": null,
+                "placeholder": ""
+              }
+            ],
+            "feedback": [
+              "January 2027"
+            ]
+          },
+          "after": {
+            "values": [
+              {
+                "text": "05/12/2026",
+                "valid": true,
+                "invalid": null,
+                "placeholder": ""
+              },
+              {
+                "text": "06/12/2026",
+                "valid": true,
+                "invalid": null,
+                "placeholder": ""
+              }
+            ],
+            "feedback": []
+          }
+        },
+        {
+          "value": "2027-03-12",
+          "before": {
+            "values": [
+              {
+                "text": "05/12/2026",
+                "valid": true,
+                "invalid": null,
+                "placeholder": ""
+              },
+              {
+                "text": "2027-03-12",
+                "valid": true,
+                "invalid": null,
+                "placeholder": ""
+              }
+            ],
+            "feedback": [
+              "March 2027"
+            ]
+          },
+          "after": {
+            "values": [
+              {
+                "text": "05/12/2026",
+                "valid": true,
+                "invalid": null,
+                "placeholder": ""
+              },
+              {
+                "text": "12/03/2027",
+                "valid": true,
+                "invalid": null,
+                "placeholder": ""
+              }
+            ],
+            "feedback": []
+          }
+        },
+        {
+          "value": "12/03/2027",
+          "before": {
+            "values": [
+              {
+                "text": "05/12/2026",
+                "valid": true,
+                "invalid": null,
+                "placeholder": ""
+              },
+              {
+                "text": "12/03/2027",
+                "valid": true,
+                "invalid": null,
+                "placeholder": ""
+              }
+            ],
+            "feedback": [
+              ""
+            ]
+          },
+          "after": {
+            "values": [
+              {
+                "text": "05/12/2026",
+                "valid": true,
+                "invalid": null,
+                "placeholder": ""
+              },
+              {
+                "text": "12/03/2027",
+                "valid": true,
+                "invalid": null,
+                "placeholder": ""
+              }
+            ],
+            "feedback": []
+          }
+        },
+        {
+          "value": "",
+          "before": {
+            "values": [
+              {
+                "text": "05/12/2026",
+                "valid": true,
+                "invalid": null,
+                "placeholder": ""
+              },
+              {
+                "text": "",
+                "valid": true,
+                "invalid": null,
+                "placeholder": ""
+              }
+            ],
+            "feedback": [
+              ""
+            ]
+          },
+          "after": {
+            "values": [
+              {
+                "text": "05/12/2026",
+                "valid": true,
+                "invalid": null,
+                "placeholder": ""
+              },
+              {
+                "text": "12/03/2027",
+                "valid": true,
+                "invalid": null,
+                "placeholder": ""
+              }
+            ],
+            "feedback": []
+          }
+        }
+      ],
+      "finished": "2026-12-05T17:34:59.151Z"
+    },
+    {
+      "start": "2026-12-05T17:35:09.142Z",
+      "scenario": "Cleared checkout and guest-visible search state",
+      "valueWhileFocused": "",
+      "search": {
+        "method": "GET",
+        "url": "https://automationintesting.online/ui-api/room?checkin=2026-12-05&checkout=2027-03-12",
+        "status": 200,
+        "contentType": "application/json",
+        "roomCount": 2
+      },
+      "visibleDates": [
+        "05/12/2026",
+        "12/03/2027"
+      ],
+      "error": [
+        ""
+      ],
+      "finished": "2026-12-05T17:35:10.864Z"
+    },
+    {
+      "start": "2026-12-05T17:35:33.612Z",
+      "scenario": "Mobile contact keyboard route, rejection and focus",
+      "order": [
+        {
+          "id": "name",
+          "tag": "INPUT",
+          "focusVisible": true,
+          "text": ""
+        },
+        {
+          "id": "email",
+          "tag": "INPUT",
+          "focusVisible": true,
+          "text": ""
+        },
+        {
+          "id": "phone",
+          "tag": "INPUT",
+          "focusVisible": true,
+          "text": ""
+        },
+        {
+          "id": "subject",
+          "tag": "INPUT",
+          "focusVisible": true,
+          "text": ""
+        },
+        {
+          "id": "description",
+          "tag": "TEXTAREA",
+          "focusVisible": true,
+          "text": ""
+        },
+        {
+          "id": "",
+          "tag": "BUTTON",
+          "focusVisible": true,
+          "text": "Submit"
+        }
+      ],
+      "validation": {
+        "valid": false,
+        "mismatch": true
+      },
+      "result": {
+        "formVisible": true,
+        "focus": {
+          "tag": "BUTTON",
+          "id": ""
+        },
+        "visibleAlerts": [],
+        "local": [
+          {
+            "at": "2026-12-05T17:35:34.154Z",
+            "path": "/ui-api/message",
+            "method": "POST",
+            "keys": [
+              "name",
+              "email",
+              "phone",
+              "subject",
+              "description"
+            ],
+            "status": 400,
+            "source": "local interception"
+          }
+        ]
+      },
+      "finished": "2026-12-05T17:35:34.451Z"
+    },
+    {
+      "start": "2026-12-05T17:35:48.410Z",
+      "scenario": "Check room image names against the catalogue at mobile width",
+      "cards": [
+        {
+          "room": "Single",
+          "image": "Single Room",
+          "accessibleLink": null,
+          "loaded": true,
+          "href": "/reservation/1?checkin=2026-12-05&checkout=2027-03-12"
+        },
+        {
+          "room": "Double",
+          "image": "Single Room",
+          "accessibleLink": null,
+          "loaded": true,
+          "href": "/reservation/2?checkin=2026-12-05&checkout=2027-03-12"
+        }
+      ],
+      "finished": "2026-12-05T17:35:48.799Z"
+    },
+    {
+      "start": "2026-12-05T17:36:02.811Z",
+      "scenario": "Compare a same-day quote with the minimum-night expectation",
+      "search": {
+        "url": "https://automationintesting.online/ui-api/room?checkin=2026-12-05&checkout=2026-12-05",
+        "method": "GET",
+        "status": 200,
+        "roomIds": [
+          1,
+          2,
+          3
+        ]
+      },
+      "quote": {
+        "url": "https://automationintesting.online/reservation/1?checkin=2026-12-05&checkout=2026-12-05",
+        "reserveEnabled": true,
+        "lines": [
+          "£100",
+          "£100 x 0 nights",
+          "£0",
+          "Cleaning fee",
+          "£25",
+          "Service fee",
+          "£15",
+          "£40"
+        ]
+      },
+      "finished": "2026-12-05T17:36:10.215Z"
+    },
+    {
+      "start": "2026-12-05T17:36:20.176Z",
+      "scenario": "Controlled error Back and browser history comparison",
+      "appBack": {
+        "url": "https://automationintesting.online/",
+        "headings": []
+      },
+      "searchPresent": 0,
+      "finished": "2026-12-05T17:36:22.121Z"
+    },
+    {
+      "start": "2026-12-05T17:36:35.991Z",
+      "scenario": "Narrow touch viewport, menu actions and horizontal scroll",
+      "page": {
+        "status": 200,
+        "viewport": 320,
+        "scroll": 320,
+        "touch": 1,
+        "devicePixelRatio": 2
+      },
+      "picker": {
+        "box": {
+          "x": 39,
+          "y": 454.84375,
+          "width": 242.28125,
+          "height": 237
+        },
+        "viewport": 320,
+        "scroll": 320,
+        "touch": 1,
+        "devicePixelRatio": 2,
+        "menuExpanded": "true"
+      },
+      "finished": "2026-12-05T17:36:45.789Z"
+    },
+    {
+      "start": "2026-12-05T17:37:13.090Z",
+      "scenario": "Check keyboard date-popup dismissal, focus return and field visibility",
+      "opened": {
+        "focus": {
+          "tag": "DIV",
+          "label": "Choose Saturday, 5 December 2026",
+          "placeholder": null,
+          "name": null,
+          "text": "5"
+        },
+        "calendar": true,
+        "values": [
+          "05/12/2026",
+          "06/12/2026"
+        ]
+      },
+      "afterArrow": {
+        "focus": {
+          "tag": "DIV",
+          "label": "Choose Sunday, 6 December 2026",
+          "placeholder": null,
+          "name": null,
+          "text": "6"
+        },
+        "calendar": true,
+        "values": [
+          "05/12/2026",
+          "06/12/2026"
+        ]
+      },
+      "escaped": {
+        "focus": {
+          "tag": "BODY",
+          "label": null,
+          "placeholder": null,
+          "name": null,
+          "text": "Shady Meadows B&BRoomsBookingA"
+        },
+        "calendar": false,
+        "values": [
+          "05/12/2026",
+          "06/12/2026"
+        ]
+      },
+      "tabAfterDismiss": {
+        "focus": {
+          "tag": "INPUT",
+          "label": null,
+          "placeholder": null,
+          "name": null,
+          "text": "06/12/2026"
+        },
+        "calendar": true,
+        "values": [
+          "05/12/2026",
+          "06/12/2026"
+        ]
+      },
+      "searchStyle": {
+        "outlineStyle": "none",
+        "outlineWidth": "0px",
+        "boxShadow": "rgba(49, 132, 253, 0.02) 0px 0px 0px 0.155601px",
+        "backgroundColor": "rgb(13, 109, 252)"
+      },
+      "finished": "2026-12-05T17:37:14.382Z"
+    },
+    {
+      "start": "2026-12-05T17:37:34.861Z",
+      "scenario": "Capture the reversed quote and booking action together above the fold",
+      "result": {
+        "status": 200,
+        "url": "https://automationintesting.online/reservation/1?checkin=2026-12-05&checkout=2026-12-04",
+        "total": [
+          "£100",
+          "£100 x -1 nights",
+          "£-100",
+          "£25",
+          "£15",
+          "£-60",
+          "Reserve Now",
+          "£150/night",
+          "£225/night"
+        ],
+        "reserveEnabled": true
+      },
+      "finished": "2026-12-05T17:37:38.233Z"
+    },
+    {
+      "start": "2026-12-05T17:38:08.891Z",
+      "scenario": "Verify duplicate protection while a local response is pending",
+      "pending": [
+        {
+          "label": "Reserve Now",
+          "disabled": false,
+          "ariaBusy": null
+        },
+        {
+          "label": "Cancel",
+          "disabled": false,
+          "ariaBusy": null
+        }
+      ],
+      "attempts": [
+        {
+          "at": "2026-12-05T17:38:12.381Z",
+          "mode": "local controlled 400",
+          "path": "/ui-api/booking"
+        },
+        {
+          "at": "2026-12-05T17:38:12.473Z",
+          "mode": "local controlled 400",
+          "path": "/ui-api/booking"
+        }
+      ],
+      "finished": "2026-12-05T17:38:12.643Z",
+      "toolDiagnostic": "A route handler from the preceding attempt reported that a route had already been handled."
+    },
+    {
+      "start": "2026-12-05T17:38:27.200Z",
+      "scenario": "Guest form cancel, reopen and preserved quote",
+      "cancel": {
+        "url": "https://automationintesting.online/reservation/1?checkin=2027-03-20&checkout=2027-03-21",
+        "formVisible": false,
+        "quoteVisible": true,
+        "focus": "BODY"
+      },
+      "reopened": {
+        "firstNameLength": 0,
+        "focus": "BODY",
+        "datesRetained": true
+      },
+      "finished": "2026-12-05T17:38:29.448Z"
+    },
+    {
+      "start": "2026-12-05T17:38:40.849Z",
+      "scenario": "Find keyboard range-selection affordances in a room calendar",
+      "before": {
+        "url": "https://automationintesting.online/reservation/1?checkin=2027-03-20&checkout=2027-03-21",
+        "selected": [
+          "Unavailable"
+        ],
+        "quote": [
+          "£100 x 1 nights",
+          "Total"
+        ]
+      },
+      "first": {
+        "url": "https://automationintesting.online/reservation/1?checkin=2027-03-20&checkout=2027-03-21",
+        "selected": [
+          "Unavailable"
+        ],
+        "quote": [
+          "£100 x 1 nights",
+          "Total"
+        ]
+      },
+      "last": {
+        "url": "https://automationintesting.online/reservation/1?checkin=2027-03-20&checkout=2027-03-21",
+        "selected": [
+          "Unavailable"
+        ],
+        "quote": [
+          "£100 x 1 nights",
+          "Total"
+        ]
+      },
+      "buttons": [
+        {
+          "text": "Today",
+          "tabIndex": 0,
+          "ariaLabel": null
+        },
+        {
+          "text": "Back",
+          "tabIndex": 0,
+          "ariaLabel": null
+        },
+        {
+          "text": "Next",
+          "tabIndex": 0,
+          "ariaLabel": null
+        },
+        {
+          "text": "29",
+          "tabIndex": 0,
+          "ariaLabel": null
+        },
+        {
+          "text": "30",
+          "tabIndex": 0,
+          "ariaLabel": null
+        },
+        {
+          "text": "01",
+          "tabIndex": 0,
+          "ariaLabel": null
+        },
+        {
+          "text": "02",
+          "tabIndex": 0,
+          "ariaLabel": null
+        },
+        {
+          "text": "03",
+          "tabIndex": 0,
+          "ariaLabel": null
+        }
+      ],
+      "finished": "2026-12-05T17:38:41.459Z"
+    }
+  ]
+}

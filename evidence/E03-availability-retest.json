@@ -1,0 +1,172 @@
+{
+  "start": "2026-12-05T16:55:36.765Z",
+  "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+  "viewport": [
+    390,
+    844
+  ],
+  "timezone": "Asia/Calcutta",
+  "catalogue": "Our Rooms\n\nComfortable beds and delightful breakfast from locally sourced ingredients",
+  "images": [],
+  "default": {
+    "at": "2026-12-05T16:55:41.044Z",
+    "method": "GET",
+    "url": "https://automationintesting.online/ui-api/room?checkin=2026-12-05&checkout=2026-12-06",
+    "status": 200,
+    "contentType": "application/json",
+    "timing": {
+      "startTime": 1796489740734.7468,
+      "domainLookupStart": -1,
+      "domainLookupEnd": -1,
+      "connectStart": -1,
+      "secureConnectionStart": -1,
+      "connectEnd": -1,
+      "requestStart": 1.232,
+      "responseStart": 276.226,
+      "responseEnd": 278.447
+    },
+    "rooms": [
+      {
+        "roomid": 1,
+        "type": "Single",
+        "roomPrice": 100
+      },
+      {
+        "roomid": 3,
+        "type": "Suite",
+        "roomPrice": 225
+      }
+    ],
+    "displayed": [
+      "/reservation/1?checkin=2026-12-05&checkout=2026-12-06",
+      "/reservation/3?checkin=2026-12-05&checkout=2026-12-06"
+    ],
+    "empty": false
+  },
+  "repeat": {
+    "at": "2026-12-05T16:55:41.943Z",
+    "method": "GET",
+    "url": "https://automationintesting.online/ui-api/room?checkin=2026-12-05&checkout=2026-12-06",
+    "status": 200,
+    "contentType": "application/json",
+    "timing": {
+      "startTime": 1796489741600.499,
+      "domainLookupStart": -1,
+      "domainLookupEnd": -1,
+      "connectStart": -1,
+      "secureConnectionStart": -1,
+      "connectEnd": -1,
+      "requestStart": 2.86,
+      "responseStart": 323.241,
+      "responseEnd": 325.599
+    },
+    "rooms": [
+      {
+        "roomid": 1,
+        "type": "Single",
+        "roomPrice": 100
+      },
+      {
+        "roomid": 3,
+        "type": "Suite",
+        "roomPrice": 225
+      }
+    ],
+    "displayed": [
+      "/reservation/1?checkin=2026-12-05&checkout=2026-12-06",
+      "/reservation/3?checkin=2026-12-05&checkout=2026-12-06"
+    ],
+    "empty": false
+  },
+  "sameDisabled": "false",
+  "same": {
+    "at": "2026-12-05T16:55:43.018Z",
+    "method": "GET",
+    "url": "https://automationintesting.online/ui-api/room?checkin=2026-12-05&checkout=2026-12-05",
+    "status": 200,
+    "contentType": "application/json",
+    "timing": {
+      "startTime": 1796489742681.6558,
+      "domainLookupStart": -1,
+      "domainLookupEnd": -1,
+      "connectStart": -1,
+      "secureConnectionStart": -1,
+      "connectEnd": -1,
+      "requestStart": 0.973,
+      "responseStart": 310.633,
+      "responseEnd": 313.097
+    },
+    "rooms": [
+      {
+        "roomid": 1,
+        "type": "Single",
+        "roomPrice": 100
+      },
+      {
+        "roomid": 2,
+        "type": "Double",
+        "roomPrice": 150
+      },
+      {
+        "roomid": 3,
+        "type": "Suite",
+        "roomPrice": 225
+      }
+    ],
+    "displayed": [
+      "/reservation/1?checkin=2026-12-05&checkout=2026-12-05",
+      "/reservation/2?checkin=2026-12-05&checkout=2026-12-05",
+      "/reservation/3?checkin=2026-12-05&checkout=2026-12-05"
+    ],
+    "empty": false
+  },
+  "reversedDisabled": "false",
+  "reversed": {
+    "at": "2026-12-05T16:55:44.112Z",
+    "method": "GET",
+    "url": "https://automationintesting.online/ui-api/room?checkin=2026-12-05&checkout=2026-12-04",
+    "status": 200,
+    "contentType": "application/json",
+    "timing": {
+      "startTime": 1796489743752.411,
+      "domainLookupStart": -1,
+      "domainLookupEnd": -1,
+      "connectStart": -1,
+      "secureConnectionStart": -1,
+      "connectEnd": -1,
+      "requestStart": 15.048,
+      "responseStart": 333.396,
+      "responseEnd": 339.672
+    },
+    "rooms": [
+      {
+        "roomid": 1,
+        "type": "Single",
+        "roomPrice": 100
+      },
+      {
+        "roomid": 2,
+        "type": "Double",
+        "roomPrice": 150
+      },
+      {
+        "roomid": 3,
+        "type": "Suite",
+        "roomPrice": 225
+      }
+    ],
+    "displayed": [
+      "/reservation/1?checkin=2026-12-05&checkout=2026-12-04",
+      "/reservation/2?checkin=2026-12-05&checkout=2026-12-04",
+      "/reservation/3?checkin=2026-12-05&checkout=2026-12-04"
+    ],
+    "empty": false
+  },
+  "pastDisabled": "false",
+  "message": "- textbox",
+  "dates": [
+    "- textbox: 04/12/2026",
+    "- textbox: 04/12/2026"
+  ],
+  "finished": "2026-12-05T16:55:44.765Z"
+}

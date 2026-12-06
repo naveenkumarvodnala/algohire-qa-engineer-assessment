@@ -1,0 +1,54 @@
+{
+  "start": "2026-12-05T17:02:19.935Z",
+  "finished": "2026-12-05T17:02:33.957Z",
+  "live": {
+    "at": "2026-12-05T17:02:32.199Z",
+    "method": "GET",
+    "url": "https://automationintesting.online/ui-api/room?checkin=2027-03-11&checkout=2027-03-12",
+    "status": 200,
+    "type": "application/json",
+    "timing": {
+      "startTime": 1796490151775.677,
+      "domainLookupStart": -1,
+      "domainLookupEnd": -1,
+      "connectStart": -1,
+      "secureConnectionStart": -1,
+      "connectEnd": -1,
+      "requestStart": 1.254,
+      "responseStart": 405.74,
+      "responseEnd": 407.294
+    },
+    "ids": [
+      1,
+      2,
+      3
+    ],
+    "links": [
+      "/reservation/1?checkin=2027-03-11&checkout=2027-03-12",
+      "/reservation/2?checkin=2027-03-11&checkout=2027-03-12",
+      "/reservation/3?checkin=2027-03-11&checkout=2027-03-12"
+    ]
+  },
+  "controlled": {
+    "at": "2026-12-05T17:02:32.905Z",
+    "method": "GET",
+    "url": "https://automationintesting.online/ui-api/room?checkin=2027-03-11&checkout=2027-03-12",
+    "status": 200,
+    "type": "application/json",
+    "timing": {
+      "startTime": 1796490152879.0532,
+      "domainLookupStart": -1,
+      "domainLookupEnd": -1,
+      "connectStart": -1,
+      "secureConnectionStart": -1,
+      "connectEnd": -1,
+      "requestStart": -1,
+      "responseStart": 7.457,
+      "responseEnd": 8.495
+    },
+    "ids": [],
+    "links": []
+  },
+  "emptyText": "Our Rooms\n\nComfortable beds and delightful breakfast from locally sourced ingredients",
+  "controlledResponseIsLocal": true
+}

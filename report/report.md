@@ -29,6 +29,8 @@ The planned time box is 45–60 minutes for each charter. The browser passes bel
 
 Charter. Tour the home page, contact form, availability and room navigation, then follow one owned synthetic booking through confirmation and recovery. Use a feature tour and boundary analysis. Observed the room catalogue, date fields, contact DOM, two-night price quote and guest form. The message label pointed at a different ID and the date controls had no associated labels. Three date ranges for the isolated conflict fixture returned no available rooms. No booking POST was attempted in that run. Mobile and contact writes remain pending. Ask whether contact submission should move focus to the first invalid field.
 
+**Playwright MCP follow-up, 5 December 2026.** A targeted retest on Windows 10 build 19045, headless Chrome 158.0.8127.91, 1440 × 900, Asia/Calcutta. The evidence records UTC timestamps and the HTTP responses. The home page opened and Reserve Now exposed the four guest fields (**Passed**). The date and contact accessibility findings were **Reconfirmed** as UI-01 and UI-02. Same-day availability was **Reconfirmed** as SITE-01, pending confirmation of the minimum-night rule. The checkout picker also accepted a date before check-in (**New**, E01-BUG-01). Empty fields and a malformed email each triggered an attempted booking POST (**Needs investigation**, E01-BUG-02). Playwright intercepted both POSTs locally. Server validation, successful booking and confirmation were **Not Tested**. This follow-up was a short retest within E-01 and did not complete the charter's planned time box. See [Playwright MCP evidence](../evidence/E01-playwright-mcp.json).
+
 ### E-02 — Admin access and inventory operations
 
 Charter. Follow the owner tour through sign-in, room management, calendar, inbox and sign-out. Use state-transition testing to compare signed-out, signed-in and post-logout behavior. Invalid credentials returned 401 with visible feedback. Valid credentials returned 200 and Room navigation appeared. The Report and Messages destinations opened at /admin/report and /admin/message. Logout returned 500 on repeated attempts. Room edit, deletion, detailed booking-calendar checks and the owned-message lifecycle remain pending.
@@ -36,6 +38,30 @@ Charter. Follow the owner tour through sign-in, room management, calendar, inbox
 ### E-03 — Network comparison
 
 Charter. Compare advertised availability with the site API network response and replay the GET with the same dates, then vary a date boundary. Use browser Network instrumentation in Playwright and boundary thinking. At 08:17 UTC, the valid browser request and immediate replay agreed with the displayed room types in the evidence. The same-day variation returned 200 with five rooms. The checkout calendar also let us select the check-in day. Handoff reports a 409 for an overlapping booking. The conflict rejection is expected. The associated error-screen candidate still needs matched evidence.
+
+### Additional browser passes, 5 December 2026
+
+E-01 used a feature tour and boundary analysis on Windows 10 with Chrome 158, at 1440 × 900 and an emulated 390 × 844 viewport. The catalogue showed three priced rooms, descriptions and amenities. The reservation retained the quote after refresh, and browser Back reset the home dates. One synthetic booking at £240 returned 201 and displayed the 10–12 March 2027 stay. The same-range availability excluded room 1 after submission, and the admin calendar showed the synthetic guest for those dates. The open question is whether a guest can change or cancel a confirmed stay. Cancellation was skipped. Missing and malformed guest inputs and a rapid double-click were intercepted locally.
+
+E-02 used an owner tour and state transitions in Chromium 159.0.8154.6 on Windows 10 at 1440 × 900. Empty credentials and separate username and password failures each returned 401. Valid login returned 200 and survived refresh. Direct report and inbox routes required login. Logout again returned 500, while browser Back and report access after logout returned to Login. Three unfiltered room records agreed across the admin and public responses. The reports calendar moved between months, showed the owned booking in March and returned to December on refresh. Inbox navigation returned 200 and the response contained one message. The empty room create attempt was intercepted locally. Shared inventory changes and unrelated messages were skipped. An owner question remains about whether calendar month selection should survive refresh.
+
+E-03 used browser network instrumentation and boundary analysis. The room IDs in the live response matched reservation links on the dates sampled. A one-night range inside the confirmed stay unexpectedly still offered room 1, while the exact booked range excluded it. See E03-BUG-01. The empty room list and booking 400, 401, 403, 404, 409, 500, timeout and unexpected HTML responses were tested with local interception. The injected 409 produced the generic page error. A live conflict paired with that screen remains unconfirmed. The open question is whether all partial overlaps should be filtered by the same rule as an exact overlap.
+
+The passes used Asia/Calcutta or Asia/Kolkata browser time. The evidence JSON records individual start and finish timestamps. They were short, interleaved passes and the three 45–60-minute charters remain incomplete. See report/exploratory-coverage.md and evidence/README.md for scenario status, session records and manual follow-up.
+
+### Sequential Playwright MCP follow-up
+
+E-01 recorded 21 scenario entries from 17:32:05.257 to 17:38:41.459 UTC (6:36.202). Desktop, mobile keyboard and touch investigations reconfirmed the unnamed contact textarea and date fields. The reversed stay led to a −1-night quote with a £−60 total. A same-day stay showed zero nights and £40 in fees. The empty guest form and a repeated activation dispatched requests intercepted before reaching the server. A controlled booking rejection led to a generic error and Reload cleared the date parameters. See evidence/E01-session-journal.md.
+
+E-02 recorded 14 entries from 17:39:37.387 to 17:46:42.689 UTC (7:05.302). Playwright MCP used an isolated authenticated browser and official demo credentials from the local environment. Logout again returned 500 and post-logout access returned to Login. Keyboard focus skipped the sampled clickable room rows. A typed price survived Cancel and reopening the editor, while refresh restored the original price. Only room GETs were observed. No shared inventory, unrelated bookings or messages were changed. See evidence/E02-session-journal.md.
+
+E-03 recorded 13 entries over 17:47:42.378–17:51:05.322 and 17:53:23.865–17:53:40.645 UTC (3:39.724). The interruption gap is excluded. A synthetic booking for 13–15 April 2027 returned HTTP 201 and its dates appeared in the public calendar response. For that room, exact and fully containing searches excluded it, while contained one-night and partial overlaps offered it. The public room view showed the Unavailable marker and an enabled Reserve Now. No second live booking POST was attempted. The generic error and loss of dates on Reload were observed with a separate intercepted 409. See evidence/E03-session-journal.md.
+
+These were genuine AI-assisted browser passes below the required duration. No charter is marked complete. See report/exploratory-coverage.md for the remaining checks.
+
+The exploratory coverage matrix provides a reviewer summary and a four-range comparison for E03-BUG-01. A read-only follow-up on 6 December found the prior synthetic stay absent from the public calendar. All three replayed searches included room 1. Without the occupied fixture, the follow-up did not establish current overlap behavior. See evidence/E03-fixture-recheck.json.
+
+On 6 December, the E-01 mobile keyboard follow-up reached all five contact fields and Submit at 390 × 844. The first run displayed a confirmation after one synthetic submission when interception targeted the wrong path. Its live response status was not captured. The repeat intercepted POST /ui-api/message and returned a controlled 400. All fields retained their values, focus stayed on Submit, and no error text appeared in the contact section during the sample. See evidence/E01-keyboard-contact-followup.json.
 
 ## Part 4 — API evidence
 
@@ -55,6 +81,37 @@ Run the exact fixture in seed.sql, then queries.sql on PostgreSQL. The hosted ev
 
 For website cases, use the browser environment in Part 2 and evidence/website-run.json. For Restful-booker cases, use Newman on Node v20.19.0 on Windows, UTC timestamps, evidence/api-run.json. For data cases, use PostgreSQL 17.11 on db<>fiddle with the assessment fixture and evidence/sql-run.json. Severity concerns observed impact; priority is the proposed remediation order.
 
+### E01-BUG-01 — Checkout picker accepts a date before check-in
+
+- **Module:** Guest Booking · Availability
+- **Severity:** Medium · **Priority:** P1
+- **Environment:** Windows 10 build 19045, headless Chrome 158.0.8127.91, 1440 × 900, Asia/Calcutta, 5 December 2026.
+- **Steps to reproduce:** Open the home page. With check-in set to 5 December 2026, open the checkout picker and select 5 December. Click Check Availability, reopen checkout and select 4 December.
+- **Expected result:** A checkout date before check-in is disabled or rejected with clear feedback so the form retains a valid date order.
+- **Actual result:** The picker marked 4 December enabled and accepted it while check-in stayed at 5 December. The follow-up clicked Check Availability. The live GET used checkin=2026-12-05 and checkout=2026-12-04, returned 200, and displayed three matching room links.
+- **Evidence:** [Checkout screenshot](../evidence/E01-reversed-checkout.png), [live response](../evidence/E03-availability-retest.json) and [search result](../evidence/E03-reversed-availability.png).
+- **Status:** Reconfirmed at the picker and availability search. Booking write validation for reversed dates was untested.
+
+### E01-BUG-02 — Guest form attempts to submit empty fields and a malformed email
+
+- **Module:** Guest Booking · Guest details
+- **Severity:** Low (proposed) · **Priority:** P2 (proposed)
+- **Environment:** Windows 10 build 19045, headless Chrome 158.0.8127.91, 1440 × 900, Asia/Calcutta, 5 December 2026.
+- **Steps to reproduce:** Open the Single Room reservation for 10–12 March 2027 and click Reserve Now to reveal the guest form. Click Reserve Now with the form empty. Fill the name and phone fields with synthetic values, enter `invalid-email` in Email, and click Reserve Now again.
+- **Expected result:** For client-side validation, show field-level feedback and prevent submission until the required fields and email format are valid.
+- **Actual result:** Both attempts dispatched `POST /ui-api/booking`. The email field used a text input and the browser reported the fields as valid. Follow-up intercepts confirmed dispatch for each missing field and malformed phone. A double-click dispatched two intercepted requests.
+- **Evidence:** [Empty guest form screenshot](../evidence/E01-guest-validation.png), [initial trace](../evidence/E01-playwright-mcp.json) and [controlled variants](../evidence/E01-E03-controlled-booking.json).
+- **Status:** Confirmed client-side dispatch. Live validation and duplicate persistence were untested.
+
+### E03-BUG-01 — Availability offers a room for a night inside a confirmed stay
+
+- **Type and environment:** Functional integration issue. Chrome 158 on Windows 10 build 19045, 1440 × 900, Asia/Calcutta, 5 December 2026. Admin read-back used Chromium 159.0.8154.6.
+- **Reproduction:** Select a free room and reserve two consecutive nights with synthetic guest data. The observed fixture was room 1 for 10–12 March 2027. Confirm HTTP 201 and find the corresponding report event. Search for the exact stay, then search for 11–12 March with Check Availability. Repeat the GET for 10–11 March and test the checkout boundary with 12–13 March.
+- **Expected:** The room is excluded from each search covering either occupied night. It can reappear for a stay starting on checkout day. This follows the assessment's checkout inventory assumption and the website's confirmed dates.
+- **Actual:** The exact two-night GET excluded room 1. Both contained one-night GETs returned 200 with room 1. For 11–12 March the UI also displayed its reservation link. The room appeared for the checkout-day control as expected.
+- **Severity high, priority P1:** Guests can pursue a reservation for a room shown as confirmed for that night. The investigation used read-only comparisons after booking. A second live booking POST was untested, so second-booking acceptance or rejection remains unconfirmed. The locally injected 409 supports the separate UI error observation.
+- **Evidence:** [201 and confirmation](../evidence/E01-booking-retest.json), [report calendar](../evidence/E02-admin-operations.json), [five boundary comparisons](../evidence/E03-booked-room-comparison.json) and [live UI evidence](../evidence/E03-overlapping-night.png).
+
 ### UI-01 — Contact Message textarea has no accessible name | Confirmed accessibility
 
 Open home, go to Contact, inspect the Message textarea in the accessibility tree. Expected: the visible label provides the control's accessible name. Actual: the tree reports an unnamed textbox; the label targets message while the input ID is description. Severity medium, P1 because a screen-reader user may be unable to identify the required field. Evidence: UI-01-contact.png and website-run.json, Public contact form accessible name.
@@ -65,7 +122,7 @@ Open home and inspect both calendar text inputs. Expected: each control is named
 
 ### UI-03 — Logout POST returns a server error after successful sign-in | Confirmed state transition
 
-Sign in with the published demo credentials and verify the Rooms link. Click Logout while watching the Network log. Expected: the server acknowledges logout, or the product explains failure. Actual: POST /ui-api/auth/logout returned HTTP 500 repeatedly and navigation went to the home page. Revisiting /admin showed Login. Severity medium, P2 because the UI masks the server error and leaves operators without explicit outcome feedback. Evidence: website-run.json, logout and revisit fields.
+Sign in with the published demo credentials and verify the Rooms link. Click Logout while watching the Network log. Expected: the server acknowledges logout, or the product explains failure. Actual: POST /ui-api/auth/logout returned HTTP 500 repeatedly and navigation went to the home page. Browser Back and direct report navigation showed Login. Severity medium, P2 because the UI masks the server error and leaves operators without explicit outcome feedback. Evidence: website-run.json and E02-admin-retest.json.
 
 ### SITE-01 — Same-day availability is selectable and returns a room list | Confirmed behavior, proposed validation rule
 

@@ -1,0 +1,717 @@
+{
+  "charter": "E-03 Network inspection and API comparison",
+  "status": "partial",
+  "start": "2026-12-05T17:47:42.378Z",
+  "finished": "2026-12-05T17:53:40.645Z",
+  "recordedBrowserWindowSeconds": 219.724,
+  "scenarioCount": 13,
+  "segments": [
+    { "start": "2026-12-05T17:47:42.378Z", "finished": "2026-12-05T17:51:05.322Z" },
+    { "start": "2026-12-05T17:53:23.865Z", "finished": "2026-12-05T17:53:40.645Z" }
+  ],
+  "timingNote": "The gap between verified result windows includes a turn interruption. The interrupted response had no recoverable timestamps and is excluded.",
+  "entries": [
+    {
+      "start": "2026-12-05T17:47:42.378Z",
+      "scenario": "Install browser network capture and compare a default live search",
+      "environment": {
+        "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+        "timezone": "Asia/Calcutta",
+        "viewport": [
+          1440,
+          900
+        ]
+      },
+      "documentStatus": 200,
+      "cacheDisabled": true,
+      "responses": [
+        {
+          "at": "2026-12-05T17:47:47.254Z",
+          "resourceType": "fetch",
+          "path": "/ui-api/branding",
+          "query": "",
+          "method": "GET",
+          "status": 200,
+          "contentType": "application/json"
+        },
+        {
+          "at": "2026-12-05T17:47:47.723Z",
+          "resourceType": "fetch",
+          "path": "/ui-api/room",
+          "query": "",
+          "method": "GET",
+          "status": 200,
+          "contentType": "application/json"
+        },
+        {
+          "at": "2026-12-05T17:47:48.399Z",
+          "resourceType": "fetch",
+          "path": "/ui-api/room",
+          "query": "?checkin=2026-12-05&checkout=2026-12-06",
+          "method": "GET",
+          "status": 200,
+          "contentType": "application/json"
+        }
+      ],
+      "roomResult": {
+        "url": "https://automationintesting.online/ui-api/room?checkin=2026-12-05&checkout=2026-12-06",
+        "timing": {
+          "startTime": 1796492868081.016,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 1.301,
+          "responseStart": 310.003,
+          "responseEnd": 312.864
+        },
+        "rooms": [
+          {
+            "roomid": 1,
+            "type": "Single",
+            "roomPrice": 100
+          },
+          {
+            "roomid": 3,
+            "type": "Suite",
+            "roomPrice": 225
+          }
+        ],
+        "links": [
+          "/reservation/1?checkin=2026-12-05&checkout=2026-12-06",
+          "/reservation/3?checkin=2026-12-05&checkout=2026-12-06"
+        ]
+      },
+      "finished": "2026-12-05T17:47:49.490Z"
+    },
+    {
+      "start": "2026-12-05T17:48:00.522Z",
+      "scenario": "Probe the previously owned synthetic booking with live read-only comparisons",
+      "responses": [
+        {
+          "at": "2026-12-05T17:48:00.886Z",
+          "method": "GET",
+          "url": "https://automationintesting.online/ui-api/room?checkin=2026-12-05&checkout=2026-12-06",
+          "status": 200,
+          "contentType": "application/json",
+          "elapsedMs": 338,
+          "rooms": [
+            {
+              "roomid": 1,
+              "type": "Single",
+              "roomPrice": 100
+            },
+            {
+              "roomid": 3,
+              "type": "Suite",
+              "roomPrice": 225
+            }
+          ]
+        },
+        {
+          "at": "2026-12-05T17:48:01.190Z",
+          "method": "GET",
+          "url": "https://automationintesting.online/ui-api/room?checkin=2027-03-10&checkout=2027-03-12",
+          "status": 200,
+          "contentType": "application/json",
+          "elapsedMs": 304,
+          "rooms": [
+            {
+              "roomid": 1,
+              "type": "Single",
+              "roomPrice": 100
+            },
+            {
+              "roomid": 2,
+              "type": "Double",
+              "roomPrice": 150
+            },
+            {
+              "roomid": 3,
+              "type": "Suite",
+              "roomPrice": 225
+            }
+          ]
+        },
+        {
+          "at": "2026-12-05T17:48:01.410Z",
+          "method": "GET",
+          "url": "https://automationintesting.online/ui-api/room?checkin=2027-03-10&checkout=2027-03-11",
+          "status": 200,
+          "contentType": "application/json",
+          "elapsedMs": 220,
+          "rooms": [
+            {
+              "roomid": 1,
+              "type": "Single",
+              "roomPrice": 100
+            },
+            {
+              "roomid": 2,
+              "type": "Double",
+              "roomPrice": 150
+            },
+            {
+              "roomid": 3,
+              "type": "Suite",
+              "roomPrice": 225
+            }
+          ]
+        },
+        {
+          "at": "2026-12-05T17:48:01.694Z",
+          "method": "GET",
+          "url": "https://automationintesting.online/ui-api/room?checkin=2027-03-11&checkout=2027-03-12",
+          "status": 200,
+          "contentType": "application/json",
+          "elapsedMs": 283,
+          "rooms": [
+            {
+              "roomid": 1,
+              "type": "Single",
+              "roomPrice": 100
+            },
+            {
+              "roomid": 2,
+              "type": "Double",
+              "roomPrice": 150
+            },
+            {
+              "roomid": 3,
+              "type": "Suite",
+              "roomPrice": 225
+            }
+          ]
+        },
+        {
+          "at": "2026-12-05T17:48:01.906Z",
+          "method": "GET",
+          "url": "https://automationintesting.online/ui-api/room?checkin=2027-03-12&checkout=2027-03-13",
+          "status": 200,
+          "contentType": "application/json",
+          "elapsedMs": 212,
+          "rooms": [
+            {
+              "roomid": 1,
+              "type": "Single",
+              "roomPrice": 100
+            },
+            {
+              "roomid": 2,
+              "type": "Double",
+              "roomPrice": 150
+            },
+            {
+              "roomid": 3,
+              "type": "Suite",
+              "roomPrice": 225
+            }
+          ]
+        }
+      ],
+      "finished": "2026-12-05T17:48:01.913Z"
+    },
+    {
+      "start": "2026-12-05T17:48:21.222Z",
+      "scenario": "Choose a fresh available two-night range through the live browser",
+      "available": {
+        "at": "2026-12-05T17:48:24.191Z",
+        "url": "https://automationintesting.online/ui-api/room?checkin=2027-04-13&checkout=2027-04-15",
+        "status": 200,
+        "rooms": [
+          {
+            "roomid": 1,
+            "type": "Single",
+            "roomPrice": 100
+          },
+          {
+            "roomid": 2,
+            "type": "Double",
+            "roomPrice": 150
+          },
+          {
+            "roomid": 3,
+            "type": "Suite",
+            "roomPrice": 225
+          }
+        ]
+      },
+      "selectedLink": "/reservation/1?checkin=2027-04-13&checkout=2027-04-15",
+      "quote": {
+        "url": "https://automationintesting.online/reservation/1?checkin=2027-04-13&checkout=2027-04-15",
+        "text": [
+          "£100",
+          "£100 x 2 nights",
+          "£200",
+          "Cleaning fee",
+          "£25",
+          "Service fee",
+          "£15",
+          "£240"
+        ]
+      },
+      "finished": "2026-12-05T17:48:26.839Z"
+    },
+    {
+      "start": "2026-12-05T17:48:38.860Z",
+      "scenario": "Create one owned synthetic fixture and capture the real booking response",
+      "write": {
+        "at": "2026-12-05T17:48:39.878Z",
+        "method": "POST",
+        "path": "/ui-api/booking",
+        "status": 201,
+        "contentType": "application/json",
+        "timing": {
+          "startTime": 1796492919320.302,
+          "domainLookupStart": -1,
+          "domainLookupEnd": -1,
+          "connectStart": -1,
+          "secureConnectionStart": -1,
+          "connectEnd": -1,
+          "requestStart": 0.374,
+          "responseStart": 319.247,
+          "responseEnd": 321.489
+        },
+        "request": {
+          "roomid": 1,
+          "bookingdates": {
+            "checkin": "2027-04-13",
+            "checkout": "2027-04-15"
+          },
+          "fields": [
+            "roomid",
+            "firstname",
+            "lastname",
+            "depositpaid",
+            "bookingdates",
+            "email",
+            "phone"
+          ]
+        },
+        "response": {
+          "roomid": 1,
+          "bookingdates": {
+            "checkin": "2027-04-13",
+            "checkout": "2027-04-15"
+          },
+          "bookingIdPresent": true,
+          "keys": [
+            "bookingdates",
+            "bookingid",
+            "depositpaid",
+            "firstname",
+            "lastname",
+            "roomid"
+          ]
+        }
+      },
+      "visible": [
+        "Booking Confirmed",
+        "Your booking has been confirmed for the following dates:",
+        "2027-04-13 - 2027-04-15"
+      ],
+      "finished": "2026-12-05T17:48:40.216Z"
+    },
+    {
+      "start": "2026-12-05T17:48:56.913Z",
+      "scenario": "Challenge the availability overlap rule using the freshly confirmed fixture",
+      "results": [
+        {
+          "at": "2026-12-05T17:48:57.687Z",
+          "kind": "earlier adjacent",
+          "method": "GET",
+          "url": "https://automationintesting.online/ui-api/room?checkin=2027-04-12&checkout=2027-04-13",
+          "status": 200,
+          "contentType": "application/json",
+          "durationMs": 213,
+          "roomIds": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "at": "2026-12-05T17:48:57.921Z",
+          "kind": "left partial overlap",
+          "method": "GET",
+          "url": "https://automationintesting.online/ui-api/room?checkin=2027-04-12&checkout=2027-04-14",
+          "status": 200,
+          "contentType": "application/json",
+          "durationMs": 233,
+          "roomIds": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "at": "2026-12-05T17:48:58.202Z",
+          "kind": "contained first night",
+          "method": "GET",
+          "url": "https://automationintesting.online/ui-api/room?checkin=2027-04-13&checkout=2027-04-14",
+          "status": 200,
+          "contentType": "application/json",
+          "durationMs": 281,
+          "roomIds": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "at": "2026-12-05T17:48:58.447Z",
+          "kind": "exact stay",
+          "method": "GET",
+          "url": "https://automationintesting.online/ui-api/room?checkin=2027-04-13&checkout=2027-04-15",
+          "status": 200,
+          "contentType": "application/json",
+          "durationMs": 245,
+          "roomIds": [
+            2,
+            3
+          ]
+        },
+        {
+          "at": "2026-12-05T17:48:58.695Z",
+          "kind": "contained second night",
+          "method": "GET",
+          "url": "https://automationintesting.online/ui-api/room?checkin=2027-04-14&checkout=2027-04-15",
+          "status": 200,
+          "contentType": "application/json",
+          "durationMs": 248,
+          "roomIds": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "at": "2026-12-05T17:48:59.002Z",
+          "kind": "right partial overlap",
+          "method": "GET",
+          "url": "https://automationintesting.online/ui-api/room?checkin=2027-04-14&checkout=2027-04-16",
+          "status": 200,
+          "contentType": "application/json",
+          "durationMs": 307,
+          "roomIds": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "at": "2026-12-05T17:48:59.224Z",
+          "kind": "later adjacent",
+          "method": "GET",
+          "url": "https://automationintesting.online/ui-api/room?checkin=2027-04-15&checkout=2027-04-16",
+          "status": 200,
+          "contentType": "application/json",
+          "durationMs": 223,
+          "roomIds": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "at": "2026-12-05T17:48:59.444Z",
+          "kind": "contains full stay",
+          "method": "GET",
+          "url": "https://automationintesting.online/ui-api/room?checkin=2027-04-12&checkout=2027-04-16",
+          "status": 200,
+          "contentType": "application/json",
+          "durationMs": 219,
+          "roomIds": [
+            2,
+            3
+          ]
+        }
+      ],
+      "finished": "2026-12-05T17:48:59.452Z"
+    },
+    {
+      "start": "2026-12-05T17:49:17.511Z",
+      "scenario": "Verify public UI offers the booked room for a contained night",
+      "result": {
+        "url": "https://automationintesting.online/ui-api/room?checkin=2027-04-14&checkout=2027-04-15",
+        "status": 200,
+        "method": "GET",
+        "roomIds": [
+          1,
+          2,
+          3
+        ],
+        "roomLinks": [
+          "/reservation/1?checkin=2027-04-14&checkout=2027-04-15",
+          "/reservation/2?checkin=2027-04-14&checkout=2027-04-15",
+          "/reservation/3?checkin=2027-04-14&checkout=2027-04-15"
+        ]
+      },
+      "detail": {
+        "url": "https://automationintesting.online/reservation/1?checkin=2027-04-14&checkout=2027-04-15",
+        "month": "April 2027",
+        "blocks": [
+          {
+            "text": "Unavailable",
+            "title": null,
+            "weekDates": [
+              "11",
+              "12",
+              "13",
+              "14",
+              "15",
+              "16",
+              "17"
+            ]
+          },
+          {
+            "text": "Selected",
+            "title": null,
+            "weekDates": [
+              "11",
+              "12",
+              "13",
+              "14",
+              "15",
+              "16",
+              "17"
+            ]
+          }
+        ],
+        "reserve": true
+      },
+      "finished": "2026-12-05T17:49:25.228Z"
+    },
+    {
+      "start": "2026-12-05T17:49:56.516Z",
+      "scenario": "Refresh persistence of the public calendar block and booking quote",
+      "reloaded": {
+        "status": 200,
+        "sameUrl": true,
+        "quoteAvailable": true,
+        "calendar": "April 2027",
+        "unavailableMarker": 1
+      },
+      "responses": [
+        {
+          "at": "2026-12-05T17:49:59.090Z",
+          "path": "/ui-api/branding",
+          "method": "GET",
+          "status": 200,
+          "contentType": "application/json",
+          "timing": -1
+        },
+        {
+          "at": "2026-12-05T17:49:59.092Z",
+          "path": "/ui-api/room/1",
+          "method": "GET",
+          "status": 200,
+          "contentType": "application/json",
+          "timing": -1
+        },
+        {
+          "at": "2026-12-05T17:49:59.440Z",
+          "path": "/ui-api/report/room/1",
+          "method": "GET",
+          "status": 200,
+          "contentType": "application/json",
+          "timing": -1
+        },
+        {
+          "at": "2026-12-05T17:49:59.521Z",
+          "path": "/ui-api/room",
+          "method": "GET",
+          "status": 200,
+          "contentType": "application/json",
+          "timing": -1
+        }
+      ],
+      "finished": "2026-12-05T17:50:00.109Z",
+      "timingNote": "Response event was sampled before responseEnd was available."
+    },
+    {
+      "start": "2026-12-05T17:50:17.402Z",
+      "scenario": "Availability UI after a controlled 503 and a genuine retry",
+      "beforeLinks": [
+        "/reservation/1?checkin=2026-12-05&checkout=2026-12-06",
+        "/reservation/2?checkin=2026-12-05&checkout=2026-12-06",
+        "/reservation/3?checkin=2026-12-05&checkout=2026-12-06"
+      ],
+      "controlled": {
+        "failures": [
+          {
+            "at": "2026-12-05T17:50:19.379Z",
+            "url": "https://automationintesting.online/ui-api/room?checkin=2026-12-05&checkout=2026-12-06",
+            "status": 503,
+            "method": "GET",
+            "source": "local interception"
+          }
+        ],
+        "links": [],
+        "errorText": [],
+        "generic": 0
+      },
+      "retry": {
+        "url": "https://automationintesting.online/ui-api/room?checkin=2026-12-05&checkout=2026-12-06",
+        "status": 200,
+        "ids": [
+          3
+        ],
+        "links": [
+          "/reservation/3?checkin=2026-12-05&checkout=2026-12-06"
+        ]
+      },
+      "finished": "2026-12-05T17:50:21.003Z"
+    },
+    {
+      "start": "2026-12-05T17:50:34.143Z",
+      "scenario": "Look for a naturally empty availability window without changing inventory",
+      "live": {
+        "url": "https://automationintesting.online/ui-api/room?checkin=2026-12-05&checkout=2027-04-16",
+        "method": "GET",
+        "status": 200,
+        "contentType": "application/json",
+        "ids": [
+          3
+        ],
+        "links": [
+          "/reservation/3?checkin=2026-12-05&checkout=2027-04-16"
+        ],
+        "heading": "Our Rooms"
+      },
+      "finished": "2026-12-05T17:50:37.060Z"
+    },
+    {
+      "start": "2026-12-05T17:50:49.019Z",
+      "scenario": "Read back the owned stay through the room calendar’s observed GET",
+      "calendar": {
+        "at": "2026-12-05T17:50:49.459Z",
+        "url": "https://automationintesting.online/ui-api/report/room/1",
+        "method": "GET",
+        "status": 200,
+        "contentType": "application/json",
+        "elapsedMs": 409,
+        "topLevelKeys": [],
+        "ownedDates": [
+          {
+            "end": "2027-04-15",
+            "start": "2027-04-13"
+          }
+        ]
+      },
+      "finished": "2026-12-05T17:50:49.554Z"
+    },
+    {
+      "start": "2026-12-05T17:51:04.986Z",
+      "scenario": "Compare timeout and unexpected content type for availability",
+      "timeout": {
+        "seen": {
+          "at": "2026-12-05T17:51:05.110Z",
+          "url": "https://automationintesting.online/ui-api/room?checkin=2026-12-05&checkout=2027-04-16",
+          "method": "GET",
+          "mode": "timeout",
+          "source": "local interception"
+        },
+        "transport": "net::ERR_TIMED_OUT",
+        "links": 1,
+        "alert": 0,
+        "global": 0
+      },
+      "nonJson": {
+        "seen": {
+          "at": "2026-12-05T17:51:05.275Z",
+          "url": "https://automationintesting.online/ui-api/room?checkin=2026-12-05&checkout=2027-04-16",
+          "method": "GET",
+          "mode": "unexpected HTML",
+          "source": "local interception"
+        },
+        "transport": 200,
+        "links": 1,
+        "alert": 0,
+        "global": 0
+      },
+      "finished": "2026-12-05T17:51:05.322Z"
+    },
+    {
+      "start": "2026-12-05T17:53:23.865Z",
+      "scenario": "Repeat the interrupted controlled 409 with a fresh browser route",
+      "controlled": {
+        "heading": "This page couldn’t load",
+        "status": 409,
+        "contentType": "application/json",
+        "buttons": [
+          "Reload",
+          "Back"
+        ],
+        "attempts": [
+          {
+            "at": "2026-12-05T17:53:27.235Z",
+            "method": "POST",
+            "path": "/ui-api/booking",
+            "roomid": 1,
+            "bookingdates": {
+              "checkin": "2027-04-14",
+              "checkout": "2027-04-15"
+            },
+            "status": 409,
+            "source": "local interception"
+          }
+        ]
+      },
+      "finished": "2026-12-05T17:53:27.553Z"
+    },
+    {
+      "start": "2026-12-05T17:53:38.954Z",
+      "scenario": "Trace the Reload action after the controlled 409",
+      "before": {
+        "url": "https://automationintesting.online/reservation/1?checkin=2027-04-14&checkout=2027-04-15",
+        "heading": "This page couldn’t load"
+      },
+      "after": {
+        "url": "https://automationintesting.online/reservation/1",
+        "reserveButton": 0,
+        "priceSummary": 0
+      },
+      "navigations": [
+        {
+          "at": "2026-12-05T17:53:39.315Z",
+          "path": "/reservation/1",
+          "query": ""
+        },
+        {
+          "at": "2026-12-05T17:53:39.732Z",
+          "path": "/reservation/1",
+          "query": ""
+        }
+      ],
+      "responses": [
+        {
+          "at": "2026-12-05T17:53:39.949Z",
+          "method": "GET",
+          "path": "/ui-api/room/1",
+          "status": 200
+        },
+        {
+          "at": "2026-12-05T17:53:39.966Z",
+          "method": "GET",
+          "path": "/ui-api/branding",
+          "status": 200
+        },
+        {
+          "at": "2026-12-05T17:53:40.175Z",
+          "method": "GET",
+          "path": "/ui-api/room",
+          "status": 200
+        },
+        {
+          "at": "2026-12-05T17:53:40.186Z",
+          "method": "GET",
+          "path": "/ui-api/report/room/1",
+          "status": 200
+        }
+      ],
+      "finished": "2026-12-05T17:53:40.645Z"
+    }
+  ]
+}

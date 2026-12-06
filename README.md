@@ -2,21 +2,31 @@
 
 QA coverage for Shady Meadows B&B, the independent Restful-booker API, and the assessment's synthetic PostgreSQL fixture.
 
-| Deliverable | Contents |
-| --- | --- |
-| [Report](report/report.pdf) | Product brief, exploration, API findings, issues and strategy |
-| [Workbook](test-cases/test-cases.xlsx) | 35 cases across six layers and eight automation candidates |
-| [Postman collection](api/collection.json) and [environment](api/environment.json) | Authenticated lifecycle, contract checks and website replay |
-| [SQL queries](sql/queries.sql), [fixture](sql/seed.sql) and [audit](sql/audit.md) | Four required queries and eight audit queries |
-| [Evidence](evidence/README.md) | Browser, Newman, PostgreSQL and Playwright runs |
-| [Playwright](automation/README.md) and [CI](.github/workflows/playwright.yml) | Chromium and PostgreSQL checks on pushes and pull requests to `main` |
-| [Traceability matrix](report/traceability.md) | Coverage, evidence and remaining work |
+## Assessment deliverables
 
-See the [final submission checklist](report/submission-checklist.md).
+| Assessment section | Open |
+| --- | --- |
+| Parts 1, 2, 4, 6 and 7 · Product, exploration, API findings, issues and strategy | [Report PDF](report/report.pdf) · [Markdown source](report/report.md) |
+| Part 2 · Exploratory journals | [E-01 Guest journey](evidence/E01-session-journal.md) · [E-02 Admin](evidence/E02-session-journal.md) · [E-03 UI/API](evidence/E03-session-journal.md) · [Coverage matrix](report/exploratory-coverage.md) |
+| Part 3 · 35 test cases and eight automation picks | [Excel workbook](test-cases/test-cases.xlsx) |
+| Part 4 · Postman and API execution | [Collection](api/collection.json) · [Environment template](api/environment.json) · [Newman results](evidence/api-run.json) |
+| Part 5 · PostgreSQL fixture, queries and audit | [Fixture](sql/seed.sql) · [Queries](sql/queries.sql) · [Audit](sql/audit.md) · [Results](evidence/sql-run.json) |
+| Bonus · Playwright and CI | [Playwright instructions](automation/README.md) · [Chromium and PostgreSQL workflow](.github/workflows/playwright.yml) · [Newman workflow](.github/workflows/api-tests.yml) |
+
+For screenshots and supporting runs, open the [evidence index](evidence/README.md). For requirement-by-requirement coverage, open the [traceability matrix](report/traceability.md).
+
+**Submission status.** The walkthrough video and three full 45–60-minute exploratory sessions are pending. [Submission checklist](report/submission-checklist.md) · [Readiness review](report/submission-readiness.md)
+
+## Verified CI runs
+
+The verified historical runs below used `main` at `6c906e6` on 5 December 2026. The Newman job is configured to run on `main`. The results below apply to that commit.
+
+- Newman reported 74 results, six expected contract mismatches and zero unexpected failures. [Run 47539575103](https://github.com/naveenkumarvodnala/algohire-qa-engineer-assessment/actions/runs/47539575103)
+- The PostgreSQL 17 job loaded the fixture and executed the queries successfully. The Chromium job passed TC-008 and TC-015 and skipped TC-017, which requires demo credentials. The earlier local run passed all three. [Run 47539435719](https://github.com/naveenkumarvodnala/algohire-qa-engineer-assessment/actions/runs/47539435719)
 
 ## Environment and execution
 
-Run date 5 December 2026. Browser evidence used Chromium 159.0.8154.6 at 1440 × 900 on Windows build 19045, with browser time zone Asia/Kolkata. API evidence used Newman 6 on Node.js 20.19.0. SQL ran on hosted PostgreSQL 17.11. The live services reset and may return different room and booking IDs. Browser evidence represents preliminary sessions shorter than 45 minutes.
+Browser evidence from 5–6 December 2026 used Chrome 158 and Chromium 159.0.8154.6 on Windows, with desktop and mobile viewports. Browser time zones included Asia/Calcutta and Asia/Kolkata. API evidence used Newman 6 on Node.js 20.19.0. SQL ran on hosted PostgreSQL 17.11. The live services reset and may return different room and booking IDs.
 
 Import the collection and environment in Postman, and set the published Restful-booker credentials in local values. Run sequentially. For the seven-request walkthrough select 05, 06, 07, 10, 11, 12 and 13 in that order. The full run includes six intentionally failing contract checks documented in the report. Keep any exported environment scrubbed.
 
@@ -42,7 +52,7 @@ Newman JSON labels the six documented mismatches `known-mismatch` when the recor
 
 ## Walkthrough
 
-Video URL pending. Keep the recording under three minutes. Run the short chain live and explain status, body, header and timing assertions without revealing credential or token values. Then reproduce DATA-01 with query A01 and show the two overlapping bookings. Upload the recording to Drive or Loom with viewer access, add the URL to the README and assessment form, and verify the repository and video links in a private browser window.
+Video URL pending. The [walkthrough script](report/walkthrough-script.md) targets 2 minutes 45 seconds. It runs the seven-request API chain live, explains the assertions, and reproduces DATA-01 with query A01. Upload the recording to Drive or Loom with viewer access, add the URL here and in the assessment form, and open the repository and video in a private browser window.
 
 ## AI use
 

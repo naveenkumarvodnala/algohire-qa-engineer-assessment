@@ -1,0 +1,567 @@
+{
+  "start": "2026-12-05T16:55:18.004Z",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "timezoneId": "Asia/Kolkata",
+  "os": "10.0.19045",
+  "browser": "159.0.8154.6",
+  "observations": [
+    {
+      "scenario": "Signed-out navigation to /admin",
+      "at": "2026-12-05T16:55:19.797Z",
+      "path": "/admin",
+      "login": true,
+      "rooms": false
+    },
+    {
+      "scenario": "Signed-out navigation to /admin/report",
+      "at": "2026-12-05T16:55:25.085Z",
+      "path": "/admin",
+      "login": true,
+      "rooms": false
+    },
+    {
+      "scenario": "Signed-out navigation to /admin/message",
+      "at": "2026-12-05T16:55:26.536Z",
+      "path": "/admin",
+      "login": true,
+      "rooms": false
+    },
+    {
+      "scenario": "Empty credentials",
+      "at": "2026-12-05T16:55:28.018Z",
+      "http": 401,
+      "path": "/admin",
+      "login": true,
+      "rooms": false,
+      "feedback": true
+    },
+    {
+      "scenario": "Wrong username",
+      "at": "2026-12-05T16:55:28.960Z",
+      "http": 401,
+      "path": "/admin",
+      "login": true,
+      "rooms": false,
+      "feedback": true
+    },
+    {
+      "scenario": "Wrong password",
+      "at": "2026-12-05T16:55:29.690Z",
+      "http": 401,
+      "path": "/admin",
+      "login": true,
+      "rooms": false,
+      "feedback": true
+    },
+    {
+      "scenario": "Published demo credentials",
+      "at": "2026-12-05T16:55:30.348Z",
+      "http": 200,
+      "path": "/admin/rooms",
+      "login": false,
+      "rooms": true,
+      "feedback": false
+    },
+    {
+      "scenario": "Refresh and inventory controls",
+      "at": "2026-12-05T16:55:32.677Z",
+      "path": "/admin/rooms",
+      "login": false,
+      "rooms": true,
+      "controls": [
+        {
+          "tag": "BUTTON",
+          "type": "button",
+          "title": null,
+          "label": "Toggle navigation",
+          "id": ""
+        },
+        {
+          "tag": "BUTTON",
+          "type": null,
+          "title": null,
+          "label": null,
+          "id": ""
+        }
+      ]
+    },
+    {
+      "scenario": "Calendar and navigation",
+      "at": "2026-12-05T16:55:33.761Z",
+      "initial": {
+        "heading": [
+          "December 2026"
+        ],
+        "eventCount": 0
+      },
+      "controls": [
+        {
+          "tag": "BUTTON",
+          "type": "button",
+          "title": null,
+          "label": "Toggle navigation",
+          "id": ""
+        },
+        {
+          "tag": "BUTTON",
+          "type": null,
+          "title": null,
+          "label": null,
+          "id": ""
+        },
+        {
+          "tag": "BUTTON",
+          "type": "button",
+          "title": null,
+          "label": null,
+          "id": ""
+        },
+        {
+          "tag": "BUTTON",
+          "type": "button",
+          "title": null,
+          "label": null,
+          "id": ""
+        },
+        {
+          "tag": "BUTTON",
+          "type": "button",
+          "title": null,
+          "label": null,
+          "id": ""
+        },
+        {
+          "tag": "BUTTON",
+          "type": "button",
+          "title": null,
+          "label": null,
+          "id": ""
+        },
+        {
+          "tag": "BUTTON",
+          "type": "button",
+          "title": null,
+          "label": null,
+          "id": ""
+        },
+        {
+          "tag": "BUTTON",
+          "type": "button",
+          "title": null,
+          "label": null,
+          "id": ""
+        },
+        {
+          "tag": "BUTTON",
+          "type": "button",
+          "title": null,
+          "label": null,
+          "id": ""
+        },
+        {
+          "tag": "BUTTON",
+          "type": "button",
+          "title": null,
+          "label": null,
+          "id": ""
+        },
+        {
+          "tag": "BUTTON",
+          "type": "button",
+          "title": null,
+          "label": null,
+          "id": ""
+        },
+        {
+          "tag": "BUTTON",
+          "type": "button",
+          "title": null,
+          "label": null,
+          "id": ""
+        },
+        {
+          "tag": "BUTTON",
+          "type": "button",
+          "title": null,
+          "label": null,
+          "id": ""
+        },
+        {
+          "tag": "BUTTON",
+          "type": "button",
+          "title": null,
+          "label": null,
+          "id": ""
+        },
+        {
+          "tag": "BUTTON",
+          "type": "button",
+          "title": null,
+          "label": null,
+          "id": ""
+        },
+        {
+          "tag": "BUTTON",
+          "type": "button",
+          "title": null,
+          "label": null,
+          "id": ""
+        },
+        {
+          "tag": "BUTTON",
+          "type": "button",
+          "title": null,
+          "label": null,
+          "id": ""
+        },
+        {
+          "tag": "BUTTON",
+          "type": "button",
+          "title": null,
+          "label": null,
+          "id": ""
+        },
+        {
+          "tag": "BUTTON",
+          "type": "button",
+          "title": null,
+          "label": null,
+          "id": ""
+        },
+        {
+          "tag": "BUTTON",
+          "type": "button",
+          "title": null,
+          "label": null,
+          "id": ""
+        },
+        {
+          "tag": "BUTTON",
+          "type": "button",
+          "title": null,
+          "label": null,
+          "id": ""
+        },
+        {
+          "tag": "BUTTON",
+          "type": "button",
+          "title": null,
+          "label": null,
+          "id": ""
+        },
+        {
+          "tag": "BUTTON",
+          "type": "button",
+          "title": null,
+          "label": null,
+          "id": ""
+        },
+        {
+          "tag": "BUTTON",
+          "type": "button",
+          "title": null,
+          "label": null,
+          "id": ""
+        },
+        {
+          "tag": "BUTTON",
+          "type": "button",
+          "title": null,
+          "label": null,
+          "id": ""
+        },
+        {
+          "tag": "BUTTON",
+          "type": "button",
+          "title": null,
+          "label": null,
+          "id": ""
+        },
+        {
+          "tag": "BUTTON",
+          "type": "button",
+          "title": null,
+          "label": null,
+          "id": ""
+        },
+        {
+          "tag": "BUTTON",
+          "type": "button",
+          "title": null,
+          "label": null,
+          "id": ""
+        },
+        {
+          "tag": "BUTTON",
+          "type": "button",
+          "title": null,
+          "label": null,
+          "id": ""
+        },
+        {
+          "tag": "BUTTON",
+          "type": "button",
+          "title": null,
+          "label": null,
+          "id": ""
+        },
+        {
+          "tag": "BUTTON",
+          "type": "button",
+          "title": null,
+          "label": null,
+          "id": ""
+        },
+        {
+          "tag": "BUTTON",
+          "type": "button",
+          "title": null,
+          "label": null,
+          "id": ""
+        },
+        {
+          "tag": "BUTTON",
+          "type": "button",
+          "title": null,
+          "label": null,
+          "id": ""
+        },
+        {
+          "tag": "BUTTON",
+          "type": "button",
+          "title": null,
+          "label": null,
+          "id": ""
+        },
+        {
+          "tag": "BUTTON",
+          "type": "button",
+          "title": null,
+          "label": null,
+          "id": ""
+        },
+        {
+          "tag": "BUTTON",
+          "type": "button",
+          "title": null,
+          "label": null,
+          "id": ""
+        },
+        {
+          "tag": "BUTTON",
+          "type": "button",
+          "title": null,
+          "label": null,
+          "id": ""
+        },
+        {
+          "tag": "BUTTON",
+          "type": "button",
+          "title": null,
+          "label": null,
+          "id": ""
+        },
+        {
+          "tag": "BUTTON",
+          "type": "button",
+          "title": null,
+          "label": null,
+          "id": ""
+        },
+        {
+          "tag": "BUTTON",
+          "type": "button",
+          "title": null,
+          "label": null,
+          "id": ""
+        }
+      ],
+      "afterNavigation": {
+        "heading": [
+          "January 2027"
+        ],
+        "eventCount": 0
+      },
+      "afterRefresh": {
+        "heading": [],
+        "eventCount": 0
+      }
+    },
+    {
+      "scenario": "Inbox navigation and controls without opening messages",
+      "at": "2026-12-05T16:55:35.145Z",
+      "path": "/admin/message",
+      "controls": [
+        {
+          "tag": "BUTTON",
+          "type": "button",
+          "title": null,
+          "label": "Toggle navigation",
+          "id": ""
+        },
+        {
+          "tag": "BUTTON",
+          "type": null,
+          "title": null,
+          "label": null,
+          "id": ""
+        }
+      ],
+      "tableRows": 0
+    },
+    {
+      "scenario": "Logout and protected state",
+      "at": "2026-12-05T16:55:35.895Z",
+      "http": 500,
+      "browserBack": {
+        "path": "/admin",
+        "login": true,
+        "rooms": false
+      },
+      "direct": {
+        "path": "/admin",
+        "login": true,
+        "rooms": false
+      }
+    }
+  ],
+  "traffic": [
+    {
+      "at": "2026-12-05T16:55:28.877Z",
+      "path": "/ui-api/auth/login",
+      "method": "POST",
+      "status": 401,
+      "contentType": "application/json"
+    },
+    {
+      "at": "2026-12-05T16:55:29.634Z",
+      "path": "/ui-api/auth/login",
+      "method": "POST",
+      "status": 401,
+      "contentType": "application/json"
+    },
+    {
+      "at": "2026-12-05T16:55:30.290Z",
+      "path": "/ui-api/auth/login",
+      "method": "POST",
+      "status": 401,
+      "contentType": "application/json"
+    },
+    {
+      "at": "2026-12-05T16:55:31.285Z",
+      "path": "/ui-api/auth/login",
+      "method": "POST",
+      "status": 200,
+      "contentType": "application/json"
+    },
+    {
+      "at": "2026-12-05T16:55:32.088Z",
+      "path": "/ui-api/auth/validate",
+      "method": "POST",
+      "status": 200,
+      "contentType": "application/json"
+    },
+    {
+      "at": "2026-12-05T16:55:32.441Z",
+      "path": "/ui-api/message/count",
+      "method": "GET",
+      "status": 200,
+      "contentType": "application/json"
+    },
+    {
+      "at": "2026-12-05T16:55:32.847Z",
+      "path": "/ui-api/room",
+      "method": "GET",
+      "status": 200,
+      "contentType": "application/json"
+    },
+    {
+      "at": "2026-12-05T16:55:33.502Z",
+      "path": "/ui-api/auth/validate",
+      "method": "POST",
+      "status": 200,
+      "contentType": "application/json"
+    },
+    {
+      "at": "2026-12-05T16:55:33.795Z",
+      "path": "/ui-api/message/count",
+      "method": "GET",
+      "status": 200,
+      "contentType": "application/json"
+    },
+    {
+      "at": "2026-12-05T16:55:34.120Z",
+      "path": "/ui-api/room",
+      "method": "GET",
+      "status": 200,
+      "contentType": "application/json"
+    },
+    {
+      "at": "2026-12-05T16:55:34.712Z",
+      "path": "/ui-api/auth/validate",
+      "method": "POST",
+      "status": 200,
+      "contentType": "application/json"
+    },
+    {
+      "at": "2026-12-05T16:55:34.771Z",
+      "path": "/ui-api/report",
+      "method": "GET",
+      "status": 200,
+      "contentType": "application/json"
+    },
+    {
+      "at": "2026-12-05T16:55:35.379Z",
+      "path": "/ui-api/auth/validate",
+      "method": "POST",
+      "status": 200,
+      "contentType": "application/json"
+    },
+    {
+      "at": "2026-12-05T16:55:35.680Z",
+      "path": "/ui-api/message/count",
+      "method": "GET",
+      "status": 200,
+      "contentType": "application/json"
+    },
+    {
+      "at": "2026-12-05T16:55:36.035Z",
+      "path": "/ui-api/report",
+      "method": "GET",
+      "status": 200,
+      "contentType": "application/json"
+    },
+    {
+      "at": "2026-12-05T16:55:36.131Z",
+      "path": "/ui-api/auth/validate",
+      "method": "POST",
+      "status": 200,
+      "contentType": "application/json"
+    },
+    {
+      "at": "2026-12-05T16:55:36.132Z",
+      "path": "/ui-api/message",
+      "method": "GET",
+      "status": 200,
+      "contentType": "application/json"
+    },
+    {
+      "at": "2026-12-05T16:55:36.258Z",
+      "path": "/ui-api/auth/logout",
+      "method": "POST",
+      "status": 500,
+      "contentType": "application/json"
+    },
+    {
+      "at": "2026-12-05T16:55:38.954Z",
+      "path": "/ui-api/report",
+      "method": "GET",
+      "status": 401,
+      "contentType": "application/json"
+    }
+  ],
+  "finished": "2026-12-05T16:55:38.994Z"
+}

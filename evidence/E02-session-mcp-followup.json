@@ -1,0 +1,180 @@
+{
+  "start": "2026-12-05T17:44:22.072Z",
+  "finished": "2026-12-05T17:44:32.535Z",
+  "loginStatus": 200,
+  "entries": [
+    {
+      "scenario": "Keyboard access to clickable inventory row",
+      "at": "2026-12-05T17:44:28.034Z",
+      "inventory": [
+        {
+          "tag": "DIV",
+          "role": null,
+          "tabIndex": -1,
+          "focusableChildren": []
+        },
+        {
+          "tag": "DIV",
+          "role": null,
+          "tabIndex": -1,
+          "focusableChildren": []
+        },
+        {
+          "tag": "DIV",
+          "role": null,
+          "tabIndex": -1,
+          "focusableChildren": []
+        }
+      ],
+      "focus": [
+        {
+          "tag": "A",
+          "id": "reportLink",
+          "role": null,
+          "inRoomListing": false
+        },
+        {
+          "tag": "A",
+          "id": "brandingLink",
+          "role": null,
+          "inRoomListing": false
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "role": null,
+          "inRoomListing": false
+        },
+        {
+          "tag": "A",
+          "id": "frontPageLink",
+          "role": null,
+          "inRoomListing": false
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "role": null,
+          "inRoomListing": false
+        },
+        {
+          "tag": "INPUT",
+          "id": "roomName",
+          "role": null,
+          "inRoomListing": false
+        },
+        {
+          "tag": "SELECT",
+          "id": "type",
+          "role": null,
+          "inRoomListing": false
+        },
+        {
+          "tag": "SELECT",
+          "id": "accessible",
+          "role": null,
+          "inRoomListing": false
+        },
+        {
+          "tag": "INPUT",
+          "id": "roomPrice",
+          "role": null,
+          "inRoomListing": false
+        },
+        {
+          "tag": "INPUT",
+          "id": "wifiCheckbox",
+          "role": null,
+          "inRoomListing": false
+        },
+        {
+          "tag": "INPUT",
+          "id": "tvCheckbox",
+          "role": null,
+          "inRoomListing": false
+        },
+        {
+          "tag": "INPUT",
+          "id": "radioCheckbox",
+          "role": null,
+          "inRoomListing": false
+        },
+        {
+          "tag": "INPUT",
+          "id": "refreshCheckbox",
+          "role": null,
+          "inRoomListing": false
+        },
+        {
+          "tag": "INPUT",
+          "id": "safeCheckbox",
+          "role": null,
+          "inRoomListing": false
+        },
+        {
+          "tag": "INPUT",
+          "id": "viewsCheckbox",
+          "role": null,
+          "inRoomListing": false
+        },
+        {
+          "tag": "BUTTON",
+          "id": "createRoom",
+          "role": null,
+          "inRoomListing": false
+        },
+        {
+          "tag": "BODY",
+          "id": "",
+          "role": null,
+          "inRoomListing": false
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "role": null,
+          "inRoomListing": false
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "role": null,
+          "inRoomListing": false
+        }
+      ]
+    },
+    {
+      "scenario": "Revert an unsaved room price edit with Cancel",
+      "at": "2026-12-05T17:44:29.066Z",
+      "path": "/admin/room/1",
+      "before": "100",
+      "typed": "199",
+      "reopened": "199",
+      "traffic": [
+        {
+          "method": "GET",
+          "path": "/ui-api/room/1"
+        }
+      ]
+    },
+    {
+      "scenario": "Observe admin inbox behavior with a controlled GET 500",
+      "at": "2026-12-05T17:44:31.536Z",
+      "path": "/admin/message",
+      "errors": {
+        "global": false,
+        "noMessages": false
+      },
+      "alertCount": 1,
+      "attempts": [
+        {
+          "at": "2026-12-05T17:44:32.043Z",
+          "method": "GET",
+          "path": "/ui-api/message",
+          "status": 500,
+          "source": "local interception"
+        }
+      ]
+    }
+  ]
+}

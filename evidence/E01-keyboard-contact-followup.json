@@ -1,0 +1,229 @@
+{
+  "environment": {
+    "os": "Windows",
+    "browser": "Chromium via Playwright MCP",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    }
+  },
+  "initialRun": {
+    "start": "2026-12-06T03:50:38.571Z",
+    "end": "2026-12-06T03:50:52.438Z",
+    "browser": "158.0.8127.108",
+    "tabs": [
+      {
+        "tag": "A",
+        "id": "",
+        "type": null,
+        "text": "Shady Meadows B&B",
+        "focusVisible": true
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "type": "button",
+        "text": "",
+        "focusVisible": true
+      },
+      {
+        "tag": "A",
+        "id": "",
+        "type": null,
+        "text": "Book Now",
+        "focusVisible": true
+      },
+      {
+        "tag": "INPUT",
+        "id": "",
+        "type": "text",
+        "text": null,
+        "focusVisible": true
+      },
+      {
+        "tag": "INPUT",
+        "id": "",
+        "type": "text",
+        "text": null,
+        "focusVisible": true
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "type": "button",
+        "text": "Check Availability",
+        "focusVisible": true
+      },
+      {
+        "tag": "A",
+        "id": "",
+        "type": null,
+        "text": "Book now",
+        "focusVisible": true
+      },
+      {
+        "tag": "A",
+        "id": "",
+        "type": null,
+        "text": "Book now",
+        "focusVisible": true
+      },
+      {
+        "tag": "A",
+        "id": "",
+        "type": null,
+        "text": "Book now",
+        "focusVisible": true
+      },
+      {
+        "tag": "A",
+        "id": "",
+        "type": null,
+        "text": "Pigeon",
+        "focusVisible": true
+      },
+      {
+        "tag": "A",
+        "id": "",
+        "type": null,
+        "text": "OpenStreetMap",
+        "focusVisible": true
+      },
+      {
+        "tag": "INPUT",
+        "id": "name",
+        "type": "text",
+        "text": null,
+        "focusVisible": true
+      },
+      {
+        "tag": "INPUT",
+        "id": "email",
+        "type": "email",
+        "text": null,
+        "focusVisible": true
+      },
+      {
+        "tag": "INPUT",
+        "id": "phone",
+        "type": "tel",
+        "text": null,
+        "focusVisible": true
+      },
+      {
+        "tag": "INPUT",
+        "id": "subject",
+        "type": "text",
+        "text": null,
+        "focusVisible": true
+      },
+      {
+        "tag": "TEXTAREA",
+        "id": "description",
+        "type": null,
+        "text": null,
+        "focusVisible": true
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "type": "button",
+        "text": "Submit",
+        "focusVisible": true
+      }
+    ],
+    "inputs": [
+      {
+        "id": "name",
+        "filled": true,
+        "valid": true
+      },
+      {
+        "id": "email",
+        "filled": true,
+        "valid": true
+      },
+      {
+        "id": "phone",
+        "filled": true,
+        "valid": true
+      },
+      {
+        "id": "subject",
+        "filled": true,
+        "valid": true
+      },
+      {
+        "id": "description",
+        "filled": true,
+        "valid": true
+      }
+    ],
+    "before": {
+      "tag": "BUTTON",
+      "id": "",
+      "type": "button",
+      "text": "Submit",
+      "focusVisible": true
+    },
+    "after": {
+      "tag": "BODY",
+      "id": "",
+      "type": null,
+      "text": null,
+      "focusVisible": false
+    },
+    "intercepted": 0,
+    "messages": "Thanks for getting in touch Sample Guest!\n\nWe'll get back to you about\n\nSynthetic keyboard check\n\nas soon as possible.",
+    "note": "The interception targeted /ui-api/contact rather than /ui-api/message. No request status was captured for the displayed confirmation."
+  },
+  "controlledRun": {
+    "start": "2026-12-06T03:51:21.377Z",
+    "end": "2026-12-06T03:51:26.443Z",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "browser": "158.0.8127.108",
+    "status": 400,
+    "intercepted": [
+      {
+        "path": "/cdn-cgi/rum",
+        "method": "POST"
+      },
+      {
+        "path": "/ui-api/message",
+        "method": "POST"
+      }
+    ],
+    "result": {
+      "visibleText": "Send Us a Message\nName\nEmail\nPhone\nSubject\nMessage\nSubmit\n\n",
+      "focus": {
+        "tag": "BUTTON",
+        "text": "Submit"
+      },
+      "fields": [
+        {
+          "id": "name",
+          "filled": true
+        },
+        {
+          "id": "email",
+          "filled": true
+        },
+        {
+          "id": "phone",
+          "filled": true
+        },
+        {
+          "id": "subject",
+          "filled": true
+        },
+        {
+          "id": "description",
+          "filled": true
+        }
+      ]
+    }
+  }
+}
