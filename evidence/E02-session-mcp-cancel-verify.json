@@ -1,0 +1,42 @@
+{
+  "start": "2026-12-05T17:46:33.733Z",
+  "finished": "2026-12-05T17:46:42.689Z",
+  "status": 200,
+  "entries": [
+    {
+      "at": "2026-12-05T17:46:38.025Z",
+      "scenario": "Distinguish local edit draft from persisted room state",
+      "before": "100",
+      "syntheticUnsavedEdit": "201",
+      "reopened": "201",
+      "afterRefresh": "100"
+    },
+    {
+      "at": "2026-12-05T17:46:42.595Z",
+      "scenario": "Admin room detail at mobile width",
+      "viewport": {
+        "inner": 390,
+        "documentWidth": 390
+      },
+      "hasEdit": true,
+      "navToggle": 1
+    }
+  ],
+  "roomRequests": [
+    {
+      "at": "2026-12-05T17:46:38.401Z",
+      "method": "GET",
+      "path": "/ui-api/room"
+    },
+    {
+      "at": "2026-12-05T17:46:39.816Z",
+      "method": "GET",
+      "path": "/ui-api/room/1"
+    },
+    {
+      "at": "2026-12-05T17:46:41.714Z",
+      "method": "GET",
+      "path": "/ui-api/room/1"
+    }
+  ]
+}

@@ -1,0 +1,250 @@
+{
+  "start": "2026-12-05T17:42:38.060Z",
+  "entries": [
+    {
+      "scenario": "Authenticate and inspect admin navigation",
+      "at": "2026-12-05T17:42:40.407Z",
+      "path": "/admin/rooms",
+      "status": 200,
+      "rooms": true,
+      "login": false
+    },
+    {
+      "scenario": "Inventory structure, room detail navigation and no-save form",
+      "at": "2026-12-05T17:42:42.973Z",
+      "path": "/admin/room/1",
+      "heading": "Room: 101",
+      "markup": {
+        "tag": "DIV",
+        "role": null,
+        "testId": "roomlisting",
+        "href": null,
+        "tabIndex": -1
+      },
+      "form": {
+        "required": false,
+        "type": "text"
+      },
+      "buttons": [
+        "Logout"
+      ],
+      "detail": {
+        "labels": [
+          {
+            "id": "roomName",
+            "type": "text",
+            "required": false
+          },
+          {
+            "id": "type",
+            "type": "select-one",
+            "required": false
+          },
+          {
+            "id": "accessible",
+            "type": "select-one",
+            "required": false
+          },
+          {
+            "id": "roomPrice",
+            "type": "text",
+            "required": false
+          },
+          {
+            "id": "description",
+            "type": "textarea",
+            "required": false
+          },
+          {
+            "id": "wifiCheckbox",
+            "type": "checkbox",
+            "required": false
+          },
+          {
+            "id": "tvCheckbox",
+            "type": "checkbox",
+            "required": false
+          },
+          {
+            "id": "radioCheckbox",
+            "type": "checkbox",
+            "required": false
+          },
+          {
+            "id": "refreshmentsCheckbox",
+            "type": "checkbox",
+            "required": false
+          },
+          {
+            "id": "safeCheckbox",
+            "type": "checkbox",
+            "required": false
+          },
+          {
+            "id": "viewsCheckbox",
+            "type": "checkbox",
+            "required": false
+          },
+          {
+            "id": "image",
+            "type": "text",
+            "required": false
+          }
+        ],
+        "cancelVisible": true,
+        "pathAfterCancel": "/admin/room/1"
+      }
+    },
+    {
+      "scenario": "Calendar view, next month, today and refresh",
+      "at": "2026-12-05T17:42:46.009Z",
+      "now": "December 2026",
+      "next": "January 2027",
+      "today": "December 2026",
+      "afterRefresh": "December 2026",
+      "eventCount": 3
+    },
+    {
+      "scenario": "Inbox navigation, privacy-safe controls and route",
+      "at": "2026-12-05T17:42:48.349Z",
+      "path": "/admin/message",
+      "status": 200,
+      "messageCount": 2,
+      "filterControls": 0,
+      "inboxHeadingVisible": false
+    },
+    {
+      "scenario": "Logout response and access after browser Back",
+      "at": "2026-12-05T17:42:49.128Z",
+      "responseCode": 500,
+      "back": {
+        "path": "/admin",
+        "login": true,
+        "status": 200
+      },
+      "direct": {
+        "path": "/admin",
+        "login": true
+      }
+    }
+  ],
+  "network": [
+    {
+      "at": "2026-12-05T17:42:42.155Z",
+      "path": "/ui-api/auth/login",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "at": "2026-12-05T17:42:42.908Z",
+      "path": "/ui-api/auth/validate",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "at": "2026-12-05T17:42:43.267Z",
+      "path": "/ui-api/message/count",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "at": "2026-12-05T17:42:43.552Z",
+      "path": "/ui-api/room",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "at": "2026-12-05T17:42:44.670Z",
+      "path": "/ui-api/auth/validate",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "at": "2026-12-05T17:42:45.074Z",
+      "path": "/ui-api/message/count",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "at": "2026-12-05T17:42:45.709Z",
+      "path": "/ui-api/booking/",
+      "method": "GET",
+      "status": 308
+    },
+    {
+      "at": "2026-12-05T17:42:45.710Z",
+      "path": "/ui-api/room/1",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "at": "2026-12-05T17:42:46.001Z",
+      "path": "/ui-api/booking",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "at": "2026-12-05T17:42:46.484Z",
+      "path": "/ui-api/auth/validate",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "at": "2026-12-05T17:42:46.900Z",
+      "path": "/ui-api/report",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "at": "2026-12-05T17:42:47.528Z",
+      "path": "/ui-api/auth/validate",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "at": "2026-12-05T17:42:47.884Z",
+      "path": "/ui-api/message/count",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "at": "2026-12-05T17:42:48.092Z",
+      "path": "/ui-api/report",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "at": "2026-12-05T17:42:48.734Z",
+      "path": "/ui-api/auth/validate",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "at": "2026-12-05T17:42:49.091Z",
+      "path": "/ui-api/message",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "at": "2026-12-05T17:42:49.495Z",
+      "path": "/ui-api/auth/logout",
+      "method": "POST",
+      "status": 500
+    },
+    {
+      "at": "2026-12-05T17:42:50.175Z",
+      "path": "/ui-api/branding",
+      "method": "GET",
+      "status": 200
+    }
+  ],
+  "environment": {
+    "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "timezone": "Asia/Calcutta",
+    "viewport": [
+      1440,
+      900
+    ]
+  },
+  "finished": "2026-12-05T17:42:51.986Z"
+}

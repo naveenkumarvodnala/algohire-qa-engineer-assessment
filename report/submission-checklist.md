@@ -3,7 +3,7 @@
 Reviewed against the original eight-page assessment on 5 December 2026.
 
 - [x] Product brief covers three user types, four workflows, five ranked risks, assumptions and owner questions.
-- [ ] Complete three genuine 45–60-minute exploratory sessions, including admin and browser network comparison. The [coverage matrix](exploratory-coverage.md) links the short timestamped passes and remaining scenarios. A live booking succeeded and was visible in the admin calendar. The generic booking error screen was reproduced with a local 409. Matching it to a live 409 remains pending.
+- [ ] Complete three genuine 45–60-minute exploratory sessions, including admin and browser network comparison. The new Playwright MCP windows recorded E-01 6:36.202, E-02 7:05.302 and interrupted E-03 3:39.724. The [coverage matrix](exploratory-coverage.md) links the journals and remaining work. The latest synthetic stay was confirmed and read back, and E03-BUG-01 reproduced. A live conflicting booking POST and associated UI response remain untested.
 - [x] Workbook has 35 unique complete cases, all six required layer counts, and eight automation picks with rationales.
 - [x] Newman executed all 24 requests, including the seven-request authenticated lifecycle. Six assertions reproduced the documented contract differences or validation findings.
 - [x] The exact artificial fixture ran twice on hosted PostgreSQL. Both runs produced the same four required result tables and eight audit result tables.

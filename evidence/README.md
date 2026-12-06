@@ -1,5 +1,15 @@
 # Evidence index
 
+## Sequential Playwright MCP exploratory passes
+
+These were partial charter windows on 5 December 2026. The E-03 interruption gap is excluded. Browser journals contain observed timestamps, decisions and follow-ups. Controlled responses are labeled in the traces.
+
+| Charter | Browser window | Journal and evidence |
+| --- | --- | --- |
+| E-01 | 6:36.202, 21 entries | [Journal](E01-session-journal.md), [network and actions](E01-session-mcp.json), [negative quote](E01-session-reversed-price-visible.png), [keyboard](E01-session-keyboard-dismissal.png), [controlled booking error](E01-session-controlled-booking.png) |
+| E-02 | 7:05.302, 14 entries | [Journal](E02-session-journal.md), [signed-out trace](E02-session-mcp.json), [authenticated trace](E02-session-mcp-authenticated.json), [Cancel verification](E02-session-mcp-cancel-verify.json), [post-logout login](E02-session-post-logout.png) |
+| E-03 | 3:39.724, 13 entries over two windows | [Journal](E03-session-journal.md), [network and actions](E03-session-mcp.json), [confirmation](E03-session-booking-confirmed.png), [occupied-room calendar](E03-session-occupied-room-calendar.png), [controlled 409](E03-session-controlled-overlap-409-retry.png) |
+
 ## Exploratory follow-up on 5 December 2026
 
 Pass durations below are recorded browser windows rounded to the nearest second. The passes were short and interleaved. Cross-charter logs are listed once.
@@ -39,3 +49,6 @@ See the [coverage matrix and manual follow-up](../report/exploratory-coverage.md
 - [Final rerun](final-review.json) — fresh browser, Newman, PostgreSQL and Playwright verification summary.
 
 Credential values and authorization material are omitted or redacted.
+## E-01 mobile keyboard follow-up
+
+- [Contact keyboard path and controlled rejection](E01-keyboard-contact-followup.json) records the focus sequence, the synthetic submission that displayed a confirmation, and the intercepted 400 repeat.

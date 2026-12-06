@@ -4,6 +4,26 @@ The original assessment requires three chartered 45–60 minute sessions. The De
 
 ## Latest coverage
 
+### E-01 mobile keyboard contact follow-up
+
+On 6 December 2026, at 390 × 844 in Chromium, Tab reached all five contact fields and Submit. Enter displayed a confirmation after one synthetic submission because the interception targeted the wrong endpoint. The live response status was not captured. On the repeat, the browser intercepted all writes and returned a controlled 400 to POST `/ui-api/message`. All five values stayed populated, focus stayed on Submit, and no error text appeared in the contact section during the sample. The live rejection experience remains untested. These short follow-up checks are outside the charter time boxes. [Keyboard sequence and controlled response](../evidence/E01-keyboard-contact-followup.json)
+
+### Sequential Playwright MCP follow-up
+
+All three passes remain partial against the 45–60 minute requirement. Times are actual recorded browser windows on 5 December 2026 in UTC. Counts are scenario entries, including follow-up diagnostics. The E-03 interruption and the attempt without recoverable timing are excluded.
+
+| Charter | Start and finish | Recorded time | Entries and outcome |
+| --- | --- | --- | --- |
+| E-01 | 17:32:05.257–17:38:41.459 | 6:36.202 | 21. Mobile keyboard and touch, UI-01 and UI-02, reversed and zero-night quotes, locally intercepted guest/contact errors and recovery. [Journal](../evidence/E01-session-journal.md) |
+| E-02 | 17:39:37.387–17:46:42.689 | 7:05.302 | 14. Signed-out routing, authentication, room details, edit/reopen/refresh, calendar, inbox, and UI-03. Shared inventory writes were skipped. [Journal](../evidence/E02-session-journal.md) |
+| E-03 | 17:47:42.378–17:51:05.322 and 17:53:23.865–17:53:40.645 | 3:39.724 | 13. Live one-booking fixture, eight overlap boundaries, public calendar read-back, and controlled errors. [Journal](../evidence/E03-session-journal.md) |
+
+E-01 reconfirmed E01-BUG-01 through the displayed −1-night, £−60 quote. Empty or malformed guest details and a second activation while pending reached locally intercepted POSTs, which expands E01-BUG-02 client-side evidence. Live invalid guest payloads and cancellation of a confirmed booking remain untested.
+
+E-02 reconfirmed UI-03. Keyboard focus skipped the clickable inventory rows on the sampled path. Reopening a cancelled edit restored the typed draft, whereas refreshing restored the original price. Only room GETs were observed. Shared writes and unrelated records were skipped.
+
+E-03 reconfirmed E03-BUG-01 with a new synthetic two-night booking. Both one-night intervals and both partial overlaps offered the occupied room. Exact and fully containing searches excluded it. No second live booking POST was sent. The prior March fixture yielded no availability difference during this pass, and a fresh live zero-room result was not observed.
+
 | Charter | Scenario | Status | Outcome and evidence |
 | --- | --- | --- | --- |
 | E-01 | Catalogue, navigation, refresh, Back and responsive layout | Completed for sampled screens | Catalogue showed three rooms with prices, features and descriptions. All three images loaded in the settled check. Reservation survived refresh. Back restored the homepage's default dates. Mobile homepage rendered at 390 × 844 and the navigation sweep reached booking controls. [Date and navigation log](../evidence/E01-E03-date-boundaries.json), [quote](../evidence/E01-reservation-quote.json), [mobile](../evidence/E01-mobile-retest.png), [keyboard](../evidence/E01-keyboard-mobile.json) |

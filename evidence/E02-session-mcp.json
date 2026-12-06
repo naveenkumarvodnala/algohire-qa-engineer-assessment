@@ -1,0 +1,131 @@
+{
+  "charter": "E-02 Admin Authentication and Operations",
+  "status": "partial",
+  "start": "2026-12-05T17:39:37.387Z",
+  "finished": "2026-12-05T17:46:42.689Z",
+  "elapsedBrowserWindowSeconds": 425.302,
+  "scenarioCount": 14,
+  "entries": [
+    {
+      "start": "2026-12-05T17:39:37.387Z",
+      "scenario": "Clean signed-out admin entry and MCP credential capability",
+      "state": {
+        "url": "https://automationintesting.online/admin",
+        "status": 200,
+        "login": true,
+        "timezone": "Asia/Calcutta",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+      },
+      "capability": {
+        "process": "undefined",
+        "require": "undefined",
+        "envCredentials": false
+      },
+      "finished": "2026-12-05T17:39:40.517Z"
+    },
+    {
+      "start": "2026-12-05T17:40:03.760Z",
+      "scenario": "Signed-out deep-link and browser Back checks",
+      "results": [
+        {
+          "at": "2026-12-05T17:40:05.396Z",
+          "path": "/admin/rooms",
+          "documentStatus": 200,
+          "destination": "/admin",
+          "login": true,
+          "protectedControls": 1
+        },
+        {
+          "at": "2026-12-05T17:40:06.868Z",
+          "path": "/admin/report",
+          "documentStatus": 200,
+          "destination": "/admin",
+          "login": true,
+          "protectedControls": 1
+        },
+        {
+          "at": "2026-12-05T17:40:08.090Z",
+          "path": "/admin/message",
+          "documentStatus": 200,
+          "destination": "/admin",
+          "login": true,
+          "protectedControls": 1
+        }
+      ],
+      "afterBack": {
+        "path": "/admin/message",
+        "login": 0
+      },
+      "finished": "2026-12-05T17:40:08.205Z"
+    },
+    {
+      "start": "2026-12-05T17:40:26.673Z",
+      "scenario": "Check whether signed-out controls persist after application hydration",
+      "signedOut": {
+        "url": "https://automationintesting.online/admin",
+        "heading": true,
+        "logoutVisible": true,
+        "reportLink": 0,
+        "messagesLink": 0
+      },
+      "refreshed": {
+        "url": "https://automationintesting.online/admin",
+        "heading": true,
+        "logoutVisible": true,
+        "reportLink": 0,
+        "messagesLink": 0
+      },
+      "requests": [
+        {
+          "at": "2026-12-05T17:40:28.821Z",
+          "path": "/ui-api/message",
+          "method": "GET",
+          "status": 200
+        }
+      ],
+      "finished": "2026-12-05T17:40:30.477Z"
+    },
+    {
+      "start": "2026-12-05T17:42:38.196Z",
+      "scenario": "Keyboard-only empty admin login and error focus",
+      "result": {
+        "sequence": [
+          {
+            "tag": "INPUT",
+            "type": "text",
+            "id": "username",
+            "focusVisible": true
+          },
+          {
+            "tag": "INPUT",
+            "type": "password",
+            "id": "password",
+            "focusVisible": true
+          },
+          {
+            "tag": "BUTTON",
+            "type": "submit",
+            "id": "doLogin",
+            "focusVisible": true
+          }
+        ],
+        "path": "/ui-api/auth/login",
+        "status": 401,
+        "alert": "Invalid credentials",
+        "focus": {
+          "tag": "BUTTON",
+          "id": "doLogin",
+          "text": "Login"
+        }
+      },
+      "finished": "2026-12-05T17:42:43.701Z"
+    }
+  ],
+  "authenticatedTrace": "E02-session-mcp-authenticated.json",
+  "followupTrace": "E02-session-mcp-followup.json",
+  "cancelVerificationTrace": "E02-session-mcp-cancel-verify.json"
+}

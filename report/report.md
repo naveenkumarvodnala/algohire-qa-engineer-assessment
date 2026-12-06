@@ -49,6 +49,16 @@ E-03 used browser network instrumentation and boundary analysis. The room IDs in
 
 The passes used Asia/Calcutta or Asia/Kolkata browser time. The evidence JSON records individual start and finish timestamps. They were short, interleaved passes and the three 45–60-minute charters remain incomplete. See report/exploratory-coverage.md and evidence/README.md for scenario status, session records and manual follow-up.
 
+### Sequential Playwright MCP follow-up
+
+E-01 recorded 21 scenario entries from 17:32:05.257 to 17:38:41.459 UTC (6:36.202). Desktop, mobile keyboard and touch investigations reconfirmed the unnamed contact textarea and date fields. The reversed stay led to a −1-night quote with a £−60 total. A same-day stay showed zero nights and £40 in fees. The empty guest form and a repeated activation dispatched requests intercepted before reaching the server. A controlled booking rejection led to a generic error and Reload cleared the date parameters. See evidence/E01-session-journal.md.
+
+E-02 recorded 14 entries from 17:39:37.387 to 17:46:42.689 UTC (7:05.302). Playwright MCP used an isolated authenticated browser and official demo credentials from the local environment. Logout again returned 500 and post-logout access returned to Login. Keyboard focus skipped the sampled clickable room rows. A typed price survived Cancel and reopening the editor, while refresh restored the original price. Only room GETs were observed. No shared inventory, unrelated bookings or messages were changed. See evidence/E02-session-journal.md.
+
+E-03 recorded 13 entries over 17:47:42.378–17:51:05.322 and 17:53:23.865–17:53:40.645 UTC (3:39.724). The interruption gap is excluded. A synthetic booking for 13–15 April 2027 returned HTTP 201 and its dates appeared in the public calendar response. For that room, exact and fully containing searches excluded it, while contained one-night and partial overlaps offered it. The public room view showed the Unavailable marker and an enabled Reserve Now. No second live booking POST was attempted. The generic error and loss of dates on Reload were observed with a separate intercepted 409. See evidence/E03-session-journal.md.
+
+These were genuine AI-assisted browser passes below the required duration. No charter is marked complete. See report/exploratory-coverage.md for the remaining checks.
+
 ## Part 4 — API evidence
 
 The independent Restful-booker and the website have separate base URLs. The exported collection uses dynamic token and booking variables; Newman evidence records status, elapsed time, selected headers, assertion results and sanitized bodies.
