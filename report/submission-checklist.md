@@ -1,6 +1,6 @@
 # Final submission checklist
 
-Reviewed against the original eight-page assessment on 5 December 2026.
+Requirements checked against the original eight-page assessment.
 
 - [x] Product brief covers three user types, four workflows, five ranked risks, assumptions and owner questions.
 - [ ] Complete three genuine 45–60-minute exploratory sessions, including admin and browser network comparison. The new Playwright MCP windows recorded E-01 6:36.202, E-02 7:05.302 and interrupted E-03 3:39.724. The [coverage matrix](exploratory-coverage.md) links the journals and remaining work. The latest synthetic stay was confirmed and read back, and E03-BUG-01 reproduced. A live conflicting booking POST and associated UI response remain untested.
@@ -13,8 +13,9 @@ Reviewed against the original eight-page assessment on 5 December 2026.
 - [x] PostgreSQL fixture and queries and the Chromium job succeeded on the same `main` commit. Chromium reported two passed and one skipped. The local Chromium run passed three. [Run 47539435719](https://github.com/naveenkumarvodnala/algohire-qa-engineer-assessment/actions/runs/47539435719)
 - [ ] If CI is required on the final submission commit, verify the workflow jobs at that SHA. Provide the demo credentials through GitHub Actions secrets to exercise TC-017.
 - [ ] Record and add the walkthrough URL. The video must be three minutes or less, run the chain live and reproduce the highest-impact issue.
-- [ ] Resolve the visible token in the Postman authentication screenshot and approve a plan for the historical password and personal Git email metadata. See the [readiness audit](submission-readiness.md).
-- [ ] After approval, publish the intended final revision before 6 December 2026 at 23:59 IST and open the public repository and video links in a private window.
+- [x] Redact the token from the current Postman authentication screenshot.
+- [ ] Resolve historical exposure of the screenshot token, demo password and Git email metadata. See the [readiness review](submission-readiness.md).
+- [ ] Verify the intended final revision and video links in a private window before submission. The deadline is 6 December 2026 at 23:59 IST.
 
 ## Local verification commands
 
@@ -25,7 +26,7 @@ npm ci
 npx playwright install chromium
 npm run typecheck
 node --env-file=.env node_modules/@playwright/test/cli.js test
-git -C .. diff origin/main..HEAD --check
+git -C .. diff --check
 git -C .. check-ignore automation/.env automation/reference/take-home_assessment_____qa_engineer__1_.pdf
 ```
 

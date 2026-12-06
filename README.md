@@ -4,7 +4,7 @@ QA coverage for Shady Meadows B&B, the independent Restful-booker API, and the a
 
 | Deliverable | Contents |
 | --- | --- |
-| [Report](report/report.pdf) | Product brief, exploration, API findings, issues and strategy |
+| [Report PDF](report/report.pdf) and [Markdown source](report/report.md) | Product brief, exploration, API findings, issues and strategy |
 | [Workbook](test-cases/test-cases.xlsx) | 35 cases across six layers and eight automation candidates |
 | [Postman collection](api/collection.json) and [environment](api/environment.json) | Authenticated lifecycle, contract checks and website replay |
 | [SQL queries](sql/queries.sql), [fixture](sql/seed.sql) and [audit](sql/audit.md) | Four required queries and eight audit queries |
@@ -13,18 +13,18 @@ QA coverage for Shady Meadows B&B, the independent Restful-booker API, and the a
 | [Traceability matrix](report/traceability.md) | Coverage, evidence and remaining work |
 | [Exploratory coverage](report/exploratory-coverage.md) | E-01 to E-03 scenario status and manual follow-up |
 
-See the [final submission checklist](report/submission-checklist.md).
+See the [final submission checklist](report/submission-checklist.md) and [readiness review](report/submission-readiness.md).
 
 ## GitHub Actions
 
-GitHub verified these runs on `main` at `6c906e6` on 5 December 2026. The workflow files and CI runner are included in the working submission tree. The exploratory branch has no verified Actions run.
+The verified historical runs below used `main` at `6c906e6` on 5 December 2026. The Newman job is configured to run on `main`. The results below apply to that commit.
 
 - Newman reported 74 results, six expected contract mismatches and zero unexpected failures. [Run 47539575103](https://github.com/naveenkumarvodnala/algohire-qa-engineer-assessment/actions/runs/47539575103)
 - The PostgreSQL 17 job loaded the fixture and executed the queries successfully. The Chromium job passed TC-008 and TC-015 and skipped TC-017, which requires demo credentials. The earlier local run passed all three. [Run 47539435719](https://github.com/naveenkumarvodnala/algohire-qa-engineer-assessment/actions/runs/47539435719)
 
 ## Environment and execution
 
-Run date 5 December 2026. Browser evidence used Chrome 158 and Chromium 159.0.8154.6 on Windows build 19045, at 1440 × 900 and a sampled 390 × 844 mobile viewport. Browser time zones were Asia/Calcutta and Asia/Kolkata. API evidence used Newman 6 on Node.js 20.19.0. SQL ran on hosted PostgreSQL 17.11. The live services reset and may return different room and booking IDs. The new passes captured a successful synthetic booking, an admin calendar read-back, logout retests and a public availability overlap defect. The three required 45–60-minute sessions remain incomplete.
+Browser evidence from 5–6 December 2026 used Chrome 158 and Chromium 159.0.8154.6 on Windows, with desktop and mobile viewports. Browser time zones included Asia/Calcutta and Asia/Kolkata. API evidence used Newman 6 on Node.js 20.19.0. SQL ran on hosted PostgreSQL 17.11. The live services reset and may return different room and booking IDs. The three required 45–60-minute sessions remain incomplete.
 
 Import the collection and environment in Postman, and set the published Restful-booker credentials in local values. Run sequentially. For the seven-request walkthrough select 05, 06, 07, 10, 11, 12 and 13 in that order. The full run includes six intentionally failing contract checks documented in the report. Keep any exported environment scrubbed.
 
