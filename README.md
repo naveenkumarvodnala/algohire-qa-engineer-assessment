@@ -2,18 +2,20 @@
 
 QA coverage for Shady Meadows B&B, the independent Restful-booker API, and the assessment's synthetic PostgreSQL fixture.
 
-| Deliverable | Contents |
-| --- | --- |
-| [Report PDF](report/report.pdf) and [Markdown source](report/report.md) | Product brief, exploration, API findings, issues and strategy |
-| [Workbook](test-cases/test-cases.xlsx) | 35 cases across six layers and eight automation candidates |
-| [Postman collection](api/collection.json) and [environment](api/environment.json) | Authenticated lifecycle, contract checks and website replay |
-| [SQL queries](sql/queries.sql), [fixture](sql/seed.sql) and [audit](sql/audit.md) | Four required queries and eight audit queries |
-| [Evidence](evidence/README.md) | Browser, Newman, PostgreSQL and Playwright runs |
-| [Playwright](automation/README.md) and [CI](.github/workflows/playwright.yml) | Chromium and PostgreSQL workflows, plus [Newman checks](.github/workflows/api-tests.yml) |
-| [Traceability matrix](report/traceability.md) | Coverage, evidence and remaining work |
-| [Exploratory coverage](report/exploratory-coverage.md) | E-01 to E-03 scenario status and manual follow-up |
+## Assessment deliverables
 
-See the [final submission checklist](report/submission-checklist.md) and [readiness review](report/submission-readiness.md).
+| Assessment section | Open |
+| --- | --- |
+| Parts 1, 2, 4, 6 and 7 · Product, exploration, API findings, issues and strategy | [Report PDF](report/report.pdf) · [Markdown source](report/report.md) |
+| Part 2 · Exploratory journals | [E-01 Guest journey](evidence/E01-session-journal.md) · [E-02 Admin](evidence/E02-session-journal.md) · [E-03 UI/API](evidence/E03-session-journal.md) · [Coverage matrix](report/exploratory-coverage.md) |
+| Part 3 · 35 test cases and eight automation picks | [Excel workbook](test-cases/test-cases.xlsx) |
+| Part 4 · Postman and API execution | [Collection](api/collection.json) · [Environment template](api/environment.json) · [Newman results](evidence/api-run.json) |
+| Part 5 · PostgreSQL fixture, queries and audit | [Fixture](sql/seed.sql) · [Queries](sql/queries.sql) · [Audit](sql/audit.md) · [Results](evidence/sql-run.json) |
+| Bonus · Playwright and CI | [Playwright instructions](automation/README.md) · [Chromium and PostgreSQL workflow](.github/workflows/playwright.yml) · [Newman workflow](.github/workflows/api-tests.yml) |
+
+For screenshots and supporting runs, open the [evidence index](evidence/README.md). For requirement-by-requirement coverage, open the [traceability matrix](report/traceability.md).
+
+**Submission status.** The walkthrough video and three full 45–60-minute exploratory sessions are pending. [Submission checklist](report/submission-checklist.md) · [Readiness review](report/submission-readiness.md)
 
 ## GitHub Actions
 
@@ -24,7 +26,7 @@ The verified historical runs below used `main` at `6c906e6` on 5 December 2026. 
 
 ## Environment and execution
 
-Browser evidence from 5–6 December 2026 used Chrome 158 and Chromium 159.0.8154.6 on Windows, with desktop and mobile viewports. Browser time zones included Asia/Calcutta and Asia/Kolkata. API evidence used Newman 6 on Node.js 20.19.0. SQL ran on hosted PostgreSQL 17.11. The live services reset and may return different room and booking IDs. The three required 45–60-minute sessions remain incomplete.
+Browser evidence from 5–6 December 2026 used Chrome 158 and Chromium 159.0.8154.6 on Windows, with desktop and mobile viewports. Browser time zones included Asia/Calcutta and Asia/Kolkata. API evidence used Newman 6 on Node.js 20.19.0. SQL ran on hosted PostgreSQL 17.11. The live services reset and may return different room and booking IDs.
 
 Import the collection and environment in Postman, and set the published Restful-booker credentials in local values. Run sequentially. For the seven-request walkthrough select 05, 06, 07, 10, 11, 12 and 13 in that order. The full run includes six intentionally failing contract checks documented in the report. Keep any exported environment scrubbed.
 

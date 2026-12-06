@@ -1,6 +1,14 @@
 # Evidence index
 
-## Sequential Playwright MCP exploratory passes
+## API, SQL and automation results
+
+| Area | Evidence |
+| --- | --- |
+| Restful-booker API | [Newman run with request, response and assertion details](api-run.json) · [Postman desktop checks and screenshots](postman-desktop-run.md) |
+| PostgreSQL | [Hosted query and audit results](sql-run.json) · [Local pgAdmin screenshots for Q1–Q4 and A01](sql-screenshots/) |
+| Playwright | [Chromium results for TC-008, TC-015 and TC-017](playwright-run.txt) · [Cross-area rerun summary](final-review.json) |
+
+## Exploratory journals
 
 These were partial charter windows on 5 December 2026. The E-03 interruption gap is excluded. Browser journals contain observed timestamps, decisions and follow-ups. Controlled responses are labeled in the traces.
 
@@ -23,7 +31,7 @@ Pass durations below are recorded browser windows rounded to the nearest second.
 | E-01 contact | [Controlled form attempts and image/label inspection](E01-contact-retest.json), [form](E01-contact-retest.png) | 27 s |
 | E-01 contact keyboard follow-up, 6 December | [Keyboard path and controlled 400](E01-keyboard-contact-followup.json) | Separate from charter windows |
 | E-01 / E-03 dates | [Past, year-end, month-end, one-night, multi-night and Back](E01-E03-date-boundaries.json) | 22 s |
-| E-01 / E-03 controlled booking | [Guest input, double-click and failure variants](E01-E03-controlled-booking.json), [local 409](E03-mocked-conflict.png) | 38 s |
+| E-01 / E-03 controlled booking | [Guest input, double-click and failure variants](E01-E03-controlled-booking.json), [local 409](E03-session-controlled-overlap-409-retry.png) | 38 s |
 | E-02 authentication | [Signed-out routes, invalid and valid login, refresh, logout](E02-admin-retest.json), [Login after logout](E02-login-after-logout.png) | 21 s |
 | E-02 operations | [Room comparison, calendar read-back and inbox summary](E02-admin-operations.json) | 26 s |
 | E-02 room creation control | [Locally intercepted empty room create](E02-admin-details.json) | 21 s |
@@ -41,12 +49,4 @@ See the [coverage matrix and manual follow-up](../report/exploratory-coverage.md
 - [Contact form](UI-01-contact.png) — visible label paired with DOM evidence.
 - [Checkout calendar](SITE-01-calendar.png) — checkout date picker shown during the same-day selection check.
 - [Conflict fixture attempt](conflict-run.json) — three future date checks returned no candidate room. No booking POST was sent and no conflict finding was confirmed by this run.
-- [Newman run](api-run.json) — requests and responses with elapsed time, selected headers and assertions. API-01, API-02, DOC-01–DOC-03 and SITE-01.
-- [Postman desktop checks](postman-desktop-run.md) — four observed authentication and booking checks.
-- [SQL run](sql-run.json) — version and required and audit outputs. DATA-01–DATA-03.
-- [Local SQL screenshots](sql-screenshots/) — pgAdmin results for Q1–Q4 and A01.
-- [Playwright runs](playwright-run.txt) — TC-008, TC-015 and TC-017 on Chromium, including the Page Object Model rerun.
-
-- [Final rerun](final-review.json) — fresh browser, Newman, PostgreSQL and Playwright verification summary.
-
 The current Postman authentication image masks the response token. See the [readiness review](../report/submission-readiness.md) for historical exposures.
